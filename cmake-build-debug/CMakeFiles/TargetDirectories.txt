@@ -1,3 +1,0 @@
-/home/luca/Dokumente/Echtzeitbetriebsysteme/RTOS/cmake-build-debug/CMakeFiles/RTOS.elf.dir
-/home/luca/Dokumente/Echtzeitbetriebsysteme/RTOS/cmake-build-debug/CMakeFiles/edit_cache.dir
-/home/luca/Dokumente/Echtzeitbetriebsysteme/RTOS/cmake-build-debug/CMakeFiles/rebuild_cache.dir
