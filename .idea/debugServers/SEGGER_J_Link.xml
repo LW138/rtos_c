@@ -1,0 +1,13 @@
+<component name="DebugServers">
+  <jlink-debug-target name="SEGGER J-Link" uniqueID="e325b8ba-0b5e-450c-85d5-94913381a74e" selected="true">
+    <debugger dir="$PROJECT_DIR$" version="1">
+      <debugger kind="GDB" isBundled="true" />
+      <env />
+    </debugger>
+    <gdbserver exe="$USER_HOME$/opt/SEGGER/JLink_Linux_V826_x86_64/JLinkGDBServerCLExe" />
+    <console port="2334" />
+    <target device="STM32L475VG" reset-before="false" />
+    <connection port="4444" warmup-ms="500" />
+    <swo />
+  </jlink-debug-target>
+</component>
