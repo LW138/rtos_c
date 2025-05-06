@@ -1,43 +1,30 @@
-/*
- * tcb.h
- *  Task control block
- *  Created on: Mar 31, 2025
- *      Author: David
- */
+//
+// Created by luca on 05.05.25.
+//
 
-#ifndef DOS_INC_TCB_H_
-#define DOS_INC_TCB_H_
+#ifndef RTOS_TCB_H
+#define RTOS_TCB_H
 
-#include <stdint.h>
+#define TCB_TASK_STACK_SIZE                 ( 128u )
 
-/// Stack size of a single task
-#define TCB_TASK_STACK_SIZE                 ( 128u )    ///< TODO: Must be adapted if a task requires a lot of stack!
+typedef enum {
+    TASK_READY,
+    TASK_RUNNING,
+    TASK_BLOCKED,
+    TASK_SUSPENDED
+} TCB_TaskState_t;
 
-/// Enum for task states
-typedef enum
-{
-    // TODO: For the future
-    TaskState_Created = 0U, ///< [FUTURE] Indicates that a task is created
+typedef struct{
+    uint8_t task_id;
+    uint8_t priority;
 
-    // General task states during normal operation
-    TaskState_Ready,        ///< Indicates that a task is ready and could be selected by the scheduler.
-    TaskState_Running,      ///< Indicates that a task is currently running and using CPU resources.
-    TaskState_Blocked,      ///< Indicates that a task is blocked and still not ready to be selected by scheduler.
+    TCB_TaskState_t state;
+    uint32_t stack[TCB_TASK_STACK_SIZE];
+    uint32_t task_sp;
 
-    // TODO: For the future...
-    TaskState_Deleted,      ///< [FUTURE] Indicates that a task was deleted and will never run again.
-    TaskState_MAX_STATE,    ///< Used for validity checks
-} TCB_eTastStates_t;
+    void (*task_function)(void*);
 
-/// Structure for the task control block (TCB)
-typedef struct
-{
-    uint8_t u8TaskId;             ///< Identification of a task
-    uint8_t u8TaskPrio;           ///< priority of the task
-    TCB_eTastStates_t eTaskState; ///< the tasks state
+    uint8_t time_slice;
+} TCB_t;
 
-    uint32_t au32TaskStack[TCB_TASK_STACK_SIZE];    ///< Tasks stack. We will push our registers R4-R11 on the stack because PendSV pushes the rest of the registers on the stack too.
-    uint32_t u32TaskSP;                             ///< To store the current stack pointer. As an alternative, we could use an index 'u8IdxSP' which points to the current cell on the stack. The address the corresponds to &au32TaskStack[u8IdxSP]
-} TCB_sctTCB_t;
-
-#endif /* DOS_INC_TCB_H_ */
+#endif //RTOS_TCB2_H

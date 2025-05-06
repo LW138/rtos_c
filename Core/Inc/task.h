@@ -5,40 +5,28 @@
 #ifndef RTOS_TASK_H
 #define RTOS_TASK_H
 
+// System includes
 #include <stdint.h>
 
-#define TCB_TASK_STACK_SIZE                 ( 128u )
+// Local includes
+#include "tcb.h"
+#include "sched.h"
+#include "task.h"
 
-typedef enum {
-    TASK_READY,
-    TASK_RUNNING,
-    TASK_BLOCKED,
-    TASK_SUSPENDED
-} TCB_TaskState_t;
-
-typedef struct{
-    uint8_t task_id;
-    uint8_t priority;
-
-    TCB_TaskState_t state;
-    uint32_t stack[TCB_TASK_STACK_SIZE];
-    uint32_t u32TaskSP;
-
-    uint8_t time_slice;
-} TCB_t;
+#define DEFAULT_TASK_TIME_SLICE_IN_SECONDS 1
 
 
-// create a task object
-TCB_t task_create(void (*func)(void*), uint8_t priority, void* args);
+// we assume that task_id and priority can be hard codeded because the number of tasks is fixed.
+// that is why we did not implement an automatic id generation logic
+TCB_t task_create(void (*func)(void*), uint8_t task_id, uint8_t priority, void* args);
 
 // delete a task object
 void task_delete(uint8_t task_id);
 
-uint8_t get_task_id(void);
+// get the task control block of a task
+TCB_t* get_task_tcb(uint8_t task_id);
 
-TCB_t get_task_tcb(uint8_t task_id);
-
-uint8_t get_task_prio(void);
+void set_time_slice(uint8_t task_id, uint8_t time_slice);
 
 
 
