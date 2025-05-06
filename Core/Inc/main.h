@@ -31,7 +31,9 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include  "task.h"
+#include "task_manager.h"
+#include "sched.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

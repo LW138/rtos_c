@@ -10,8 +10,8 @@
 
 // Local includes
 #include "tcb.h"
-#include "sched.h"
 #include "task.h"
+#include "task_manager.h"
 
 #define DEFAULT_TASK_TIME_SLICE_IN_SECONDS 1
 
@@ -20,15 +20,8 @@
 // that is why we did not implement an automatic id generation logic
 TCB_t task_create(void (*func)(void*), uint8_t task_id, uint8_t priority, void* args);
 
-// delete a task object
-void task_delete(uint8_t task_id);
+void change_task_state(TCB_t* task, TCB_TaskState_t state);
 
-// get the task control block of a task
-TCB_t* get_task_tcb(uint8_t task_id);
-
-void set_time_slice(uint8_t task_id, uint8_t time_slice);
-
-
-
+void delete_task(TCB_t* task);
 
 #endif //RTOS_TASK_H

@@ -26,40 +26,16 @@ TCB_t task_create(void (*func)(void*), uint8_t task_id, uint8_t priority, void* 
     // Set the initial stack pointer to the top of the stack
     task.task_sp = (uint32_t)&task.stack[TCB_TASK_STACK_SIZE - 1];
 
-    // Set the time slice to default
-    task.time_slice = DEFAULT_TASK_TIME_SLICE_IN_SECONDS;
-
     // Set the function pointer
     task.task_function = func;
+
+    task_list[current_task_index] = task; // add the task to the task list
+    current_task_index ++; // increment the task index
 
     return task;
 }
 
-TCB_t* get_task_tcb(uint8_t task_id) {
-    // iterate through all scheduler tasks
-    for (uint8_t i = 0; i < MAX_NUMBER_OF_TASKS; i++) {
-        // check if the task id matches
-        if (task_list[i].task_id == task_id) {
-            return &task_list[i];
-        }
-    }
-    // return null if no task was found
-    TCB_t null_task;
-    memset(&null_task, 0, sizeof(TCB_t));
-    return &null_task;
-}
-
-
-void task_delete(uint8_t task_id) {
-    TCB_t* task = get_task_tcb(task_id);
-    if (task != NULL) {
-        task->state = TASK_SUSPENDED;
-    }
-}
-
-void set_time_slice(uint8_t task_id, uint8_t time_slice) {
-    TCB_t* task = get_task_tcb(task_id);
-    if (task != NULL) {
-        task->time_slice = time_slice;
-    }
+void change_task_state(TCB_t* task, TCB_TaskState_t state) {
+    // Change the state of the task
+    task->state = state;
 }

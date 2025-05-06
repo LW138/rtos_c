@@ -3,43 +3,52 @@
 //
 #include "sched.h"
 
+#include <stddef.h>
+
 void sched_init(void) {
     // Initialize the scheduler
     // This function can be used to initialize any data structures or variables needed for the scheduler
+    current_task_index = 0;
+    for (uint8_t i = 0; i < MAX_NUMBER_OF_TASKS; i++) {
+        task_list[i].state = TASK_SUSPENDED;
+    }
 }
 
 void sched_start(void) {
     // Start the scheduler
     // This function can be used to start the scheduler and begin task execution
+    while (1) {
+        // Wähle die nächste ausführbare Task
+        TCB_t* next_task = scheduler_select_next_task();
+        if (next_task != NULL && next_task->state == TASK_READY) {
+            // Führe die Task aus
+            next_task->task_function(NULL);
+        }
+    }
 }
 
 
 void scheduler_tick(void) {
     // This function is called on each tick interrupt
     // It can be used to manage task time slices and perform context switching
-}
-
-void sched_add_task(TCB_t task) {
-    if (current_task_index < MAX_NUMBER_OF_TASKS) {
-        task_list[current_task_index] = task;
-        current_task_index++;
-    }
-}
-
-
-void sched_remove_task(uint8_t task_id) {
-    // iterate through all scheduler tasks
+    // Diese Funktion wird bei jedem Tick-Interrupt aufgerufen
+    // Hier kannst du Zeit-Slices verwalten oder Tasks blockieren/entsperren
     for (uint8_t i = 0; i < current_task_index; i++) {
-        // check if the task id matches
-        if (task_list[i].task_id == task_id) {
-            // shift all following tasks to remove the task
-            for (uint8_t j = i; j < current_task_index - 1; j++) {
-                task_list[j] = task_list[j + 1];
-            }
-            current_task_index--;
-            break;
+        if (task_list[i].state == TASK_READY) {
+            // Beispiel: Reduziere verbleibende Zeit-Slices
+            // (Falls Zeit-Slice-Logik implementiert ist)
         }
     }
+}
+
+TCB_t* scheduler_select_next_task(void) {
+    // Wähle die nächste ausführbare Task basierend auf Priorität oder Round-Robin
+    for (uint8_t i = 0; i < current_task_index; i++) {
+        if (task_list[i].state == TASK_READY) {
+            return &task_list[i];
+        }
+    }
+    return NULL; // Keine ausführbare Task gefunden
 }
 
 

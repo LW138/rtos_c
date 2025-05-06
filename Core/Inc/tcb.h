@@ -23,8 +23,6 @@ typedef struct{
     uint32_t task_sp;
 
     void (*task_function)(void*);
-
-    uint8_t time_slice;
 } TCB_t;
 
 #endif //RTOS_TCB2_H

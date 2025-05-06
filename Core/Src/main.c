@@ -73,7 +73,13 @@ static void MX_USB_OTG_FS_PCD_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+// Beispiel-Task-Funktion
+void example_task(void* args) {
+  while (1) {
+    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+    HAL_Delay(500);
+  }
+}
 /* USER CODE END 0 */
 
 /**
@@ -113,17 +119,24 @@ int main(void)
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_PCD_Init();
   /* USER CODE BEGIN 2 */
-
+  // sched_init(); // Scheduler initialisieren
+  // task_create(example_task, 1, 1, NULL);
+  // sched_start(); // Scheduler starten
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    /* USER CODE END WHILE */
     // control LED
     HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-    HAL_Delay(2000);
+    HAL_Delay(1000);
+    // if (HAL_GPIO_ReadPin(BUTTON_EXTI13_GPIO_Port, BUTTON_EXTI13_Pin) == GPIO_PIN_RESET) {
+    //   HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+    // } else {
+    //   // Button is not pressed
+    // }
+    /* USER CODE END WHILE */
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
