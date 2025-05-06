@@ -17,12 +17,10 @@ typedef enum {
 typedef struct{
     uint8_t task_id;
     uint8_t priority;
-
+    uint32_t task_sp;
     TCB_TaskState_t state;
     uint32_t stack[TCB_TASK_STACK_SIZE];
-    uint32_t task_sp;
-
-    void (*task_function)(void*);
+    void (*task_func)(void*);
 } TCB_t;
 
 #endif //RTOS_TCB2_H

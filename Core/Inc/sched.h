@@ -8,6 +8,9 @@
 
 #include "task.h"
 
+extern TCB_t current_task;
+extern TCB_t next_task;
+
 void sched_init(void);
 void sched_start(void);
 void scheduler_block(TCB_t* task);

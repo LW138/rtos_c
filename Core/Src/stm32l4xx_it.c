@@ -22,6 +22,7 @@
 #include "stm32l4xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "sched.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -169,13 +170,36 @@ void DebugMon_Handler(void)
   */
 void PendSV_Handler(void)
 {
-  /* USER CODE BEGIN PendSV_IRQn 0 */
+    __disable_irq();
 
-  /* USER CODE END PendSV_IRQn 0 */
-  /* USER CODE BEGIN PendSV_IRQn 1 */
+    __asm volatile (
+        // Save callee-saved registers to current stack (MSP)
+            "mrs r0, msp\n"
+            "stmdb r0!, {r4-r11}\n"
 
-  /* USER CODE END PendSV_IRQn 1 */
+            // Save current MSP to current_task->task_sp
+            "ldr r1, =current_task\n"
+            "ldr r1, [r1]\n"
+            "str r0, [r1, #4]\n"
+
+            // Load next_task->task_sp into MSP
+            "ldr r2, =next_task\n"
+            "ldr r2, [r2]\n"
+            "ldr r0, [r2, #4]\n"
+
+            // Update current_task = next_task
+            "ldr r3, =current_task\n"
+            "str r2, [r3]\n"
+
+            // Restore callee-saved registers from new stack
+            "ldmia r0!, {r4-r11}\n"
+            "msr msp, r0\n"
+
+            // Return from interrupt — resume task
+            "bx lr\n"
+            );
 }
+
 
 /**
   * @brief This function handles System tick timer.

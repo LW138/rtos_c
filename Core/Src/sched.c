@@ -2,10 +2,24 @@
 // Created by luca on 05.05.25.
 //
 #include "sched.h"
-
+#include "task.h"
+#include "main.h"
 #include <stddef.h>
 
+
+TCB_t current_task;
+TCB_t next_task;
+
 void sched_init(void) {
+    current_task = task_create(NULL, 0, 0, NULL);
+    init_stack(&current_task, NULL, NULL);
+
+
+    next_task = task_create(NULL, 5, 5, NULL);
+    init_stack(&next_task, (void (*)(void *)) &example_task, NULL);
+
+
+
     // Initialize the scheduler
     // This function can be used to initialize any data structures or variables needed for the scheduler
     current_task_index = 0;
@@ -22,7 +36,7 @@ void sched_start(void) {
         TCB_t* next_task = scheduler_select_next_task();
         if (next_task != NULL && next_task->state == TASK_READY) {
             // Führe die Task aus
-            next_task->task_function(NULL);
+            next_task->task_func(NULL);
         }
     }
 }
@@ -33,6 +47,8 @@ void scheduler_tick(void) {
     // It can be used to manage task time slices and perform context switching
     // Diese Funktion wird bei jedem Tick-Interrupt aufgerufen
     // Hier kannst du Zeit-Slices verwalten oder Tasks blockieren/entsperren
+
+
     for (uint8_t i = 0; i < current_task_index; i++) {
         if (task_list[i].state == TASK_READY) {
             // Beispiel: Reduziere verbleibende Zeit-Slices
