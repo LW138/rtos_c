@@ -75,11 +75,36 @@ static void MX_USB_OTG_FS_PCD_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 // Beispiel-Task-Funktion
-void example_task(void) {
+void example_task(void *args) {
+    int count = 0;
   while (1) {
     HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-    HAL_Delay(500);
+    HAL_Delay(2000);
+    count++;
+    if (count == 5) {
+        count = 0;
+        TCB_t* temp = current_task;
+        current_task = next_task;
+        next_task = temp;
+        context_switch();
+    }
   }
+}
+
+void example_task2(void *args) {
+    int count = 0;
+    while (1) {
+        HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
+        HAL_Delay(1000);
+        count++;
+        if (count == 5) {
+            count = 0;
+            TCB_t* temp = current_task;
+            current_task = next_task;
+            next_task = temp;
+            context_switch();
+        }
+    }
 }
 
 
@@ -123,23 +148,28 @@ int main(void)
   MX_USB_OTG_FS_PCD_Init();
   /* USER CODE BEGIN 2 */
   init_pendsv();
+
+
+
+  init_tasks();
   sched_init(); // Scheduler initialisieren
-  current_task.state = TASK_RUNNING;
-  // task_create(example_task, 1, 1, NULL);
-  // sched_start(); // Scheduler starten
+
+  while(1) {
+
+  }
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
-      save_context();
+
+
     /* USER CODE END WHILE */
     // control LED
     //HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
     //HAL_Delay(2000);
     /* USER CODE BEGIN 3 */
-  }
+
   /* USER CODE END 3 */
 }
 

@@ -5,7 +5,7 @@
 #ifndef RTOS_TCB_H
 #define RTOS_TCB_H
 
-#define TCB_TASK_STACK_SIZE                 ( 128u )
+#define TCB_TASK_STACK_SIZE                 ( 32u )
 
 typedef enum {
     TASK_READY,
@@ -17,7 +17,7 @@ typedef enum {
 typedef struct{
     uint8_t task_id;
     uint8_t priority;
-    uint32_t task_sp;
+    uint32_t* task_sp;
     TCB_TaskState_t state;
     uint32_t stack[TCB_TASK_STACK_SIZE];
     void (*task_func)(void*);

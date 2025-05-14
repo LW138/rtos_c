@@ -5,27 +5,12 @@
 #include "task.h"
 #include "main.h"
 #include <stddef.h>
+#include "dispatcher.h"
 
-
-TCB_t current_task;
-TCB_t next_task;
 
 void sched_init(void) {
-    current_task = task_create(NULL, 0, 0, NULL);
-    init_stack(&current_task, NULL, NULL);
-
-
-    next_task = task_create(NULL, 5, 5, NULL);
-    init_stack(&next_task, (void (*)(void *)) &example_task, NULL);
-
-
-
-    // Initialize the scheduler
-    // This function can be used to initialize any data structures or variables needed for the scheduler
-    current_task_index = 0;
-    for (uint8_t i = 0; i < MAX_NUMBER_OF_TASKS; i++) {
-        task_list[i].state = TASK_SUSPENDED;
-    }
+    // This is the first context switch:
+    context_switch();
 }
 
 void sched_start(void) {

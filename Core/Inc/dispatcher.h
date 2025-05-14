@@ -6,12 +6,9 @@
 #define RTOS_DISPATCHER_H
 
 #include "task.h"
+#include "stdbool.h"
 
-void dispatch(TCB_t* current_task, TCB_t* next_task);
-
-void save_context();
-
-void load_context(TCB_t* task);
+extern bool first_switch;
 
 void context_switch();
 
