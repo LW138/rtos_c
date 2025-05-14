@@ -7,7 +7,7 @@
 
 #include "task.h"
 
-#define MAX_NUMBER_OF_TASKS 10
+#define MAX_NUMBER_OF_TASKS 3
 static TCB_t task_list[MAX_NUMBER_OF_TASKS];
 static uint8_t current_task_index = 0;
 

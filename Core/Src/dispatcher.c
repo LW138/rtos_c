@@ -7,12 +7,14 @@
 #include "stm32l475xx.h"
 #include "core_cm4.h"
 #include "cmsis_gcc.h"
+#include "sched.h"
+#include "tcb.h"
 
+bool first_switch = true;
 
-void save_context(){
+void context_switch(){
     trigger_pendsv();
 }
-
 
 /*
  * This function initializes the PendSV interrupt.
@@ -30,10 +32,4 @@ void init_pendsv(){
 void trigger_pendsv(void) {
     // this sets the PendSV interrupt to be pending
     SCB->ICSR |= SCB_ICSR_PENDSVSET_Msk;
-
-    // this ensures that the instruction is executed
-    __DSB();
-
-    //this ensures that the PendSV interrupt is executed
-    __ISB();
 }

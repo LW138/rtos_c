@@ -5,35 +5,29 @@
 // system includes
 #include <stdint.h>
 #include <string.h>
+#include <malloc.h>
 
 // local includes
 #include "task.h"
+#include "main.h"
 
-TCB_t task_create(void (*task_func)(void*), uint8_t task_id, uint8_t priority, void* args) {
+TCB_t* current_task;
+TCB_t* next_task;
+TCB_t* idle_task;
+
+void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, void* args) {
     // create a new task control block
-    TCB_t task;
+    //TCB_t* task = (TCB_t*)malloc(sizeof(TCB_t));
+    memset(task, 0, sizeof(TCB_t)); // initialize the task control block to zero
 
-    // set fixed values for task_id and priority
-    task.task_id = task_id;
-    task.priority = priority;
-
-    // Set task state to ready as this marks the task as ready to run
-    task.state = TASK_READY;
-
-    // Set the task function pointer to the provided function
-    task.task_func = task_func;
+    // set fixed values for task_id and priority as well as the task function and initial state
+    task->task_id = task_id;
+    task->priority = priority;
+    task->task_func = task_func;
+    task->state = TASK_READY;
 
     // Initialize the stack of the task
-    memset(task.stack, 0, sizeof(task.stack));
-
-    // Set the initial stack pointer to the top of the stack
-    task.task_sp = (uint32_t)&task.stack[TCB_TASK_STACK_SIZE - 1];
-
-    // Set the function pointer
-    task_list[current_task_index] = task; // add the task to the task list
-    current_task_index ++; // increment the task index
-
-    return task;
+    init_stack(task, task_func, NULL);
 }
 
 void change_task_state(TCB_t* task, TCB_TaskState_t state) {
@@ -42,28 +36,48 @@ void change_task_state(TCB_t* task, TCB_TaskState_t state) {
 }
 
 void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
-    uint32_t* stack_top = task->stack + TCB_TASK_STACK_SIZE;
+    // set the stack pointer to the end of the array because the stack grows downwards
+    uint32_t* sp = &task->stack[TCB_TASK_STACK_SIZE - 1];
 
-    // Inital Values for xPSR, PC, LR, R12, R3, R2, R1, R0
-    *(--stack_top) = 0x01000000;               // xPSR
-    *(--stack_top) = (uint32_t)task_func;      // PC
-    *(--stack_top) = 0xFFFFFFFD;               // LR (return to thread using MSP)
-    *(--stack_top) = 0x12121212;               // R12
-    *(--stack_top) = 0x03030303;               // R3
-    *(--stack_top) = 0x02020202;               // R2
-    *(--stack_top) = 0x01010101;               // R1
-    *(--stack_top) = (uint32_t)args;            // R0
+    // create an initial stack frame for the first context switch
+    *(--sp) = 0x01000000;               // PSR reset value
+    *(--sp) = (uint32_t)task_func;      // PC start of task function
+    *(--sp) = 0xFFFFFFFD;               // LR rest value
+    *(--sp) = 0x12121212;               // R12 dummy value
+    *(--sp) = 0x03030303;               // R3 dummy value
+    *(--sp) = 0x02020202;               // R2 dummy value
+    *(--sp) = 0x01010101;               // R1 dummy value
+    *(--sp) = (uint32_t)args;
 
-    // Inital values for R4-R11
-    *(--stack_top) = 0x11111111;               // R11
-    *(--stack_top) = 0x10101010;               // R10
-    *(--stack_top) = 0x09090909;               // R9
-    *(--stack_top) = 0x08080808;               // R8
-    *(--stack_top) = 0x07070707;               // R7
-    *(--stack_top) = 0x06060606;               // R6
-    *(--stack_top) = 0x05050505;               // R5
-    *(--stack_top) = 0x04040404;               // R4
+    // Inital values for R4-R11 with dummy data
+    *(--sp) = 0x11111111;
+    *(--sp) = 0x10101010;
+    *(--sp) = 0x09090909;
+    *(--sp) = 0x08080808;
+    *(--sp) = 0x07070707;
+    *(--sp) = 0x06060606;
+    *(--sp) = 0x05050505;
+    *(--sp) = 0x04040404;
 
-    task->task_sp = (uint32_t)stack_top;
+    task->task_sp = sp;
 }
+
+void init_tasks(void) {
+    //IDLE task init
+    task_create(&task_list[0], example_task, 1, 1, NULL);
+
+    // create the first task
+    task_create(&task_list[1], example_task2, 2, 2, NULL);
+
+    // create the second task
+    task_create(&task_list[2],NULL, 3, 3, NULL);
+
+    current_task = &task_list[1];
+    next_task = &task_list[0];
+
+    // Further tasks
+}
+
+
+
 

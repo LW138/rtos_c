@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "sched.h"
+#include "dispatcher.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -170,33 +171,65 @@ void DebugMon_Handler(void)
   */
 void PendSV_Handler(void)
 {
-    __disable_irq();
+    __asm volatile(
+            "cpsid f\n" //disable interrupts
+            );
 
-    __asm volatile (
-        // Save callee-saved registers to current stack (MSP)
-            "mrs r0, msp\n"
-            "stmdb r0!, {r4-r11}\n"
+    if (first_switch){
+        __asm volatile (
+                // Save current tasks registers to the MSP
+                "ldr r2, =next_task\n" // ldr loads the address of next_task to r2
+                "ldr r2, [r2]\n" // ldr dereferences the pointer to the structure of next_task to r2
+                "ldr r0, [r2, #4]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
 
-            // Save current MSP to current_task->task_sp
-            "ldr r1, =current_task\n"
-            "ldr r1, [r1]\n"
-            "str r0, [r1, #4]\n"
+                "ldmia r0!, {r4-r11}\n"
+                "msr msp, r0\n"
+                );
 
-            // Load next_task->task_sp into MSP
-            "ldr r2, =next_task\n"
-            "ldr r2, [r2]\n"
-            "ldr r0, [r2, #4]\n"
+        first_switch = false;
+    }else{
+        first_switch = false; //just for breakpoint
+        __asm volatile (
+                // save further registers
+                "mrs r0, msp\n" //save msp to r0
+                "stmdb r0!, {r4-r11}\n" // save r4-r11 to the stack (sp of current_task)
 
-            // Update current_task = next_task
-            "ldr r3, =current_task\n"
-            "str r2, [r3]\n"
+                );
+        first_switch = false; //just for breakpoint
+        __asm volatile (
+                //save msp to current_task->task_sp
+                "ldr r1, =current_task\n" // ldr loads the address of the pointer to current_task to r0
+                "ldr r1, [r1]\n" // ldr dereferences the pointer to the structure of current_task to r0
+                "str r0, [r1, #4]\n" // with an offset of 4 (4 byte, including padding, in struct is task_sp) store the current msp in current_task->task_sp
+                );
+        first_switch = false; //just for breakpoint
+        __asm volatile (
+                // load the next_task->task_sp
+                "ldr r2, =next_task\n" // ldr loads the address of next_task to r2
+                "ldr r2, [r2]\n" // ldr dereferences the pointer to the structure of next_task to r2
+                "ldr r0, [r2, #4]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
+                );
 
-            // Restore callee-saved registers from new stack
-            "ldmia r0!, {r4-r11}\n"
-            "msr msp, r0\n"
+        first_switch = false; //just for breakpoint
+        // Update current_task = next_task
+        /*__asm volatile (
+                "ldr r1, =current_task\n"
+                "str r2, [r1]\n"
+                );*/
 
-            // Return from interrupt — resume task
-            "bx lr\n"
+        first_switch = false; //just for breakpoint
+        __asm volatile (
+                // set register to next_task stack values and msp to next_task->task_sp
+                "ldmia r0!, {r4-r11}\n" // load r4-r11 from the stack (sp of next_task)
+                "msr msp, r0\n" // set msp to the value of next_task->task_sp
+                );
+
+        first_switch = false; //just for breakpoint
+    }
+
+    __asm volatile(
+            "cpsie f\n" // enable interrupts again
+            "bx lr\n"   // exit exception handler
             );
 }
 

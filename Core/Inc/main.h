@@ -226,7 +226,9 @@ void Error_Handler(void);
 #define ISM43362_DRDY_EXTI1_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
-void example_task(void);
+void example_task(void *args);
+
+void example_task2(void *args);
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
