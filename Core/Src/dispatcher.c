@@ -10,7 +10,7 @@
 #include "sched.h"
 #include "tcb.h"
 
-bool first_switch = true;
+volatile bool first_switch = true;
 
 void context_switch(){
     trigger_pendsv();
