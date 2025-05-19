@@ -75,17 +75,27 @@ static void MX_USB_OTG_FS_PCD_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 // Beispiel-Task-Funktion
+
+
+void idle(void *args){
+    int count = 0;
+    while (1) {
+        // Idle task does nothing, just waits for context switch
+        count++;
+        if (count == 5) {
+            count = 0;
+            context_switch();
+        }
+    }
+}
 void example_task(void *args) {
     int count = 0;
   while (1) {
     HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-    HAL_Delay(2000);
+    HAL_Delay(1000);
     count++;
     if (count == 5) {
         count = 0;
-        TCB_t* temp = current_task;
-        current_task = next_task;
-        next_task = temp;
         context_switch();
     }
   }
@@ -99,9 +109,6 @@ void example_task2(void *args) {
         count++;
         if (count == 5) {
             count = 0;
-            TCB_t* temp = current_task;
-            current_task = next_task;
-            next_task = temp;
             context_switch();
         }
     }
@@ -147,11 +154,15 @@ int main(void)
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_PCD_Init();
   /* USER CODE BEGIN 2 */
+
+
   init_pendsv();
 
-
+  //timer init
 
   init_tasks();
+
+
   sched_init(); // Scheduler initialisieren
 
   while(1) {

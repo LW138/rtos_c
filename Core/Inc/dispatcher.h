@@ -8,7 +8,8 @@
 #include "task.h"
 #include "stdbool.h"
 
-extern bool first_switch;
+
+extern volatile bool first_switch;
 
 void context_switch();
 

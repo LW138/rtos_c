@@ -63,19 +63,20 @@ void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
 }
 
 void init_tasks(void) {
+
     //IDLE task init
-    task_create(&task_list[0], example_task, 1, 1, NULL);
+    task_create(&task_list[0],idle, 0, 0, NULL);
 
     // create the first task
-    task_create(&task_list[1], example_task2, 2, 2, NULL);
+    task_create(&task_list[1], example_task, 1, 1, NULL);
 
     // create the second task
-    task_create(&task_list[2],NULL, 3, 3, NULL);
+    task_create(&task_list[2], example_task2, 2, 2, NULL);
 
+
+    idle_task = &task_list[1];
     current_task = &task_list[1];
-    next_task = &task_list[0];
-
-    // Further tasks
+    next_task = &task_list[2];
 }
 
 

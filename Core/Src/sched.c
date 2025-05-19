@@ -8,6 +8,16 @@
 #include "dispatcher.h"
 
 
+/*
+ * 1. Sched_init: init -> dann scheduler tick
+ * 2. Timer aufsetzen -> alle 1sek
+ * 3. ISR wird durch Timer ausgelöst
+ * 4. ISR ruft scheduler_tick auf
+ * 5. scheduler_tick ruft scheduler_select_next_task auf um den nächsten Task auszuwählen -> next_task wird neugesetzt
+ * 6. context_switch() wird aufgerufen
+ *
+ */
+
 void sched_init(void) {
     // This is the first context switch:
     context_switch();
