@@ -1,0 +1,136 @@
+//
+// Created by luca on 26.05.25.
+//
+
+
+#include "mutex.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <cmsis_gcc.h>
+
+void create_mutex(Mutex_t* mutex) {
+    // Initialize the mutex
+    mutex->id = mutex_id_counter++; // increment the global mutex ID counter
+    mutex->status = MUTEX_AVAILABLE;
+    mutex->owner = NULL; // no owner initially
+    mutex->waiting_task = NULL; // no tasks waiting initially
+}
+
+Mutex_AccessStatus_t lock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
+    //disable interrupts to ensure atomic access to the mutex
+    __disable_irq();
+
+    // 1. check if the mutex is already deleted
+    if (mutex->status == MUTEX_DELETED) {
+        __enable_irq();
+        return MUTEX_ERROR;
+    }
+
+    // 2. If the mutex is available, lock it
+    if (mutex->status == MUTEX_AVAILABLE) {
+        mutex->status = MUTEX_LOCKED;
+        mutex->owner = requesting_task;
+        __enable_irq();
+        return MUTEX_ACCESS_GRANTED;
+    }
+
+    // 3. If the mutex is already locked, add the task to the waiting queue
+    __enable_irq();
+    Mutex_WaitingTask_t* new_waiting_task = malloc(sizeof(Mutex_WaitingTask_t));
+    __disable_irq();
+    if (!new_waiting_task) {
+        return MUTEX_ERROR;
+    }
+
+    // Initialize the new waiting task
+    new_waiting_task->task = requesting_task;
+    new_waiting_task->next = NULL;
+
+    // If there are no waiting tasks, create a new waiting task
+    if (mutex->waiting_task == NULL) {
+        mutex->waiting_task = new_waiting_task;
+    }else {
+        // find the correct position to insert the new waiting task based on priority (higher priority value means lower priority)
+        Mutex_WaitingTask_t* current = mutex->waiting_task;
+        Mutex_WaitingTask_t* previous = NULL;
+
+        while (current != NULL && current->task->priority <= requesting_task->priority) {
+            previous = current;
+            current = current->next;
+        }
+
+        if (previous == NULL) {
+            // add to the beginning of the waiting list (make only sense if the new task has higher priority than the first waiting task)
+            new_waiting_task->next = mutex->waiting_task;
+            mutex->waiting_task = new_waiting_task;
+        } else {
+            // add to the middle or end of the waiting list
+            previous->next = new_waiting_task;
+            new_waiting_task->next = current;
+        }
+    }
+
+    // block the task until the mutex is available
+    requesting_task->state = TASK_BLOCKED;
+
+    __enable_irq();
+    return MUTEX_WAITING;
+}
+
+Mutex_AccessStatus_t unlock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
+    __disable_irq();
+
+    // 1. check if the mutex is already deleted
+    if (mutex->status == MUTEX_DELETED) {
+        __enable_irq();
+        return MUTEX_ERROR;
+    }
+
+    if (mutex->owner == NULL) {
+        __enable_irq();
+        return MUTEX_ERROR;
+    }
+
+    // 2. check if the requesting task is the owner of the mutex
+    if (mutex->owner->task_id != requesting_task->task_id) {
+        __enable_irq();
+        return MUTEX_ACCESS_DENIED; // access denied, only the owner can unlock the mutex
+    }
+
+    // 3. If there are tasks waiting for the mutex, wake up the first task in the waiting queue
+    if (mutex->waiting_task != NULL) {
+        Mutex_WaitingTask_t* waking_task = mutex->waiting_task;
+        mutex->waiting_task = waking_task->next; // remove the first task from the waiting queue
+        waking_task->task->state = TASK_READY; // set the task state to ready
+        mutex->owner = waking_task->task; // set the owner to the waking task
+        __enable_irq();
+        free(waking_task); // free the memory of the waking task
+    } else {
+        mutex->status = MUTEX_AVAILABLE; // set the mutex to available
+        mutex->owner = NULL; // clear the owner
+    }
+
+    __enable_irq();
+    return MUTEX_UNLOCKED; // access granted, mutex unlocked successfully
+}
+
+
+void info_mutex(Mutex_t* mutex) {
+    // TODO implement a function to print the mutex information
+    return;
+}
+
+void delete_mutex(Mutex_t* mutex) {
+    // 1. free the waiting tasks
+    Mutex_WaitingTask_t* current = mutex->waiting_task;
+    while (current != NULL) {
+        Mutex_WaitingTask_t* next = current->next;
+        free(current);
+        current = next;
+    }
+
+    // 2. set the mutex to deleted state
+    mutex->status = MUTEX_DELETED;
+    mutex->owner = NULL; // clear the owner
+    mutex->waiting_task = NULL; // clear the waiting task list
+}
