@@ -20,6 +20,8 @@
 #include "main.h"
 #include "dispatcher.h"
 #include "task.h"
+#include "timer.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -84,7 +86,7 @@ void idle(void *args){
         count++;
         if (count == 5) {
             count = 0;
-            context_switch();
+       //     context_switch();
         }
     }
 }
@@ -92,11 +94,11 @@ void example_task(void *args) {
     int count = 0;
   while (1) {
     HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-    HAL_Delay(1000);
+    HAL_Delay(100);
     count++;
     if (count == 5) {
         count = 0;
-        context_switch();
+     //   context_switch();
     }
   }
 }
@@ -105,16 +107,27 @@ void example_task2(void *args) {
     int count = 0;
     while (1) {
         HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
-        HAL_Delay(1000);
+        HAL_Delay(100);
         count++;
         if (count == 5) {
             count = 0;
-            context_switch();
+          //  context_switch();
         }
     }
 }
 
-
+void example_task3(void *args) {
+    int count = 0;
+    while (1) {
+        HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+        HAL_Delay(20);
+        count++;
+        if (count == 5) {
+            count = 0;
+          //  context_switch();
+        }
+    }
+}
 /* USER CODE END 0 */
 
 /**
@@ -129,7 +142,6 @@ int main(void)
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
-
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
 
@@ -156,14 +168,12 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
 
-  init_pendsv();
 
-  //timer init
+  init_pendsv();
+  init_sys_tick_timer();
 
   init_tasks();
-
-
-  sched_init(); // Scheduler initialisieren
+  init_sched(); // Scheduler initialisieren
 
   while(1) {
 

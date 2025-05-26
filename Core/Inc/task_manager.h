@@ -7,12 +7,12 @@
 
 #include "task.h"
 
-#define MAX_NUMBER_OF_TASKS 3
-static TCB_t task_list[MAX_NUMBER_OF_TASKS];
-static uint8_t current_task_index = 0;
+#define NUMBER_OF_TASKS 3
 
-void get_task_list(TCB_t* task_list_out);
-void add_task(TCB_t task);
-void remove_task(uint8_t task_id);
+extern TCB_t idle_task; // the idle task is a special task that is always running when no other task is ready
+extern TCB_t task_list[NUMBER_OF_TASKS];
+
+void init_tasks();
+void sort_tasks_by_priority(void);
 
 #endif //TASK_MANAGER_H

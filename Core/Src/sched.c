@@ -3,9 +3,8 @@
 //
 #include "sched.h"
 #include "task.h"
-#include "main.h"
-#include <stddef.h>
 #include "dispatcher.h"
+#include "task_manager.h"
 
 
 /*
@@ -18,48 +17,67 @@
  *
  */
 
-void sched_init(void) {
-    // This is the first context switch:
+
+TCB_t* current_task;
+TCB_t* next_task;
+bool is_context_switching = false;
+int8_t current_task_index = -1; // index of the currently running task in the task list
+
+//TCB_t ready_list[3];
+// all tasks that are ready to run
+
+void init_sched(void) {
+    // Initialize the scheduler
+    is_context_switching = true;
+
+    // Initialize the ready list with tasks from the task list
+    //for (uint8_t i = 0; i < current_task_count; i++) {
+    //    ready_list[i] = task_list[i];
+  //  }
+
+
+    // Start the scheduler
+    scheduler_tick();
+}
+
+void scheduler_tick(void) {
+    // check if the scheduler is already intialized because systick interrupt could be called before init_sched
+    if (is_context_switching == false){
+        return;
+    }
+
+    scheduler_select_next_task();
+
     context_switch();
 }
 
-void sched_start(void) {
-    // Start the scheduler
-    // This function can be used to start the scheduler and begin task execution
-    while (1) {
-        // Wähle die nächste ausführbare Task
-        TCB_t* next_task = scheduler_select_next_task();
-        if (next_task != NULL && next_task->state == TASK_READY) {
-            // Führe die Task aus
-            next_task->task_func(NULL);
-        }
-    }
-}
+void scheduler_select_next_task(void) {
+    // search for the highest priority in the task list of the task manager
+    uint8_t highest_priority = 99;
 
-
-void scheduler_tick(void) {
-    // This function is called on each tick interrupt
-    // It can be used to manage task time slices and perform context switching
-    // Diese Funktion wird bei jedem Tick-Interrupt aufgerufen
-    // Hier kannst du Zeit-Slices verwalten oder Tasks blockieren/entsperren
-
-
-    for (uint8_t i = 0; i < current_task_index; i++) {
+    for (int i = 0; i < NUMBER_OF_TASKS; i++) {
         if (task_list[i].state == TASK_READY) {
-            // Beispiel: Reduziere verbleibende Zeit-Slices
-            // (Falls Zeit-Slice-Logik implementiert ist)
+            if (task_list[i].priority < highest_priority) {
+                highest_priority = task_list[i].priority;
+            }
         }
     }
-}
 
-TCB_t* scheduler_select_next_task(void) {
-    // Wähle die nächste ausführbare Task basierend auf Priorität oder Round-Robin
-    for (uint8_t i = 0; i < current_task_index; i++) {
-        if (task_list[i].state == TASK_READY) {
-            return &task_list[i];
+    // 2. do Round-Robin within the highest priority tasks starting with the current task index to avoid starvation
+    for (int i = 1; i <= NUMBER_OF_TASKS; i++) {
+        int idx = (current_task_index + i) % NUMBER_OF_TASKS;
+        if (task_list[idx].state == TASK_READY &&
+            task_list[idx].priority == highest_priority) {
+            next_task = &task_list[idx];
+            current_task_index = idx;
+            return;
         }
     }
-    return NULL; // Keine ausführbare Task gefunden
+
+    // 3. if no task is in ready state, set the next task to the idle task
+    next_task = &idle_task;
+
+
 }
 
 

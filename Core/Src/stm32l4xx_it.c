@@ -43,7 +43,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
-
+static uint32_t ms_ticks = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -177,8 +177,7 @@ void PendSV_Handler(void)
 
     if (first_switch){
         __asm volatile (
-                // Save current tasks registers to the MSP
-                "ldr r2, =idle_task\n" // ldr loads the address of next_task to r2
+                "ldr r2, =next_task\n" // ldr loads the address of next_task to r2
                 "ldr r2, [r2]\n" // ldr dereferences the pointer to the structure of next_task to r2
                 "ldr r0, [r2, #4]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
 
@@ -187,6 +186,7 @@ void PendSV_Handler(void)
                 );
 
         first_switch = false;
+
     }else{
         __asm volatile (
                 // save further registers
@@ -217,11 +217,12 @@ void PendSV_Handler(void)
                 "msr msp, r0\n" // set msp to the value of next_task->task_sp
                 );
 
-        //TCB_t* temp = current_task;
-        current_task = next_task;
-        //next_task = temp;
+        current_task->state = TASK_READY;
     }
 
+
+    current_task = next_task;
+    current_task->state = TASK_RUNNING;
 
     __asm volatile(
             "cpsie f\n" // enable interrupts again
@@ -239,6 +240,13 @@ void SysTick_Handler(void)
 
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
+
+  ms_ticks++;
+  if (ms_ticks >= current_task->time_slice) {
+      ms_ticks = 0;
+      scheduler_tick();
+  }
+
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
   /* USER CODE END SysTick_IRQn 1 */
