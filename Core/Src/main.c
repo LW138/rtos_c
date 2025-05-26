@@ -174,7 +174,6 @@ int main(void)
 
   init_tasks();
   init_sched(); // Scheduler initialisieren
-
   while(1) {
 
   }
