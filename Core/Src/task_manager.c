@@ -1,36 +1,44 @@
 //
 // Created by niki0 on 06.05.2025.
 //
-# include "task_manager.h"
+#include "task_manager.h"
+#include "task.h"
+#include "main.h" // just for task function references
 
+TCB_t task_list[NUMBER_OF_TASKS];
+TCB_t idle_task;
 
+void init_tasks(void) {
 
-void get_task_list(TCB_t* task_list_out) {
-    // copy the task list to the output parameter
-    for (uint8_t i = 0; i < current_task_index; i++) {
-        task_list_out[i] = task_list[i];
-    }
+    // Note: the higher the priority value, the lower the priority of the task
+
+    //create idle task
+    task_create(&idle_task, idle, 0, 15, 500, NULL);
+
+    // create the first task
+    task_create(&task_list[0],example_task, 0, 3, 500, NULL);
+
+    // create the second task
+    task_create(&task_list[1], example_task2, 1, 3, 500, NULL);
+
+    // create the third task
+    task_create(&task_list[2], example_task3, 2, 4, 1, NULL);
+
+    sort_tasks_by_priority();
+
 }
 
-void add_task(TCB_t task) {
-    if (current_task_index < MAX_NUMBER_OF_TASKS) {
-        task_list[current_task_index] = task;
-        current_task_index++;
-    }
-}
 
-
-void remove_task(uint8_t task_id) {
-    // iterate through all scheduler tasks
-    for (uint8_t i = 0; i < current_task_index; i++) {
-        // check if the task id matches
-        if (task_list[i].task_id == task_id) {
-            // shift all following tasks to remove the task
-            for (uint8_t j = i; j < current_task_index - 1; j++) {
+void sort_tasks_by_priority(void) {
+    // Sort the task list by priority using a simple bubble sort
+    for (uint8_t i = 0; i < NUMBER_OF_TASKS; i++) {
+        for (uint8_t j = 0; j < NUMBER_OF_TASKS - i - 1; j++) {
+            if (task_list[j].priority > task_list[j + 1].priority) {
+                // Swap tasks
+                TCB_t temp = task_list[j];
                 task_list[j] = task_list[j + 1];
+                task_list[j + 1] = temp;
             }
-            current_task_index--;
-            break;
         }
     }
 }

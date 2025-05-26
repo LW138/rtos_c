@@ -19,6 +19,7 @@ typedef struct{
     uint8_t priority;
     uint32_t* task_sp;
     TCB_TaskState_t state;
+    uint32_t time_slice;
     uint32_t stack[TCB_TASK_STACK_SIZE];
     void (*task_func)(void*);
 } TCB_t;

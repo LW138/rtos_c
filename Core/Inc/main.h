@@ -231,6 +231,8 @@ void idle(void *args);
 void example_task(void *args);
 
 void example_task2(void *args);
+
+void example_task3(void *args);
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

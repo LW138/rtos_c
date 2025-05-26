@@ -9,13 +9,10 @@
 
 // local includes
 #include "task.h"
-#include "main.h"
 
-TCB_t* current_task;
-TCB_t* next_task;
-TCB_t* idle_task;
 
-void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, void* args) {
+
+void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, uint32_t time_slice, void* args) {
     // create a new task control block
     //TCB_t* task = (TCB_t*)malloc(sizeof(TCB_t));
     memset(task, 0, sizeof(TCB_t)); // initialize the task control block to zero
@@ -24,16 +21,13 @@ void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t
     task->task_id = task_id;
     task->priority = priority;
     task->task_func = task_func;
+    task->time_slice = time_slice;
     task->state = TASK_READY;
 
     // Initialize the stack of the task
     init_stack(task, task_func, NULL);
 }
 
-void change_task_state(TCB_t* task, TCB_TaskState_t state) {
-    // Change the state of the task
-    task->state = state;
-}
 
 void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
     // set the stack pointer to the end of the array because the stack grows downwards
@@ -60,23 +54,6 @@ void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
     *(--sp) = 0x04040404;
 
     task->task_sp = sp;
-}
-
-void init_tasks(void) {
-
-    //IDLE task init
-    task_create(&task_list[0],idle, 0, 0, NULL);
-
-    // create the first task
-    task_create(&task_list[1], example_task, 1, 1, NULL);
-
-    // create the second task
-    task_create(&task_list[2], example_task2, 2, 2, NULL);
-
-
-    idle_task = &task_list[1];
-    current_task = &task_list[1];
-    next_task = &task_list[2];
 }
 
 

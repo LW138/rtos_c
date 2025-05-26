@@ -9,14 +9,12 @@
 #include "task.h"
 
 extern TCB_t* current_task;
+extern int8_t current_task_index;
 extern TCB_t* next_task;
-extern TCB_t* idle_task;
+extern TCB_t ready_list[3]; // all tasks that are ready to run
 
-void sched_init(void);
-void sched_start(void);
-void scheduler_block(TCB_t* task);
-void scheduler_unblock(TCB_t* task);
-TCB_t* scheduler_select_next_task(void);
+void init_sched(void);
+void scheduler_select_next_task(void);
 void scheduler_tick(void);
 
 
