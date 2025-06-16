@@ -34,7 +34,7 @@ typedef enum{
 // this struct is used to represent a task that is waiting for a semaphore
 typedef struct {
     TCB_t* task; // pointer to the task that is waiting for the semaphore
-    struct Semaphore_t* next; // pointer to the next task in the waiting queue
+    struct Semaphore_WaitingTask_t* next; // pointer to the next task in the waiting queue
 } Semaphore_WaitingTask_t;
 
 

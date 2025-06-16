@@ -2,6 +2,8 @@
 // Created by luca on 05.05.25.
 //
 
+#include <stdint.h>
+
 #ifndef RTOS_TCB_H
 #define RTOS_TCB_H
 

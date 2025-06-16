@@ -19,7 +19,7 @@ void init_tasks(void) {
     task_create(&task_list[0],example_task, 0, 3, 500, NULL);
 
     // create the second task
-    task_create(&task_list[1], example_task2, 1, 3, 500, NULL);
+    task_create(&task_list[1], example_task2, 1, 3, 1000, NULL);
 
     // create the third task
     task_create(&task_list[2], example_task3, 2, 4, 1, NULL);
