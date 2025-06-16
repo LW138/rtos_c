@@ -4,6 +4,7 @@
 #include "task_manager.h"
 #include "task.h"
 #include "main.h" // just for task function references
+#include "SEGGER_SYSVIEW.h"
 
 TCB_t task_list[NUMBER_OF_TASKS];
 TCB_t idle_task;
@@ -13,16 +14,20 @@ void init_tasks(void) {
     // Note: the higher the priority value, the lower the priority of the task
 
     //create idle task
+    SEGGER_SYSVIEW_OnTaskCreate(0);
     task_create(&idle_task, idle, 0, 15, 500, NULL);
 
     // create the first task
-    task_create(&task_list[0],example_task, 0, 3, 500, NULL);
+    SEGGER_SYSVIEW_OnTaskCreate(1);
+    task_create(&task_list[0],example_task, 1, 3, 1000, NULL);
 
     // create the second task
-    task_create(&task_list[1], example_task2, 1, 3, 1000, NULL);
+    SEGGER_SYSVIEW_OnTaskCreate(2);
+    task_create(&task_list[1], example_task2, 2, 3, 1000, NULL);
 
     // create the third task
-    task_create(&task_list[2], example_task3, 2, 4, 1, NULL);
+    SEGGER_SYSVIEW_OnTaskCreate(3);
+    task_create(&task_list[2], example_task3, 3, 3, 1000, NULL);
 
     sort_tasks_by_priority();
 

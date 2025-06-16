@@ -169,6 +169,7 @@ void DebugMon_Handler(void)
 /**
   * @brief This function handles Pendable request for system service.
   */
+//__attribute__((naked))
 void PendSV_Handler(void)
 {
     __asm volatile(

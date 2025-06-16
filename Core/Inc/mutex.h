@@ -25,7 +25,7 @@ typedef enum{
 } Mutex_Status_t;
 
 typedef struct {
-    TCB_t* task; // pointer to the task that is waiting for the semaphore
+    TCB_t* task; // pointer to the task that is waiting for the mutex
     struct Mutex_WaitingTask_t* next; // pointer to the next task in the waiting queue
 } Mutex_WaitingTask_t;
 

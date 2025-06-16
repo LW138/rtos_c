@@ -7,7 +7,7 @@
 #ifndef RTOS_TCB_H
 #define RTOS_TCB_H
 
-#define TCB_TASK_STACK_SIZE                 ( 32u )
+#define TCB_TASK_STACK_SIZE                 ( 128u )
 
 typedef enum {
     TASK_READY,
