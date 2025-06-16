@@ -5,10 +5,13 @@
 
 #include "timer.h"
 #include "stm32l4xx.h"
+#include "SEGGER_SYSVIEW.h"
 
 #define TICK_INTERVAL_IN_SEC 0.001 // this is the interval for the SysTick timer in seconds (max 0.2 sec because of 80 MHz clock)
 
 void init_sys_tick_timer(void){
+    SEGGER_SYSVIEW_PrintfHost("Initializing SysTick timer with %f seconds interval", TICK_INTERVAL_IN_SEC);
+
     // the frequency of the system clock is currently 80 mhz
 
     // the systick register can only contain 24 bit values ( => 16.7 mhz)
