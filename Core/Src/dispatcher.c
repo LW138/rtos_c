@@ -9,6 +9,9 @@
 #include "cmsis_gcc.h"
 #include "sched.h"
 #include "tcb.h"
+#include "SEGGER_RTT.h"
+#include "SEGGER_SYSVIEW.h"
+
 
 volatile bool first_switch = true;
 
@@ -32,4 +35,5 @@ void init_pendsv(){
 void trigger_pendsv(void) {
     // this sets the PendSV interrupt to be pending
     SCB->ICSR |= SCB_ICSR_PENDSVSET_Msk;
+
 }
