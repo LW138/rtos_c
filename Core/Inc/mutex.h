@@ -24,9 +24,9 @@ typedef enum{
     MUTEX_DELETED
 } Mutex_Status_t;
 
-typedef struct {
+typedef struct Mutex_WaitingTask {
     TCB_t* task; // pointer to the task that is waiting for the mutex
-    struct Mutex_WaitingTask_t* next; // pointer to the next task in the waiting queue
+    struct Mutex_WaitingTask* next; // pointer to the next task in the waiting queue
 } Mutex_WaitingTask_t;
 
 typedef struct{
@@ -34,6 +34,7 @@ typedef struct{
     Mutex_Status_t status; // indicates if the mutex is locked or not
     TCB_t* owner; // pointer to the task that owns the mutex
     Mutex_WaitingTask_t* waiting_task; // pointer to the task that is waiting for the mutex
+    uint8_t original_priority; // original priority of the mutex owner (for priority inheritance)
 } Mutex_t;
 
 

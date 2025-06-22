@@ -18,9 +18,11 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include <stdio.h>
 #include "dispatcher.h"
 #include "task.h"
 #include "timer.h"
+#include "mutex.h"
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_SYSVIEW_Conf.h"
@@ -59,6 +61,11 @@ UART_HandleTypeDef huart3;
 
 PCD_HandleTypeDef hpcd_USB_OTG_FS;
 
+// Globale Variablen für Mutex-Test
+Mutex_t shared_mutex;
+uint32_t shared_resource = 0;
+uint32_t task_counters[3] = {0}; // Zähler für jeden Task
+
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
@@ -79,9 +86,7 @@ static void MX_USB_OTG_FS_PCD_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-// Beispiel-Task-Funktion
-
-
+// Idle Task
 void idle(void *args){
     int count = 0;
     while (1) {
@@ -93,6 +98,134 @@ void idle(void *args){
         }
     }
 }
+
+// Task mit hoher Priorität (niedrigere Zahl = höhere Priorität)
+void high_priority_task(void *args) {
+    int task_id = 0; // Task-ID für Zählerzuordnung
+    while (1) {
+        // Blinken der LED zur Identifizierung
+        for (int i = 0; i < 3; i++) {
+            HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+            HAL_Delay(100);
+            HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+            HAL_Delay(100);
+        }
+
+        SEGGER_SYSVIEW_PrintfHost("HIGH: Versuche Mutex zu sperren\r\n");
+        Mutex_AccessStatus_t status = lock_mutex(&shared_mutex, get_current_task());
+
+        if (status == MUTEX_ACCESS_GRANTED) {
+            SEGGER_SYSVIEW_PrintfHost("HIGH: Mutex gesperrt\r\n");
+            shared_resource++;
+            task_counters[task_id]++;
+
+            SEGGER_SYSVIEW_PrintfHost("HIGH: Ressource = %lu, Task verwendet Ressource %lu mal\r\n",
+                   shared_resource, task_counters[task_id]);
+
+            // Mutex-Informationen anzeigen
+            info_mutex(&shared_mutex);
+
+            // Simulieren Sie eine Aufgabe, die Zeit in Anspruch nimmt
+            HAL_Delay(500);
+
+            // Entsperren des Mutex
+            unlock_mutex(&shared_mutex, get_current_task());
+            SEGGER_SYSVIEW_PrintfHost("HIGH: Mutex freigegeben\r\n");
+        } else {
+            SEGGER_SYSVIEW_PrintfHost("HIGH: Konnte Mutex nicht sperren, Status: %d\r\n", status);
+        }
+
+        // Warten, bevor der nächste Versuch unternommen wird
+        HAL_Delay(1000);
+    }
+}
+
+// Task mit mittlerer Priorität
+void medium_priority_task(void *args) {
+    int task_id = 1; // Task-ID für Zählerzuordnung
+    while (1) {
+        // Blinken der LED zur Identifizierung
+        for (int i = 0; i < 2; i++) {
+            HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
+            HAL_Delay(200);
+            HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
+            HAL_Delay(200);
+        }
+
+        // Versuchen, den Mutex zu sperren
+        SEGGER_SYSVIEW_PrintfHost("MED: Versuche Mutex zu sperren\r\n");
+        Mutex_AccessStatus_t status = lock_mutex(&shared_mutex, get_current_task());
+
+        if (status == MUTEX_ACCESS_GRANTED) {
+            SEGGER_SYSVIEW_PrintfHost("MED: Mutex gesperrt\r\n");
+            // Kritischer Abschnitt - auf gemeinsame Ressource zugreifen
+            shared_resource++;
+            task_counters[task_id]++;
+
+            SEGGER_SYSVIEW_PrintfHost("MED: Ressource = %lu, Task verwendet Ressource %lu mal\r\n",
+                   shared_resource, task_counters[task_id]);
+
+            // Mutex-Informationen anzeigen
+            info_mutex(&shared_mutex);
+
+            // Simulieren Sie eine Aufgabe, die Zeit in Anspruch nimmt
+            HAL_Delay(800);
+
+            // Entsperren des Mutex
+            unlock_mutex(&shared_mutex, get_current_task());
+            SEGGER_SYSVIEW_PrintfHost("MED: Mutex freigegeben\r\n");
+        } else {
+            SEGGER_SYSVIEW_PrintfHost("MED: Konnte Mutex nicht sperren, Status: %d\r\n", status);
+        }
+
+        // Warten, bevor der nächste Versuch unternommen wird
+        HAL_Delay(1500);
+    }
+}
+
+// Task mit niedriger Priorität
+void low_priority_task(void *args) {
+    int task_id = 2; // Task-ID für Zählerzuordnung
+    while (1) {
+        // Blinken der LED zur Identifizierung
+        HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+        HAL_Delay(500);
+        HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+        HAL_Delay(500);
+
+        // Versuchen, den Mutex zu sperren
+        SEGGER_SYSVIEW_PrintfHost("LOW: Versuche Mutex zu sperren\r\n");
+        Mutex_AccessStatus_t status = lock_mutex(&shared_mutex, get_current_task());
+
+        if (status == MUTEX_ACCESS_GRANTED) {
+            SEGGER_SYSVIEW_PrintfHost("LOW: Mutex gesperrt\r\n");
+            // Kritischer Abschnitt - auf gemeinsame Ressource zugreifen
+            shared_resource++;
+            task_counters[task_id]++;
+
+            SEGGER_SYSVIEW_PrintfHost("LOW: Ressource = %lu, Task verwendet Ressource %lu mal\r\n",
+                   shared_resource, task_counters[task_id]);
+
+            // Mutex-Informationen anzeigen
+            info_mutex(&shared_mutex);
+
+            // Simulieren Sie eine Aufgabe, die sehr viel Zeit in Anspruch nimmt
+            // Dies demonstriert das Priority-Inheritance-Problem
+            HAL_Delay(2000);
+
+            // Entsperren des Mutex
+            unlock_mutex(&shared_mutex, get_current_task());
+            SEGGER_SYSVIEW_PrintfHost("LOW: Mutex freigegeben\r\n");
+        } else {
+            SEGGER_SYSVIEW_PrintfHost("LOW: Konnte Mutex nicht sperren, Status: %d\r\n", status);
+        }
+
+        // Warten, bevor der nächste Versuch unternommen wird
+        HAL_Delay(2000);
+    }
+}
+
+// Die alten Beispiel-Tasks behalten
 void example_task(void *args) {
     int count = 0;
   while (1) {
@@ -173,11 +306,17 @@ int main(void)
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
+
+  // Initialisieren des Mutex
+  create_mutex(&shared_mutex);
+  printf("Mutex initialisiert\r\n");
+
   init_pendsv();
   init_sys_tick_timer();
 
   init_tasks();
   init_sched(); // Scheduler initialisieren
+
   while(1) {
 
   }

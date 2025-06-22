@@ -19,15 +19,15 @@ void init_tasks(void) {
 
     // create the first task
     SEGGER_SYSVIEW_OnTaskCreate(1);
-    task_create(&task_list[0],example_task, 1, 3, 1000, NULL);
+    task_create(&task_list[0], medium_priority_task, 1, 4, 200, NULL);
 
     // create the second task
     SEGGER_SYSVIEW_OnTaskCreate(2);
-    task_create(&task_list[1], example_task2, 2, 3, 1000, NULL);
+    task_create(&task_list[1], low_priority_task, 2, 4, 200, NULL);
 
     // create the third task
     SEGGER_SYSVIEW_OnTaskCreate(3);
-    task_create(&task_list[2], example_task3, 3, 3, 1000, NULL);
+    task_create(&task_list[2], high_priority_task, 3, 5, 200, NULL);
 
     sort_tasks_by_priority();
 

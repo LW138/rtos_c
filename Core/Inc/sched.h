@@ -17,5 +17,6 @@ void init_sched(void);
 void scheduler_select_next_task(void);
 void scheduler_tick(void);
 
+TCB_t* get_current_task(void);
 
 #endif //RTOS_SCHED_H

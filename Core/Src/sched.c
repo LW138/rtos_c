@@ -27,6 +27,10 @@ int8_t current_task_index = -1; // index of the currently running task in the ta
 //TCB_t ready_list[3];
 // all tasks that are ready to run
 
+TCB_t* get_current_task(void) {
+    return current_task;
+}
+
 void init_sched(void) {
     // Initialize the scheduler
     is_context_switching = true;
@@ -107,5 +111,3 @@ void scheduler_select_next_task(void) {
                                   (unsigned int)next_task->task_id);
     }
 }
-
-

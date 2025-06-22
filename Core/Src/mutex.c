@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <cmsis_gcc.h>
+#include <stdio.h>
+#include "SEGGER_SYSVIEW.h"
 
 void create_mutex(Mutex_t* mutex) {
     // Initialize the mutex
@@ -17,6 +19,8 @@ void create_mutex(Mutex_t* mutex) {
 }
 
 Mutex_AccessStatus_t lock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
+    SEGGER_SYSVIEW_PrintfHost("MUTEX: Task %u (Prio: %u) requests mutex %d",
+                              requesting_task->task_id, requesting_task->priority, mutex->id);
     //disable interrupts to ensure atomic access to the mutex
     __disable_irq();
 
@@ -33,12 +37,19 @@ Mutex_AccessStatus_t lock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
         __enable_irq();
         return MUTEX_ACCESS_GRANTED;
     }
+    
+    // 3. Check if the same task is trying to lock the mutex it already owns
+    if (mutex->owner->task_id == requesting_task->task_id) {
+        __enable_irq();
+        return MUTEX_ACCESS_GRANTED; // Already owns it
+    }
 
-    // 3. If the mutex is already locked, add the task to the waiting queue
+    // 4. If the mutex is already locked, add the task to the waiting queue
     __enable_irq();
     Mutex_WaitingTask_t* new_waiting_task = malloc(sizeof(Mutex_WaitingTask_t));
     __disable_irq();
     if (!new_waiting_task) {
+        __enable_irq();
         return MUTEX_ERROR;
     }
 
@@ -49,7 +60,7 @@ Mutex_AccessStatus_t lock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
     // If there are no waiting tasks, create a new waiting task
     if (mutex->waiting_task == NULL) {
         mutex->waiting_task = new_waiting_task;
-    }else {
+    } else {
         // find the correct position to insert the new waiting task based on priority (higher priority value means lower priority)
         Mutex_WaitingTask_t* current = mutex->waiting_task;
         Mutex_WaitingTask_t* previous = NULL;
@@ -108,16 +119,54 @@ Mutex_AccessStatus_t unlock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
     } else {
         mutex->status = MUTEX_AVAILABLE; // set the mutex to available
         mutex->owner = NULL; // clear the owner
+        __enable_irq();
     }
-
-    __enable_irq();
     return MUTEX_UNLOCKED; // access granted, mutex unlocked successfully
 }
 
-
 void info_mutex(Mutex_t* mutex) {
-    // TODO implement a function to print the mutex information
-    return;
+    if (mutex == NULL) {
+        SEGGER_SYSVIEW_PrintfHost("Mutex is NULL\r\n");
+        return;
+    }
+    
+    SEGGER_SYSVIEW_PrintfHost("Mutex ID: %d\r\n", mutex->id);
+    
+    switch (mutex->status) {
+        case MUTEX_AVAILABLE:
+            SEGGER_SYSVIEW_PrintfHost("Status: AVAILABLE\r\n");
+            break;
+        case MUTEX_LOCKED:
+            SEGGER_SYSVIEW_PrintfHost("Status: LOCKED\r\n");
+            break;
+        case MUTEX_DELETED:
+            SEGGER_SYSVIEW_PrintfHost("Status: DELETED\r\n");
+            break;
+        default:
+            SEGGER_SYSVIEW_PrintfHost("Status: UNKNOWN\r\n");
+    }
+    
+    if (mutex->owner != NULL) {
+        SEGGER_SYSVIEW_PrintfHost("Owner Task ID: %d\r\n", mutex->owner->task_id);
+        SEGGER_SYSVIEW_PrintfHost("Owner Priority: %d\r\n", mutex->owner->priority);
+    } else {
+        SEGGER_SYSVIEW_PrintfHost("Owner: None\r\n");
+    }
+    
+    SEGGER_SYSVIEW_PrintfHost("Waiting Tasks: ");
+    Mutex_WaitingTask_t* current = mutex->waiting_task;
+    if (current == NULL) {
+        SEGGER_SYSVIEW_PrintfHost("None\r\n");
+    } else {
+        while (current != NULL) {
+            SEGGER_SYSVIEW_PrintfHost("Task %d (Prio %d) ", current->task->task_id, current->task->priority);
+            current = current->next;
+            if (current != NULL) {
+                SEGGER_SYSVIEW_PrintfHost("-> ");
+            }
+        }
+        SEGGER_SYSVIEW_PrintfHost("\r\n");
+    }
 }
 
 void delete_mutex(Mutex_t* mutex) {
