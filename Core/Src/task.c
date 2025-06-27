@@ -6,10 +6,11 @@
 #include <stdint.h>
 #include <string.h>
 #include <malloc.h>
+#include <stdio.h>
 
 // local includes
 #include "task.h"
-
+#include "SEGGER_SYSVIEW.h"
 
 
 void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, uint32_t time_slice, void* args) {
@@ -26,6 +27,19 @@ void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t
 
     // Initialize the stack of the task
     init_stack(task, task_func, NULL);
+
+    // log the creation of the task to SEGGER SystemView
+    char task_name[20];
+    snprintf(task_name, sizeof(task_name), "Task %d", task->task_id);
+
+    SEGGER_SYSVIEW_OnTaskCreate((U32)task);
+    SEGGER_SYSVIEW_NameResource((U32)task, task_name);
+    SEGGER_SYSVIEW_TASKINFO Info = {
+            .TaskID    = (U32)task,
+            .sName     = task_name,
+            .Prio      = task->priority,
+    };
+    SEGGER_SYSVIEW_SendTaskInfo(&Info);
 }
 
 
@@ -56,4 +70,46 @@ void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
     task->task_sp = sp;
 }
 
+void change_task_state(TCB_t* task, TCB_TaskState_t new_state) {
+    if (task == NULL) {
+        SEGGER_SYSVIEW_PrintfHost("Error: Task pointer is NULL");
+        return;
+    }
+
+    const char* current_state_name = get_task_state_name(task->state);
+    const char* new_state_name = get_task_state_name(new_state);
+
+    // this is needed to ensure that the task state change is logged correctly, SEGGER_SYSVIEW_PrintfHost can not handle %s directly
+    char log_message[128];
+    snprintf(log_message, sizeof(log_message), "Changing state of task %u from %s to %s",
+             (unsigned int)task->task_id, current_state_name, new_state_name);
+    SEGGER_SYSVIEW_PrintfHost(log_message);
+
+    // Log the state change to SEGGER SystemView
+    switch (new_state) {
+        case TASK_BLOCKED:
+            SEGGER_SYSVIEW_OnTaskStopReady((U32)task, 0); // protocol Task-Stop
+            return;
+        case TASK_READY:
+            SEGGER_SYSVIEW_OnTaskStartReady((U32)task); // protocol Task-Ready
+            break;
+        case TASK_SUSPENDED:
+            SEGGER_SYSVIEW_OnTaskStopReady((U32)task, 0); // protocol Task-Stop
+            break;
+        default:
+            break;
+    }
+
+    task->state = new_state;
+}
+
+const char* get_task_state_name(TCB_TaskState_t state) {
+    switch(state) {
+        case TASK_READY: return "TASK_READY";
+        case TASK_RUNNING: return "TASK_RUNNING";
+        case TASK_BLOCKED: return "TASK_BLOCKED";
+        case TASK_SUSPENDED: return "TASK_SUSPENDED";
+        default: return "UNKNOWN";
+    }
+}
 

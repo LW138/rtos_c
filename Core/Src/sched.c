@@ -24,38 +24,47 @@ TCB_t* next_task;
 bool is_context_switching = false;
 int8_t current_task_index = -1; // index of the currently running task in the task list
 
-//TCB_t ready_list[3];
-// all tasks that are ready to run
 
 TCB_t* get_current_task(void) {
     return current_task;
 }
 
 void init_sched(void) {
-    // Initialize the scheduler
+    // prepare scheduler for system view
+    SEGGER_SYSVIEW_NameMarker(SCHED_INIT, "Init Scheduler");
+    SEGGER_SYSVIEW_NameMarker(SCHED_TICK, "Scheduler Tick");
+    SEGGER_SYSVIEW_NameMarker(SCHED_TASK_SELECTION, "Task Selection");
+    SEGGER_SYSVIEW_NameMarker(SCHED_CONTEXT_SWITCH, "Context Switch");
+    SEGGER_SYSVIEW_NameMarker(SCHED_STOP, "Scheduler Stop");
+
+    // init the scheduler to start working
     is_context_switching = true;
 
+    // log the scheduler initialization
+    SEGGER_SYSVIEW_Mark(SCHED_INIT);
     SEGGER_SYSVIEW_PrintfHost("Scheduler initialized");
     // Start the scheduler
     scheduler_tick();
-
 }
 
 void scheduler_tick(void) {
-    SEGGER_SYSVIEW_PrintfHost("Scheduler tick");
+    SEGGER_SYSVIEW_OnTaskStopExec();
+    SEGGER_SYSVIEW_Mark(SCHED_TICK);
+
+    //SEGGER_SYSVIEW_PrintfHost("Scheduler tick");
+
     // check if the scheduler is already intialized because systick interrupt could be called before init_sched
     if (is_context_switching == false){
         return;
     }
 
     scheduler_select_next_task();
-
     context_switch();
 }
 
 
 void scheduler_select_next_task(void) {
-    SEGGER_SYSVIEW_PrintfHost("Scheduler selecting next task");
+    SEGGER_SYSVIEW_Mark(SCHED_TASK_SELECTION);
 
     // Remember current task for debugging
     TCB_t* old_next_task = next_task;

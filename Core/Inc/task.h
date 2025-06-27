@@ -16,7 +16,7 @@
 // that is why we did not implement an automatic id generation logic
 void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, uint32_t burst_time, void* args);
 void init_stack(TCB_t* task, void (*task_func)(void*), void* args);
-
-
+void change_task_state(TCB_t* task, TCB_TaskState_t new_state);
+const char* get_task_state_name(TCB_TaskState_t state);
 
 #endif //RTOS_TASK_H

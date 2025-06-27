@@ -8,6 +8,12 @@
 
 #include "task.h"
 
+#define SCHED_INIT   0
+#define SCHED_TICK   1
+#define SCHED_TASK_SELECTION  2
+#define SCHED_CONTEXT_SWITCH 3
+#define SCHED_STOP 4
+
 extern TCB_t* current_task;
 extern int8_t current_task_index;
 extern TCB_t* next_task;

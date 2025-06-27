@@ -14,8 +14,9 @@
 volatile bool first_switch = true;
 
 void context_switch() {
+    SEGGER_SYSVIEW_Mark(SCHED_CONTEXT_SWITCH);
     if (current_task) {
-        SEGGER_SYSVIEW_PrintfHost("Context-Switch intialized from task %u (Prio: %u, State: %u)",
+        SEGGER_SYSVIEW_PrintfHost("Context-Switch initialized from task %u (Prio: %u, State: %u)",
                                   (unsigned int)current_task->task_id,
                                   (unsigned int)current_task->priority,
                                   (unsigned int)current_task->state);
@@ -49,15 +50,14 @@ void trigger_pendsv(void) {
         uint32_t next_sp = (uint32_t)next_task->task_sp;
         uint8_t next_state = next_task->state;
 
-        // detailed logging of new task
-        SEGGER_SYSVIEW_PrintfHost("TASK Change to Task %u (Prio: %u, SP: 0x%08x, State: %u)",
+        // protocol Task-Actiavation
+        SEGGER_SYSVIEW_PrintfHost("Activating Task %u (Prio: %u, SP: 0x%08x, State: %u)",
                                   (unsigned int)next_id,
                                   (unsigned int)next_prio,
                                   next_sp,
                                   (unsigned int)next_state);
-
-        // protocol Task-Actiavation
-        SEGGER_SYSVIEW_OnTaskStartExec(next_task->task_id);
+        SEGGER_SYSVIEW_MarkStop(SCHED_STOP);
+        SEGGER_SYSVIEW_OnTaskStartExec((U32)next_task);
     } else {
         SEGGER_SYSVIEW_PrintfHost("WARNING: next_task is NULL!");
     }
