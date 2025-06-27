@@ -14,19 +14,15 @@ void init_tasks(void) {
     // Note: the higher the priority value, the lower the priority of the task
 
     //create idle task
-    SEGGER_SYSVIEW_OnTaskCreate(0);
     task_create(&idle_task, idle, 0, 15, 500, NULL);
 
     // create the first task
-    SEGGER_SYSVIEW_OnTaskCreate(1);
     task_create(&task_list[0], medium_priority_task, 1, 4, 200, NULL);
 
     // create the second task
-    SEGGER_SYSVIEW_OnTaskCreate(2);
     task_create(&task_list[1], low_priority_task, 2, 4, 200, NULL);
 
     // create the third task
-    SEGGER_SYSVIEW_OnTaskCreate(3);
     task_create(&task_list[2], high_priority_task, 3, 5, 200, NULL);
 
     sort_tasks_by_priority();
