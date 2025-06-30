@@ -21,8 +21,7 @@ void context_switch() {
                                   (unsigned int)current_task->priority,
                                   (unsigned int)current_task->state);
 
-        // protocol Task-Stop
-        SEGGER_SYSVIEW_OnTaskStopReady(current_task->task_id, 0);
+
     } else {
         SEGGER_SYSVIEW_PrintfHost("Context-Switch without current task (first switch?)");
     }
@@ -57,6 +56,7 @@ void trigger_pendsv(void) {
                                   next_sp,
                                   (unsigned int)next_state);
         SEGGER_SYSVIEW_MarkStop(SCHED_STOP);
+        SEGGER_SYSVIEW_OnTaskStartReady((U32)current_task);
         SEGGER_SYSVIEW_OnTaskStartExec((U32)next_task);
     } else {
         SEGGER_SYSVIEW_PrintfHost("WARNING: next_task is NULL!");
