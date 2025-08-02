@@ -20,6 +20,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32l4xx_it.h"
+#include "SEGGER_SYSVIEW.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "sched.h"
@@ -237,21 +238,18 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
-  /* USER CODE BEGIN SysTick_IRQn 0 */
 
-  /* USER CODE END SysTick_IRQn 0 */
-  HAL_IncTick();
+    // 2) Dein bestehender Code
+    HAL_IncTick();
+    ms_ticks++;
+    if (ms_ticks >= current_task->time_slice) {
+        ms_ticks = 0;
+        scheduler_tick();
+    }
 
-  ms_ticks++;
-  if (ms_ticks >= current_task->time_slice) {
-      ms_ticks = 0;
-      scheduler_tick();
-  }
 
-  /* USER CODE BEGIN SysTick_IRQn 1 */
-
-  /* USER CODE END SysTick_IRQn 1 */
 }
+
 
 /******************************************************************************/
 /* STM32L4xx Peripheral Interrupt Handlers                                    */

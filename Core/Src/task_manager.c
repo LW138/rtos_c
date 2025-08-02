@@ -12,20 +12,20 @@ TCB_t idle_task;
 void init_tasks(void) {
 
     // Note: the higher the priority value, the lower the priority of the task
-
+    SEGGER_SYSVIEW_PrintfHost("Initializing tasks");
     //create idle task
     task_create(&idle_task, idle, 0, 15, 500, NULL);
 
     // create the first task
-    task_create(&task_list[0], medium_priority_task, 1, 4, 200, NULL);
+    task_create(&task_list[0], low_priority_task, 1, 3, 200, NULL);
 
     // create the second task
-    task_create(&task_list[1], low_priority_task, 2, 4, 200, NULL);
+    task_create(&task_list[1], medium_priority_task, 2, 3, 500, NULL);
 
     // create the third task
-    task_create(&task_list[2], high_priority_task, 3, 5, 200, NULL);
+    task_create(&task_list[2], high_priority_task, 3, 4, 5000, NULL);
 
-    sort_tasks_by_priority();
+//sort_tasks_by_priority();
 
 }
 
