@@ -64,6 +64,7 @@ Additional information:
   which then needs to be properly configured.
 */
 
+// SystemView/Config/SEGGER_SYSVIEW_Conf.h
 #ifndef SEGGER_SYSVIEW_CONF_H
 #define SEGGER_SYSVIEW_CONF_H
 
@@ -73,42 +74,31 @@ Additional information:
 *
 **********************************************************************
 */
+// Die Frequenz des CPU-Kerns.
+#define SEGGER_SYSVIEW_CPU_FREQ         SystemCoreClock
+// Die Frequenz des Zeitstempel-Zählers (DWT_CYCCNT zählt mit CPU-Takt).
+#define SEGGER_SYSVIEW_TIMESTAMP_FREQ   SystemCoreClock
 
-//
-// Use full cycle counter for higher precision
-//
-#define SEGGER_SYSVIEW_GET_TIMESTAMP() (*(U32 *)(0xE0001004))
-#define SEGGER_SYSVIEW_TIMESTAMP_BITS (32)
-//
-// Use cycle counter divided by 16 for smaller size / bandwidth
-//
-#define SEGGER_SYSVIEW_GET_TIMESTAMP() ((*(U32 *)(0xE0001004)) >> 4)
-#define SEGGER_SYSVIEW_TIMESTAMP_BITS (28)
+// Definieren Sie die Frequenz des SysTick-Timers.
+// Standardmäßig ist der SysTick in STM32-Projekten auf 1000 Hz (1ms pro Tick) konfiguriert.
+// Diese Definition ist entscheidend für die korrekte Zeitanzeige in SystemView.
+#define SYSTICK_FREQUENCY               1000
 
-#define SEGGER_SYSVIEW_GET_INTERRUPT_ID() ((*(U32 *)(0xE000ED04)) & 0x1FF)
+// RAM-Basisadresse für SystemView.
+#define SEGGER_SYSVIEW_RAM_BASE         0x20000000
 
+// Verwende den vollen 32-Bit DWT-Zykluszähler für maximale Präzision.
+#define SEGGER_SYSVIEW_GET_TIMESTAMP()      (*((volatile U32 *)0xE0001004))
+#define SEGGER_SYSVIEW_TIMESTAMP_BITS       32
 
-#define SEGGER_RTT_LOCK() { \
-unsigned int LockState; \
-__asm volatile ("mrs %0, basepri \n\t" \
-            "mov r1, $32 \n\t" \
-            "msr basepri, r1 \n\t" \
-            : "=r" (LockState) \
-            : \
-            : "r1" \
-        );
-#define SEGGER_RTT_UNLOCK() __asm volatile ("msr basepri, %0 \n\t" \
-            : \
-            : "r" (LockState) \
-            : \
-            ); \
-        }
-//
-// Define SystemView locking in SEGGER_SYSVIEW_Conf.h
-//
-#define SEGGER_SYSVIEW_LOCK() SEGGER_RTT_LOCK()
-#define SEGGER_SYSVIEW_UNLOCK() SEGGER_RTT_UNLOCK()
+// Lese die aktive Interrupt-Nummer aus dem ICSR-Register.
+#define SEGGER_SYSVIEW_GET_INTERRUPT_ID()   (*((volatile U32 *)0xE000ED04) & 0x1FF)
 
-#endif  // SEGGER_SYSVIEW_CONF_H
+// Locking-Mechanismus für SystemView.
+// Leitet die Aufrufe an das RTT-Locking weiter.
+#define SEGGER_SYSVIEW_LOCK()               SEGGER_RTT_LOCK()
+#define SEGGER_SYSVIEW_UNLOCK()             SEGGER_RTT_UNLOCK()
+
+#endif // SEGGER_SYSVIEW_CONF_H
 
 /*************************** End of file ****************************/

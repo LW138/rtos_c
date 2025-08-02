@@ -9,7 +9,7 @@
 #include "stdbool.h"
 
 
-extern volatile bool first_switch;
+extern bool first_switch;
 
 void context_switch();
 

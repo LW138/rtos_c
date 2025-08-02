@@ -101,7 +101,7 @@ void idle(void *args){
 
 // Task mit hoher Priorität (niedrigere Zahl = höhere Priorität)
 void high_priority_task(void *args) {
-    int task_id = 0; // Task-ID für Zählerzuordnung
+    int task_id = 3; // Task-ID für Zählerzuordnung
     while (1) {
         // Blinken der LED zur Identifizierung
         for (int i = 0; i < 3; i++) {
@@ -142,7 +142,7 @@ void high_priority_task(void *args) {
 
 // Task mit mittlerer Priorität
 void medium_priority_task(void *args) {
-    int task_id = 1; // Task-ID für Zählerzuordnung
+    int task_id = 2; // Task-ID für Zählerzuordnung
     while (1) {
         // Blinken der LED zur Identifizierung
         for (int i = 0; i < 2; i++) {
@@ -185,7 +185,7 @@ void medium_priority_task(void *args) {
 
 // Task mit niedriger Priorität
 void low_priority_task(void *args) {
-    int task_id = 2; // Task-ID für Zählerzuordnung
+    int task_id = 1; // Task-ID für Zählerzuordnung
     while (1) {
         // Blinken der LED zur Identifizierung
         HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
@@ -302,8 +302,14 @@ int main(void)
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_PCD_Init();
   /* USER CODE BEGIN 2 */
-  SEGGER_RTT_Init();
-  SEGGER_SYSVIEW_Conf();
+    CoreDebug->DEMCR    |= CoreDebug_DEMCR_TRCENA_Msk;
+    DWT->CTRL           |= DWT_CTRL_CYCCNTENA_Msk;
+    ITM->TCR             = ITM_TCR_ITMENA_Msk
+                           | ITM_TCR_TSENA_Msk
+                           | ITM_TCR_SYNCENA_Msk;
+    ITM->TER            |= (1UL << 0);
+    SEGGER_RTT_Init();
+    SEGGER_SYSVIEW_Init(SystemCoreClock, SystemCoreClock, NULL, NULL);
   SEGGER_SYSVIEW_Start();
 
 

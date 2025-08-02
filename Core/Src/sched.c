@@ -35,24 +35,17 @@ void init_sched(void) {
     SEGGER_SYSVIEW_NameMarker(SCHED_TICK, "Scheduler Tick");
     SEGGER_SYSVIEW_NameMarker(SCHED_TASK_SELECTION, "Task Selection");
     SEGGER_SYSVIEW_NameMarker(SCHED_CONTEXT_SWITCH, "Context Switch");
-    SEGGER_SYSVIEW_NameMarker(SCHED_STOP, "Scheduler Stop");
 
     SEGGER_SYSVIEW_Mark(SCHED_INIT);
-
-    // init the scheduler to start working
-    is_context_switching = true;
-
-    // log the scheduler initialization
     SEGGER_SYSVIEW_PrintfHost("Scheduler initialized");
+
     // Start the scheduler
+    is_context_switching = true;
     scheduler_tick();
 }
 
 void scheduler_tick(void) {
-    if(!first_switch){
-        SEGGER_SYSVIEW_OnTaskStopExec();
-    }
-
+    SEGGER_SYSVIEW_OnTaskStopExec();
     SEGGER_SYSVIEW_Mark(SCHED_TICK);
 
     //SEGGER_SYSVIEW_PrintfHost("Scheduler tick");
@@ -63,6 +56,7 @@ void scheduler_tick(void) {
     }
 
     scheduler_select_next_task();
+
     context_switch();
 }
 
