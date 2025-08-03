@@ -235,13 +235,13 @@ void example_task3(void *args) {
 Semaphore_t button_sem;
 
 void init_button_semaphore(void) {
-    Semaphore_Create(&button_sem);
-    Semaphore_Taken(&button_sem);
+    create_semaphore(&button_sem);
+    take_semaphore(&button_sem);
 }
 
 void led_blink_task(void *args) {
     while (1) {
-        Semaphore_AccessStatus_t status = Semaphore_Acquire_Blocking(&button_sem, current_task);
+        Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&button_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED) {
             SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task, Semaphore erworben\r\n");
@@ -251,7 +251,7 @@ void led_blink_task(void *args) {
               HAL_Delay(200);
             }
 
-            //Semaphore_Taken(&button_sem);
+            //take_semaphore(&button_sem);
         }else {
           scheduler_tick();
         }
@@ -260,7 +260,7 @@ void led_blink_task(void *args) {
 
 void led_blink_task_2(void *args) {
   while (1) {
-    Semaphore_AccessStatus_t status = Semaphore_Acquire_Blocking(&button_sem, current_task);
+    Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&button_sem, current_task);
 
     if (status == SEMAPHORE_ACCESS_GRANTED) {
       SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task 2, Semaphore erworben\r\n");
@@ -270,7 +270,7 @@ void led_blink_task_2(void *args) {
         HAL_Delay(100);
       }
 
-      //Semaphore_Taken(&button_sem);
+      //take_semaphore(&button_sem);
     } else {
       scheduler_tick();
     }

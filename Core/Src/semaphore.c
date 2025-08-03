@@ -4,14 +4,14 @@
 #include <cmsis_gcc.h> // Für __disable_irq, __enable_irq
 #include "SEGGER_SYSVIEW.h"
 
-void Semaphore_Create(Semaphore_t* sem) {
+void create_semaphore(Semaphore_t* sem) {
     sem->status = SEMAPHORE_AVAILABLE;
     sem->waiting_task = NULL;
 }
 
-void Semaphore_Taken(Semaphore_t* sem) {
+void take_semaphore(Semaphore_t* sem) {
     __disable_irq();
-    SEGGER_SYSVIEW_PrintfHost(">>>Semaphore_Taken");
+    SEGGER_SYSVIEW_PrintfHost(">>>take_semaphore");
     if (sem->status == SEMAPHORE_DELETED) {
         __enable_irq();
         return;
@@ -20,7 +20,7 @@ void Semaphore_Taken(Semaphore_t* sem) {
     __enable_irq();
 }
 
-void Semaphore_Delete(Semaphore_t* sem) {
+void delete_semaphore(Semaphore_t* sem) {
     __disable_irq();
     Semaphore_WaitingTask_t* current = sem->waiting_task;
     while (current != NULL) {
@@ -33,7 +33,7 @@ void Semaphore_Delete(Semaphore_t* sem) {
     __enable_irq();
 }
 
-Semaphore_AccessStatus_t Semaphore_Acquire_Blocking(Semaphore_t* sem, TCB_t* requesting_task) {
+Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* requesting_task) {
     __disable_irq();
 
     if (sem->status == SEMAPHORE_DELETED) {
@@ -91,7 +91,7 @@ Semaphore_AccessStatus_t Semaphore_Acquire_Blocking(Semaphore_t* sem, TCB_t* req
     return SEMAPHORE_WAITING;
 }
 
-Semaphore_AccessStatus_t Semaphore_Acquire_Non_Blocking(Semaphore_t* sem, TCB_t* requesting_task) {
+Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t* requesting_task) {
     __disable_irq();
 
     if (sem->status == SEMAPHORE_DELETED) {
@@ -145,10 +145,10 @@ Semaphore_AccessStatus_t Semaphore_Acquire_Non_Blocking(Semaphore_t* sem, TCB_t*
     return SEMAPHORE_WAITING;
 }
 
-Semaphore_AccessStatus_t Semaphore_Release(Semaphore_t* sem) {
+Semaphore_AccessStatus_t release_semaphore(Semaphore_t* sem) {
     __disable_irq();
 
-    SEGGER_SYSVIEW_PrintfHost(">>>Semaphore_Release");
+    SEGGER_SYSVIEW_PrintfHost(">>>release_semaphore");
 
     if (sem->status == SEMAPHORE_DELETED) {
         __enable_irq();
@@ -173,9 +173,9 @@ Semaphore_AccessStatus_t Semaphore_Release(Semaphore_t* sem) {
     }
 }
 
-void Semaphore_Flush(Semaphore_t* sem) {
+void flush_semaphore(Semaphore_t* sem) {
     __disable_irq();
-    SEGGER_SYSVIEW_PrintfHost(">>>Semaphore_Flush");
+    SEGGER_SYSVIEW_PrintfHost(">>>flush_semaphore");
 
     Semaphore_WaitingTask_t* current = sem->waiting_task;
     while (current != NULL) {
@@ -190,7 +190,7 @@ void Semaphore_Flush(Semaphore_t* sem) {
     __enable_irq();
 }
 
-void Semaphore_Info(Semaphore_t* sem) {
+void info_semaphore(Semaphore_t* sem) {
     if (sem == NULL) {
         printf("Semaphore is NULL\n");
         return;
