@@ -260,36 +260,38 @@ void init_button_semaphore(void) {
 
 void led_blink_task(void *args) {
     while (1) {
-        Semaphore_AccessStatus_t status = Semaphore_Acquire(&button_sem, current_task);
+        Semaphore_AccessStatus_t status = Semaphore_Acquire_Blocking(&button_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED) {
             SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task, Semaphore erworben\r\n");
             for (int i = 0; i < 5; i++)
             {
-              SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task, Semaphore erworben\r\n");
               HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
               HAL_Delay(200);
             }
 
             //Semaphore_Taken(&button_sem);
+        }else {
+          scheduler_tick();
         }
     }
 }
 
 void led_blink_task_2(void *args) {
   while (1) {
-    Semaphore_AccessStatus_t status = Semaphore_Acquire(&button_sem, current_task);
+    Semaphore_AccessStatus_t status = Semaphore_Acquire_Blocking(&button_sem, current_task);
 
     if (status == SEMAPHORE_ACCESS_GRANTED) {
-      SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task2222222222, Semaphore erworben\r\n");
+      SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task 2, Semaphore erworben\r\n");
       for (int i = 0; i < 20; i++)
       {
-        SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task2222222222, Semaphore erworben\r\n");
         HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
         HAL_Delay(100);
       }
 
       //Semaphore_Taken(&button_sem);
+    } else {
+      scheduler_tick();
     }
   }
 }
