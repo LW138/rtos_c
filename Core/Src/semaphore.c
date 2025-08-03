@@ -1,0 +1,211 @@
+#include "semaphore.h"
+#include <stdlib.h>
+#include <stdio.h>
+#include <cmsis_gcc.h> // Für __disable_irq, __enable_irq
+#include "SEGGER_SYSVIEW.h"
+
+void Semaphore_Create(Semaphore_t* sem) {
+    sem->status = SEMAPHORE_AVAILABLE;
+    sem->waiting_task = NULL;
+}
+
+void Semaphore_Taken(Semaphore_t* sem) {
+    __disable_irq();
+    if (sem->status == SEMAPHORE_DELETED) {
+        __enable_irq();
+        return;
+    }
+    sem->status = SEMAPHORE_TAKEN;
+    __enable_irq();
+}
+
+void Semaphore_Delete(Semaphore_t* sem) {
+    __disable_irq();
+    Semaphore_WaitingTask_t* current = sem->waiting_task;
+    while (current != NULL) {
+        Semaphore_WaitingTask_t* next = current->next;
+        free(current);
+        current = next;
+    }
+    sem->status = SEMAPHORE_DELETED;
+    sem->waiting_task = NULL;
+    __enable_irq();
+}
+
+Semaphore_AccessStatus_t Semaphore_Acquire_Blocking(Semaphore_t* sem, TCB_t* requesting_task) {
+    __disable_irq();
+
+    if (sem->status == SEMAPHORE_DELETED) {
+        __enable_irq();
+        return SEMAPHORE_ERROR;
+    }
+
+    if (sem->status == SEMAPHORE_AVAILABLE) {
+        sem->status == SEMAPHORE_TAKEN;
+        __enable_irq();
+        return SEMAPHORE_ACCESS_GRANTED;
+    }
+    // check if the requesting task is already in the waiting list
+    Semaphore_WaitingTask_t* current_task = sem->waiting_task;
+    while (current_task != NULL) {
+        if (current_task->task == requesting_task) {
+            __enable_irq();
+            requesting_task->state = TASK_BLOCKED;
+            return SEMAPHORE_WAITING;
+        }
+        current_task = current_task->next;
+    }
+
+    Semaphore_WaitingTask_t* new_waiting_task = malloc(sizeof(Semaphore_WaitingTask_t));
+    if (!new_waiting_task) {
+        __enable_irq();
+        return SEMAPHORE_ERROR;
+    }
+    new_waiting_task->task = requesting_task;
+    new_waiting_task->next = NULL;
+
+    if (sem->waiting_task == NULL) {
+        sem->waiting_task = new_waiting_task;
+    } else {
+        Semaphore_WaitingTask_t* current = sem->waiting_task;
+        Semaphore_WaitingTask_t* previous = NULL;
+
+        while (current != NULL && current->task->priority <= requesting_task->priority) {
+            previous = current;
+            current = current->next;
+        }
+
+        if (previous == NULL) {
+            new_waiting_task->next = sem->waiting_task;
+            sem->waiting_task = new_waiting_task;
+        } else {
+            new_waiting_task->next = current;
+            previous->next = new_waiting_task;
+        }
+    }
+
+    requesting_task->state = TASK_BLOCKED;
+
+    __enable_irq();
+    return SEMAPHORE_WAITING;
+}
+
+Semaphore_AccessStatus_t Semaphore_Acquire_Non_Blocking(Semaphore_t* sem, TCB_t* requesting_task) {
+    __disable_irq();
+
+    if (sem->status == SEMAPHORE_DELETED) {
+        __enable_irq();
+        return SEMAPHORE_ERROR;
+    }
+
+    if (sem->status == SEMAPHORE_AVAILABLE) {
+        sem->status == SEMAPHORE_TAKEN;
+        __enable_irq();
+        return SEMAPHORE_ACCESS_GRANTED;
+    }
+    // check if the requesting task is already in the waiting list
+    Semaphore_WaitingTask_t* current_task = sem->waiting_task;
+    while (current_task != NULL) {
+        if (current_task->task == requesting_task) {
+            __enable_irq();
+            return SEMAPHORE_WAITING;
+        }
+        current_task = current_task->next;
+    }
+
+    Semaphore_WaitingTask_t* new_waiting_task = malloc(sizeof(Semaphore_WaitingTask_t));
+    if (!new_waiting_task) {
+        __enable_irq();
+        return SEMAPHORE_ERROR;
+    }
+    new_waiting_task->task = requesting_task;
+    new_waiting_task->next = NULL;
+
+    if (sem->waiting_task == NULL) {
+        sem->waiting_task = new_waiting_task;
+    } else {
+        Semaphore_WaitingTask_t* current = sem->waiting_task;
+        Semaphore_WaitingTask_t* previous = NULL;
+
+        while (current != NULL && current->task->priority <= requesting_task->priority) {
+            previous = current;
+            current = current->next;
+        }
+
+        if (previous == NULL) {
+            new_waiting_task->next = sem->waiting_task;
+            sem->waiting_task = new_waiting_task;
+        } else {
+            new_waiting_task->next = current;
+            previous->next = new_waiting_task;
+        }
+    }
+
+    __enable_irq();
+    return SEMAPHORE_WAITING;
+}
+
+Semaphore_AccessStatus_t Semaphore_Release(Semaphore_t* sem) {
+    __disable_irq();
+
+    SEGGER_SYSVIEW_PrintfHost(">>>Semaphore_Release");
+
+    if (sem->status == SEMAPHORE_DELETED) {
+        __enable_irq();
+        return SEMAPHORE_ERROR;
+    }
+
+    if (sem->waiting_task != NULL) {
+        // Ersten wartenden Task freigeben
+        Semaphore_WaitingTask_t* waking_task = sem->waiting_task;
+        sem->waiting_task = waking_task->next;
+        waking_task->task->state = TASK_READY;
+        free(waking_task);
+        sem->status = SEMAPHORE_AVAILABLE;
+        __enable_irq();
+        return SEMAPHORE_ACCESS_GRANTED;
+    } else {
+        // Kein Task wartet, Semaphore freigeben
+        sem->status = SEMAPHORE_AVAILABLE;
+        __enable_irq();
+        return SEMAPHORE_ACCESS_GRANTED;
+    }
+}
+
+void Semaphore_Flush(Semaphore_t* sem) {
+    __disable_irq();
+    SEGGER_SYSVIEW_PrintfHost(">>>Semaphore_Flush");
+
+    Semaphore_WaitingTask_t* current = sem->waiting_task;
+    while (current != NULL) {
+        Semaphore_WaitingTask_t* next = current->next;
+        current->task->state = TASK_READY;
+        free(current);
+        current = next;
+    }
+    sem->waiting_task = NULL;
+    sem->status = SEMAPHORE_AVAILABLE;
+    __enable_irq();
+}
+
+void Semaphore_Info(Semaphore_t* sem) {
+    if (sem == NULL) {
+        printf("Semaphore is NULL\n");
+        return;
+    }
+    printf("Semaphore Status: %d\n", sem->status);
+    printf("Waiting Tasks: ");
+    Semaphore_WaitingTask_t* current = sem->waiting_task;
+    if (current == NULL) {
+        printf("None\n");
+    } else {
+        while (current != NULL) {
+            printf("Task %d (Prio %d) ", current->task->task_id, current->task->priority);
+            current = current->next;
+            if (current != NULL) {
+                printf("-> ");
+            }
+        }
+        printf("\n");
+    }
+}

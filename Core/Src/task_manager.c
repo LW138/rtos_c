@@ -17,15 +17,15 @@ void init_tasks(void) {
     task_create(&idle_task, idle, 0, 15, 500, NULL);
 
     // create the first task
-    task_create(&task_list[0], low_priority_task, 1, 3, 200, NULL);
+    task_create(&task_list[0], example_task2, 1, 6, 200, NULL);
 
     // create the second task
-    task_create(&task_list[1], medium_priority_task, 2, 3, 500, NULL);
+    task_create(&task_list[1], led_blink_task_2, 2, 3, 200, NULL);
 
     // create the third task
-    task_create(&task_list[2], high_priority_task, 3, 4, 5000, NULL);
+    task_create(&task_list[2], led_blink_task, 3, 3, 200, NULL);
 
-//sort_tasks_by_priority();
+    //sort_tasks_by_priority();
 
 }
 

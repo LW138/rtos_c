@@ -23,6 +23,7 @@
 #include "task.h"
 #include "timer.h"
 #include "mutex.h"
+#include "semaphore.h"
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_SYSVIEW_Conf.h"
@@ -227,43 +228,73 @@ void low_priority_task(void *args) {
 
 // Die alten Beispiel-Tasks behalten
 void example_task(void *args) {
-    int count = 0;
   while (1) {
+    SEGGER_SYSVIEW_PrintfHost("11111");
     HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
     HAL_Delay(100);
-    count++;
-    if (count == 5) {
-        count = 0;
-     //   context_switch();
-    }
   }
 }
 
 void example_task2(void *args) {
-    int count = 0;
     while (1) {
+      SEGGER_SYSVIEW_PrintfHost("22222");
         HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
-        HAL_Delay(100);
-        count++;
-        if (count == 5) {
-            count = 0;
-          //  context_switch();
-        }
+        HAL_Delay(500);
     }
 }
 
 void example_task3(void *args) {
-    int count = 0;
     while (1) {
+      SEGGER_SYSVIEW_PrintfHost("33333");
         HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-        HAL_Delay(20);
-        count++;
-        if (count == 5) {
-            count = 0;
-          //  context_switch();
+        HAL_Delay(500);
+    }
+}
+
+Semaphore_t button_sem;
+
+void init_button_semaphore(void) {
+    Semaphore_Create(&button_sem);
+    Semaphore_Taken(&button_sem);
+}
+
+void led_blink_task(void *args) {
+    while (1) {
+        Semaphore_AccessStatus_t status = Semaphore_Acquire(&button_sem, current_task);
+
+        if (status == SEMAPHORE_ACCESS_GRANTED) {
+            SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task, Semaphore erworben\r\n");
+            for (int i = 0; i < 5; i++)
+            {
+              SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task, Semaphore erworben\r\n");
+              HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+              HAL_Delay(200);
+            }
+
+            //Semaphore_Taken(&button_sem);
         }
     }
 }
+
+void led_blink_task_2(void *args) {
+  while (1) {
+    Semaphore_AccessStatus_t status = Semaphore_Acquire(&button_sem, current_task);
+
+    if (status == SEMAPHORE_ACCESS_GRANTED) {
+      SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task2222222222, Semaphore erworben\r\n");
+      for (int i = 0; i < 20; i++)
+      {
+        SEGGER_SYSVIEW_PrintfHost("In LED-Blink-Task2222222222, Semaphore erworben\r\n");
+        HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+        HAL_Delay(100);
+      }
+
+      //Semaphore_Taken(&button_sem);
+    }
+  }
+}
+
+
 /* USER CODE END 0 */
 
 /**
@@ -315,7 +346,9 @@ int main(void)
 
   // Initialisieren des Mutex
   create_mutex(&shared_mutex);
-  printf("Mutex initialisiert\r\n");
+  SEGGER_SYSVIEW_PrintfHost("Mutex initialisiert\r\n");
+
+  init_button_semaphore();
 
   init_pendsv();
   init_sys_tick_timer();

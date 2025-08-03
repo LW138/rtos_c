@@ -103,6 +103,9 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
+#include "main.h"
+#include "SEGGER_SYSVIEW.h"
+#include "semaphore.h"
 #include "stm32l4xx_hal.h"
 
 /** @addtogroup STM32L4xx_HAL_Driver
@@ -511,6 +514,20 @@ void HAL_GPIO_EXTI_IRQHandler(uint16_t GPIO_Pin)
   /* EXTI line interrupt detected */
   if(__HAL_GPIO_EXTI_GET_IT(GPIO_Pin) != 0x00u)
   {
+    if(GPIO_Pin == GPIO_PIN_13)
+    {
+      SEGGER_SYSVIEW_PrintfHost("=============> Button pressed\r\n");
+      //Semaphore_Release(&button_sem);
+      if (button_sem.status == SEMAPHORE_AVAILABLE)
+      {
+        Semaphore_Taken(&button_sem);
+      } else
+      {
+        Semaphore_Flush(&button_sem);
+      }
+    }
+
+
     __HAL_GPIO_EXTI_CLEAR_IT(GPIO_Pin);
     HAL_GPIO_EXTI_Callback(GPIO_Pin);
   }
