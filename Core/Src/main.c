@@ -65,7 +65,7 @@ PCD_HandleTypeDef hpcd_USB_OTG_FS;
 // Globale Variablen für Mutex-Test
 Mutex_t shared_mutex;
 uint32_t shared_resource = 0;
-uint32_t task_counters[3] = {0}; // Zähler für jeden Task
+uint32_t task_counters[4] = {0}; // Zähler für jeden Task
 
 /* USER CODE BEGIN PV */
 
@@ -102,18 +102,10 @@ void idle(void *args){
 
 // Task mit hoher Priorität (niedrigere Zahl = höhere Priorität)
 void high_priority_task(void *args) {
-    int task_id = 3; // Task-ID für Zählerzuordnung
+    int task_id = 1; // Task-ID für Zählerzuordnung
     while (1) {
-        // Blinken der LED zur Identifizierung
-        for (int i = 0; i < 3; i++) {
-            HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-            HAL_Delay(100);
-            HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-            HAL_Delay(100);
-        }
-
         SEGGER_SYSVIEW_PrintfHost("HIGH: Versuche Mutex zu sperren\r\n");
-        Mutex_AccessStatus_t status = lock_mutex(&shared_mutex, get_current_task());
+        Mutex_AccessStatus_t status = lock_mutex_blocking(&shared_mutex, get_current_task());
 
         if (status == MUTEX_ACCESS_GRANTED) {
             SEGGER_SYSVIEW_PrintfHost("HIGH: Mutex gesperrt\r\n");
@@ -126,18 +118,15 @@ void high_priority_task(void *args) {
             // Mutex-Informationen anzeigen
             info_mutex(&shared_mutex);
 
-            // Simulieren Sie eine Aufgabe, die Zeit in Anspruch nimmt
-            HAL_Delay(500);
+            HAL_Delay(2000);
 
             // Entsperren des Mutex
-            unlock_mutex(&shared_mutex, get_current_task());
+            unlock_mutex_blocking(&shared_mutex, get_current_task());
             SEGGER_SYSVIEW_PrintfHost("HIGH: Mutex freigegeben\r\n");
         } else {
             SEGGER_SYSVIEW_PrintfHost("HIGH: Konnte Mutex nicht sperren, Status: %d\r\n", status);
+            HAL_Delay(100);
         }
-
-        // Warten, bevor der nächste Versuch unternommen wird
-        HAL_Delay(1000);
     }
 }
 
@@ -145,17 +134,9 @@ void high_priority_task(void *args) {
 void medium_priority_task(void *args) {
     int task_id = 2; // Task-ID für Zählerzuordnung
     while (1) {
-        // Blinken der LED zur Identifizierung
-        for (int i = 0; i < 2; i++) {
-            HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
-            HAL_Delay(200);
-            HAL_GPIO_TogglePin(LED3_WIFI__LED4_BLE_GPIO_Port, LED3_WIFI__LED4_BLE_Pin);
-            HAL_Delay(200);
-        }
-
         // Versuchen, den Mutex zu sperren
         SEGGER_SYSVIEW_PrintfHost("MED: Versuche Mutex zu sperren\r\n");
-        Mutex_AccessStatus_t status = lock_mutex(&shared_mutex, get_current_task());
+        Mutex_AccessStatus_t status = lock_mutex_blocking(&shared_mutex, get_current_task());
 
         if (status == MUTEX_ACCESS_GRANTED) {
             SEGGER_SYSVIEW_PrintfHost("MED: Mutex gesperrt\r\n");
@@ -169,34 +150,25 @@ void medium_priority_task(void *args) {
             // Mutex-Informationen anzeigen
             info_mutex(&shared_mutex);
 
-            // Simulieren Sie eine Aufgabe, die Zeit in Anspruch nimmt
-            HAL_Delay(800);
+            HAL_Delay(3000);
 
             // Entsperren des Mutex
-            unlock_mutex(&shared_mutex, get_current_task());
+            unlock_mutex_blocking(&shared_mutex, get_current_task());
             SEGGER_SYSVIEW_PrintfHost("MED: Mutex freigegeben\r\n");
         } else {
             SEGGER_SYSVIEW_PrintfHost("MED: Konnte Mutex nicht sperren, Status: %d\r\n", status);
+          HAL_Delay(100);
         }
-
-        // Warten, bevor der nächste Versuch unternommen wird
-        HAL_Delay(1500);
     }
 }
 
 // Task mit niedriger Priorität
 void low_priority_task(void *args) {
-    int task_id = 1; // Task-ID für Zählerzuordnung
+    int task_id = 3; // Task-ID für Zählerzuordnung
     while (1) {
-        // Blinken der LED zur Identifizierung
-        HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-        HAL_Delay(500);
-        HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-        HAL_Delay(500);
-
         // Versuchen, den Mutex zu sperren
         SEGGER_SYSVIEW_PrintfHost("LOW: Versuche Mutex zu sperren\r\n");
-        Mutex_AccessStatus_t status = lock_mutex(&shared_mutex, get_current_task());
+        Mutex_AccessStatus_t status = lock_mutex_blocking(&shared_mutex, get_current_task());
 
         if (status == MUTEX_ACCESS_GRANTED) {
             SEGGER_SYSVIEW_PrintfHost("LOW: Mutex gesperrt\r\n");
@@ -210,19 +182,16 @@ void low_priority_task(void *args) {
             // Mutex-Informationen anzeigen
             info_mutex(&shared_mutex);
 
-            // Simulieren Sie eine Aufgabe, die sehr viel Zeit in Anspruch nimmt
-            // Dies demonstriert das Priority-Inheritance-Problem
+
             HAL_Delay(2000);
 
             // Entsperren des Mutex
-            unlock_mutex(&shared_mutex, get_current_task());
+            unlock_mutex_blocking(&shared_mutex, get_current_task());
             SEGGER_SYSVIEW_PrintfHost("LOW: Mutex freigegeben\r\n");
         } else {
             SEGGER_SYSVIEW_PrintfHost("LOW: Konnte Mutex nicht sperren, Status: %d\r\n", status);
+          HAL_Delay(100);
         }
-
-        // Warten, bevor der nächste Versuch unternommen wird
-        HAL_Delay(2000);
     }
 }
 

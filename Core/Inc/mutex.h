@@ -40,9 +40,13 @@ typedef struct{
 
 void create_mutex(Mutex_t* mutex);
 
-Mutex_AccessStatus_t lock_mutex(Mutex_t* mutex, TCB_t* requesting_task);
+Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task);
 
-Mutex_AccessStatus_t unlock_mutex(Mutex_t* mutex, TCB_t* requesting_task);
+Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task);
+
+Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task);
+
+Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task);
 
 void info_mutex(Mutex_t* mutex);
 
