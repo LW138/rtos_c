@@ -125,7 +125,7 @@ void high_priority_task(void *args) {
             SEGGER_SYSVIEW_PrintfHost("HIGH: Mutex freigegeben\r\n");
         } else {
             SEGGER_SYSVIEW_PrintfHost("HIGH: Konnte Mutex nicht sperren, Status: %d\r\n", status);
-            HAL_Delay(100);
+            scheduler_tick();
         }
     }
 }
@@ -157,7 +157,7 @@ void medium_priority_task(void *args) {
             SEGGER_SYSVIEW_PrintfHost("MED: Mutex freigegeben\r\n");
         } else {
             SEGGER_SYSVIEW_PrintfHost("MED: Konnte Mutex nicht sperren, Status: %d\r\n", status);
-          HAL_Delay(100);
+            scheduler_tick();
         }
     }
 }
@@ -190,7 +190,7 @@ void low_priority_task(void *args) {
             SEGGER_SYSVIEW_PrintfHost("LOW: Mutex freigegeben\r\n");
         } else {
             SEGGER_SYSVIEW_PrintfHost("LOW: Konnte Mutex nicht sperren, Status: %d\r\n", status);
-          HAL_Delay(100);
+            scheduler_tick();
         }
     }
 }
