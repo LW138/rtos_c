@@ -11,6 +11,7 @@ void Semaphore_Create(Semaphore_t* sem) {
 
 void Semaphore_Taken(Semaphore_t* sem) {
     __disable_irq();
+    SEGGER_SYSVIEW_PrintfHost(">>>Semaphore_Taken");
     if (sem->status == SEMAPHORE_DELETED) {
         __enable_irq();
         return;
