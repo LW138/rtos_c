@@ -517,13 +517,13 @@ void HAL_GPIO_EXTI_IRQHandler(uint16_t GPIO_Pin)
     if(GPIO_Pin == GPIO_PIN_13)
     {
       SEGGER_SYSVIEW_PrintfHost("=============> Button pressed\r\n");
-      //Semaphore_Release(&button_sem);
+      //release_semaphore(&button_sem);
       if (button_sem.status == SEMAPHORE_AVAILABLE)
       {
-        Semaphore_Taken(&button_sem);
+          take_semaphore(&button_sem);
       } else
       {
-        Semaphore_Flush(&button_sem);
+          flush_semaphore(&button_sem);
       }
     }
 
