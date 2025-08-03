@@ -15,31 +15,18 @@ void init_tasks(void) {
     SEGGER_SYSVIEW_PrintfHost("Initializing tasks");
     //create idle task
     task_create(&idle_task, idle, 0, 15, 500, NULL);
+    change_task_state(&idle_task, TASK_READY, NO_BLOCKING); // Set idle task to ready state
 
     // create the first task
     task_create(&task_list[0], example_task2, 1, 6, 200, NULL);
+    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
     task_create(&task_list[1], led_blink_task_2, 2, 3, 200, NULL);
+    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
 
     // create the third task
     task_create(&task_list[2], led_blink_task, 3, 3, 200, NULL);
-
-    //sort_tasks_by_priority();
-
+    change_task_state(&task_list[2], TASK_READY, NO_BLOCKING); // Set third task to ready state
 }
 
-
-void sort_tasks_by_priority(void) {
-    // Sort the task list by priority using a simple bubble sort
-    for (uint8_t i = 0; i < NUMBER_OF_TASKS; i++) {
-        for (uint8_t j = 0; j < NUMBER_OF_TASKS - i - 1; j++) {
-            if (task_list[j].priority > task_list[j + 1].priority) {
-                // Swap tasks
-                TCB_t temp = task_list[j];
-                task_list[j] = task_list[j + 1];
-                task_list[j + 1] = temp;
-            }
-        }
-    }
-}

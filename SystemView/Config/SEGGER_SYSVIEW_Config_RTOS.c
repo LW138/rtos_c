@@ -17,13 +17,16 @@
 // DWT-Zähler aktivieren, damit SEGGER_SYSVIEW korrekte Zeitstempel erhält
 static void _EnableDWT(void) {
     CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
-    DWT->CYCCNT = 0;
-    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+    DWT->CTRL           |= DWT_CTRL_CYCCNTENA_Msk;
+    ITM->TCR             = ITM_TCR_ITMENA_Msk
+                           | ITM_TCR_TSENA_Msk
+                           | ITM_TCR_SYNCENA_Msk;
+    ITM->TER            |= (1UL << 0);
 }
 
 void SEGGER_SYSVIEW_Conf(void) {
     _EnableDWT();
-    SEGGER_SYSVIEW_Init(SYSVIEW_CPU_FREQ, SYSVIEW_CPU_FREQ, NULL, NULL);
+    SEGGER_SYSVIEW_Init(SystemCoreClock, SystemCoreClock, NULL, NULL);
     SEGGER_SYSVIEW_SetRAMBase(0x20000000);
 }
 

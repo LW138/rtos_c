@@ -21,9 +21,8 @@ void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t
     // set fixed values for task_id and priority as well as the task function and initial state
     task->task_id = task_id;
     task->priority = priority;
-    task->task_func = task_func;
     task->time_slice = time_slice;
-    task->state = TASK_READY;
+    task->state = TASK_CREATED;
 
     // Initialize the stack of the task
     init_stack(task, task_func, NULL);
@@ -32,12 +31,13 @@ void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t
     char task_name[20];
     snprintf(task_name, sizeof(task_name), "Task %d", task->task_id);
 
-    SEGGER_SYSVIEW_OnTaskCreate((U32)task);
-    SEGGER_SYSVIEW_NameResource((U32)task, task_name);
+    SEGGER_SYSVIEW_OnTaskCreate(task_id);
+    //SEGGER_SYSVIEW_NameResource((U32)task, task_name);
     SEGGER_SYSVIEW_TASKINFO Info = {
-            .TaskID    = (U32)task,
-            .sName     = task_name,
-            .Prio      = task->priority,
+            .TaskID     = task_id,
+            .sName      = task_name,
+            .Prio       = task->priority,
+            .StackBase  = (U32)task->task_sp,   // or wherever your stack starts
     };
     SEGGER_SYSVIEW_SendTaskInfo(&Info);
 }
@@ -70,46 +70,32 @@ void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
     task->task_sp = sp;
 }
 
-void change_task_state(TCB_t* task, TCB_TaskState_t new_state) {
+void change_task_state(TCB_t* task, TCB_TaskState_t new_state, int block_reason) {
     if (task == NULL) {
-        SEGGER_SYSVIEW_PrintfHost("Error: Task pointer is NULL");
+        SEGGER_SYSVIEW_PrintfHost("Error: Task pointer is NULL\r\n");
         return;
     }
 
-    const char* current_state_name = get_task_state_name(task->state);
-    const char* new_state_name = get_task_state_name(new_state);
-
-    // this is needed to ensure that the task state change is logged correctly, SEGGER_SYSVIEW_PrintfHost can not handle %s directly
-    char log_message[128];
-    snprintf(log_message, sizeof(log_message), "Changing state of task %u from %s to %s",
-             (unsigned int)task->task_id, current_state_name, new_state_name);
-    SEGGER_SYSVIEW_PrintfHost(log_message);
-
-    // Log the state change to SEGGER SystemView
+    // Notify SystemView of state transitions
     switch (new_state) {
         case TASK_BLOCKED:
-            SEGGER_SYSVIEW_OnTaskStopReady((U32)task, 0); // protocol Task-Stop
-            return;
+            // Notify SystemView that the task is now blocked
+            SEGGER_SYSVIEW_OnTaskStopReady(task->task_id, block_reason);
+            SEGGER_SYSVIEW_OnTaskStopExec();
+            break;
         case TASK_READY:
-            SEGGER_SYSVIEW_OnTaskStartReady((U32)task); // protocol Task-Ready
+            // Task wird ready, SystemView benachrichtigen
+            SEGGER_SYSVIEW_OnTaskStartReady(task->task_id);
             break;
-        case TASK_SUSPENDED:
-            SEGGER_SYSVIEW_OnTaskStopReady((U32)task, 0); // protocol Task-Stop
+        case TASK_DELETED:
+            // Notify SystemView that the task is being deleted
+            SEGGER_SYSVIEW_OnTaskTerminate(task->task_id);
             break;
+
         default:
             break;
     }
 
+    // Interner Status wird zuletzt aktualisiert
     task->state = new_state;
 }
-
-const char* get_task_state_name(TCB_TaskState_t state) {
-    switch(state) {
-        case TASK_READY: return "TASK_READY";
-        case TASK_RUNNING: return "TASK_RUNNING";
-        case TASK_BLOCKED: return "TASK_BLOCKED";
-        case TASK_SUSPENDED: return "TASK_SUSPENDED";
-        default: return "UNKNOWN";
-    }
-}
-

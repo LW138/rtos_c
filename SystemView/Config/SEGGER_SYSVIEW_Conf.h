@@ -99,6 +99,13 @@ Additional information:
 #define SEGGER_SYSVIEW_LOCK()               SEGGER_RTT_LOCK()
 #define SEGGER_SYSVIEW_UNLOCK()             SEGGER_RTT_UNLOCK()
 
+// MyTaskCauses.h
+#define NO_BLOCKING  0
+#define BLOCK_FOR_SEMAPHORE_WAITING  1
+#define BLOCK_FOR_MUTEX_WAITING   2
+#define BLOCK_FOR_DELAY    3
+
+
 #endif // SEGGER_SYSVIEW_CONF_H
 
 /*************************** End of file ****************************/

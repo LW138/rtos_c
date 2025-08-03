@@ -42,7 +42,6 @@ Semaphore_AccessStatus_t Semaphore_Acquire_Blocking(Semaphore_t* sem, TCB_t* req
     }
 
     if (sem->status == SEMAPHORE_AVAILABLE) {
-        sem->status == SEMAPHORE_TAKEN;
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     }
@@ -51,7 +50,8 @@ Semaphore_AccessStatus_t Semaphore_Acquire_Blocking(Semaphore_t* sem, TCB_t* req
     while (current_task != NULL) {
         if (current_task->task == requesting_task) {
             __enable_irq();
-            requesting_task->state = TASK_BLOCKED;
+            change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_SEMAPHORE_WAITING);
+            //requesting_task->state = TASK_BLOCKED;
             return SEMAPHORE_WAITING;
         }
         current_task = current_task->next;
@@ -84,8 +84,8 @@ Semaphore_AccessStatus_t Semaphore_Acquire_Blocking(Semaphore_t* sem, TCB_t* req
             previous->next = new_waiting_task;
         }
     }
-
-    requesting_task->state = TASK_BLOCKED;
+    change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_SEMAPHORE_WAITING);
+   // requesting_task->state = TASK_BLOCKED;
 
     __enable_irq();
     return SEMAPHORE_WAITING;
@@ -100,7 +100,6 @@ Semaphore_AccessStatus_t Semaphore_Acquire_Non_Blocking(Semaphore_t* sem, TCB_t*
     }
 
     if (sem->status == SEMAPHORE_AVAILABLE) {
-        sem->status == SEMAPHORE_TAKEN;
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     }
@@ -160,7 +159,8 @@ Semaphore_AccessStatus_t Semaphore_Release(Semaphore_t* sem) {
         // Ersten wartenden Task freigeben
         Semaphore_WaitingTask_t* waking_task = sem->waiting_task;
         sem->waiting_task = waking_task->next;
-        waking_task->task->state = TASK_READY;
+        change_task_state(waking_task->task, TASK_READY, NO_BLOCKING); // Setze den Zustand des wartenden Tasks auf bereit
+       // waking_task->task->state = TASK_READY;
         free(waking_task);
         sem->status = SEMAPHORE_AVAILABLE;
         __enable_irq();
@@ -180,7 +180,8 @@ void Semaphore_Flush(Semaphore_t* sem) {
     Semaphore_WaitingTask_t* current = sem->waiting_task;
     while (current != NULL) {
         Semaphore_WaitingTask_t* next = current->next;
-        current->task->state = TASK_READY;
+        change_task_state(current->task, TASK_READY, NO_BLOCKING); // Setze den Zustand des wartenden Tasks auf bereit
+        //current->task->state = TASK_READY;
         free(current);
         current = next;
     }

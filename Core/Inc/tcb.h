@@ -1,29 +1,54 @@
-//
-// Created by luca on 05.05.25.
-//
+/**
+ * @file    tcb.h
+ * @brief   Task Control Block (TCB) definition for RTOS
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-02
+ *
+ * This module defines the Task Control Block structure and
+ * related types used to represent and manage tasks within the RTOS.
+ */
+
+/** @defgroup TCB Task Control Block
+ *  @brief    Data structures for task management
+ *  @{
+ */
 
 #ifndef RTOS_TCB_H
 #define RTOS_TCB_H
 
 #include <stdint.h>
 
-#define TCB_TASK_STACK_SIZE                 ( 256u )
+/**
+ * @brief   Stack size allocated to each task (in 32-bit words)
+ */
+#define TCB_TASK_STACK_SIZE (256u)
 
+/**
+ * @brief   Task state enumeration
+ */
 typedef enum {
-    TASK_READY,
-    TASK_RUNNING,
-    TASK_BLOCKED,
-    TASK_SUSPENDED
+    TASK_CREATED,
+    TASK_READY,       /**< Task is ready to run */
+    TASK_RUNNING,     /**< Task is currently running */
+    TASK_BLOCKED,     /**< Task is blocked, waiting for event */
+    TASK_DELETED,
 } TCB_TaskState_t;
 
-typedef struct{
-    uint8_t task_id;
-    uint8_t priority;
-    uint32_t* task_sp;
-    TCB_TaskState_t state;
-    uint32_t time_slice;
-    uint32_t stack[TCB_TASK_STACK_SIZE];
-    void (*task_func)(void*);
+/**
+ * @brief   Task Control Block structure
+ *
+ * Contains all context and metadata required to manage
+ * a task within the RTOS scheduler and dispatcher.
+ */
+typedef struct {
+    uint8_t           task_id;      /**< Unique task identifier */
+    uint8_t           priority;     /**< Task priority (lower value = higher priority) */
+    uint32_t*         task_sp;      /**< Current stack pointer */
+    TCB_TaskState_t   state;        /**< Current execution state */
+    uint32_t          time_slice;   /**< Remaining time slice for round-robin */
+    uint32_t          stack[TCB_TASK_STACK_SIZE]; /**< Task stack area */
 } TCB_t;
 
-#endif //RTOS_TCB2_H
+#endif // RTOS_TCB_H
+
+/** @} */ /* end of TCB group */
