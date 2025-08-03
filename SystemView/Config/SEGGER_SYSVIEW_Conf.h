@@ -77,7 +77,9 @@ Additional information:
 // Die Frequenz des CPU-Kerns.
 #define SEGGER_SYSVIEW_CPU_FREQ         SystemCoreClock
 // Die Frequenz des Zeitstempel-Zählers (DWT_CYCCNT zählt mit CPU-Takt).
+
 #define SEGGER_SYSVIEW_TIMESTAMP_FREQ   SystemCoreClock
+#define SEGGER_SYSVIEW_RTT_BUFFER_SIZE (16*1024)
 
 // Definieren Sie die Frequenz des SysTick-Timers.
 // Standardmäßig ist der SysTick in STM32-Projekten auf 1000 Hz (1ms pro Tick) konfiguriert.
@@ -99,7 +101,7 @@ Additional information:
 #define SEGGER_SYSVIEW_LOCK()               SEGGER_RTT_LOCK()
 #define SEGGER_SYSVIEW_UNLOCK()             SEGGER_RTT_UNLOCK()
 
-// MyTaskCauses.h
+
 #define NO_BLOCKING  0
 #define BLOCK_FOR_SEMAPHORE_WAITING  1
 #define BLOCK_FOR_MUTEX_WAITING   2

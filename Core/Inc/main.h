@@ -245,6 +245,10 @@ void example_task3(void *args);
 
   void led_blink_task(void *args);
 void led_blink_task_2(void *args);
+
+
+void message_queue_receiver_test(void *args);
+void message_queue_sender_test(void *args);
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

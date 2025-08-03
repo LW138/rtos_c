@@ -34,55 +34,47 @@ typedef struct message_queue_waiting_task {
 typedef struct{
     const char *name;
     uint8_t* buffer;          // Pointer to the message buffer
-    size_t size;              // Size of the message buffer
+    size_t length;            // Maximum number of messages in the queue
+    size_t item_size;         // Size of each message in the queue
     size_t head;              // Index of the next message to be read
     size_t tail;              // Index of the next message to be written
     size_t count;             // Number of messages currently in the queue
-
-    MessageQueue_WaitingTask_t*  recv_waiters;  // Tasks, die auf eine Nachricht warten
-    MessageQueue_WaitingTask_t*  send_waiters;  // Tasks, die auf freien Platz warten
 } MessageQueue_t;
-
 
 /**
  * @brief  Create a message queue
  * @param  queue     pointer to a message queue structure
  * @param  name      name of the message queue (for debugging purposes)
  * @param  buffer    buffer for the messages
- * @param  max_msgs  max number of messages in the queue
- * @param  msg_size  size of each message in the queue
+ * @param  item_size size of each message in the queue
  * @return 0 on success, <0 on error
  */
-int mq_create(MessageQueue_t *queue,
-              const char *name,
-              void *buffer,
-              size_t max_msgs,
-              size_t msg_size);
+int create_message_queue(MessageQueue_t *queue, const char *name, void *buffer, size_t length, size_t item_size);
+
+/**
+ * @brief Sends an item into the queue (non-blocking).
+ * @param queue   Pointer to initialized queue
+ * @param data Pointer to item data
+ * @param size Size of data; must equal item_size
+ * @return 0 on success, -1 if queue full, -2 on size mismatch
+ */
+int send_to_message_queue(MessageQueue_t *queue, const void *data, size_t size);
+
+/**
+ * @brief Receives an item from the queue (non-blocking).
+ * @param queue    Pointer to initialized queue
+ * @param data Pointer to buffer to receive data
+ * @param size Size of buffer; must equal item_size
+ * @return 0 on success, -1 if queue empty, -2 on size mismatch
+ */
+int receive_from_message_queue(MessageQueue_t *queue, void *data, size_t size);
 
 /**
  * @brief  delete a message from the queue (blocking until a message is available)
  * @param  queue pointer to the message queue
+ * @return 0 on success, -1 if queue empty, -2 on size mismatch
  */
-void mq_delete(MessageQueue_t *queue);
-
-/**
- * @brief  send a message to the queue (blocking until space is available)
- * @param  queue pointer to the message queue
- * @param  msg  message to send
- * @param  msg_size size of the message to send
- * @return 0 on success, <0 on error
- */
-int mq_send(MessageQueue_t *queue, const void *msg, size_t msg_size);
-
-/**
- * @brief  receive a message from the queue (blocking until a message is available)
- * @param  queue pointer to the message queue
- * @param  msg pointer to the buffer where the message will be stored
- * @param  msg_size size of the message buffer
- * @return 0 on success, <0 on error
- */
-int mq_recv(MessageQueue_t *queue, void *msg, size_t msg_size);
-
+int delete_message_queue(MessageQueue_t *queue);
 
 
 #endif //RTOS_MQUEUE_H
