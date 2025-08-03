@@ -83,7 +83,7 @@ Mutex_AccessStatus_t lock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
     }
 
     // block the task until the mutex is available
-    change_task_state(requesting_task, TASK_BLOCKED);
+    change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_MUTEX_WAITING);
     //requesting_task->state = TASK_BLOCKED;
 
     __enable_irq();
@@ -114,7 +114,7 @@ Mutex_AccessStatus_t unlock_mutex(Mutex_t* mutex, TCB_t* requesting_task) {
     if (mutex->waiting_task != NULL) {
         Mutex_WaitingTask_t* waking_task = mutex->waiting_task;
         mutex->waiting_task = waking_task->next; // remove the first task from the waiting queue
-        change_task_state(waking_task->task, TASK_READY); // set the waking task state to ready
+        change_task_state(waking_task->task, TASK_READY, NO_BLOCKING); // set the waking task state to ready
         mutex->owner = waking_task->task; // set the owner to the waking task
         __enable_irq();
         free(waking_task); // free the memory of the waking task

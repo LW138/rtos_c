@@ -335,14 +335,9 @@ int main(void)
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_PCD_Init();
   /* USER CODE BEGIN 2 */
-    CoreDebug->DEMCR    |= CoreDebug_DEMCR_TRCENA_Msk;
-    DWT->CTRL           |= DWT_CTRL_CYCCNTENA_Msk;
-    ITM->TCR             = ITM_TCR_ITMENA_Msk
-                           | ITM_TCR_TSENA_Msk
-                           | ITM_TCR_SYNCENA_Msk;
-    ITM->TER            |= (1UL << 0);
+
     SEGGER_RTT_Init();
-    SEGGER_SYSVIEW_Init(SystemCoreClock, SystemCoreClock, NULL, NULL);
+    SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
 

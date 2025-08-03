@@ -31,9 +31,3 @@ void init_sys_tick_timer(void){
     SysTick_Config(ticks);
 
 }
-
-
-void init_timer_2(void){
-
-
-}
