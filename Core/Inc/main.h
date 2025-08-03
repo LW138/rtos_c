@@ -34,6 +34,7 @@ extern "C" {
 #include  "task.h"
 #include "task_manager.h"
 #include "sched.h"
+#include "semaphore.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -226,6 +227,8 @@ void Error_Handler(void);
 #define ISM43362_DRDY_EXTI1_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
+  extern Semaphore_t button_sem;
+
 void medium_priority_task(void *args);
 
 void high_priority_task(void *args);
@@ -239,6 +242,9 @@ void example_task(void *args);
 void example_task2(void *args);
 
 void example_task3(void *args);
+
+  void led_blink_task(void *args);
+void led_blink_task_2(void *args);
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

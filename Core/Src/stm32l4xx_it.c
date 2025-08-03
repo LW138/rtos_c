@@ -219,7 +219,10 @@ void PendSV_Handler(void)
                 "msr msp, r0\n" // set msp to the value of next_task->task_sp
                 );
 
+      if (current_task->state == TASK_RUNNING)
+      {
         current_task->state = TASK_READY;
+      }
     }
 
 
@@ -238,18 +241,21 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
+  /* USER CODE BEGIN SysTick_IRQn 0 */
 
-    // 2) Dein bestehender Code
-    HAL_IncTick();
-    ms_ticks++;
-    if (ms_ticks >= current_task->time_slice) {
-        ms_ticks = 0;
-        scheduler_tick();
-    }
+  /* USER CODE END SysTick_IRQn 0 */
+  HAL_IncTick();
 
+  ms_ticks++;
+  if (ms_ticks >= current_task->time_slice) {
+      ms_ticks = 0;
+      scheduler_tick();
+  }
 
+  /* USER CODE BEGIN SysTick_IRQn 1 */
+
+  /* USER CODE END SysTick_IRQn 1 */
 }
-
 
 /******************************************************************************/
 /* STM32L4xx Peripheral Interrupt Handlers                                    */
