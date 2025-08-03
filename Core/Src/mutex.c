@@ -34,6 +34,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     // 2. If the mutex is available, lock it
     if (mutex->status == MUTEX_AVAILABLE) {
         mutex->status = MUTEX_LOCKED;
+        //SEGGER_SYSVIEW_RecordU32(MUTEX_LOCKED_EVENT_ID, mutex->id); // Record the mutex lock event
         mutex->owner = requesting_task;
         __enable_irq();
         return MUTEX_ACCESS_GRANTED;

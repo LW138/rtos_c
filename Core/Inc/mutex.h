@@ -8,6 +8,8 @@
 #include "tcb.h"
 #include <stdint.h>
 
+// #define MUTEX_LOCKED_EVENT_ID 1
+
 static uint8_t mutex_id_counter = 0; // global counter for mutex IDs
 
 typedef enum{

@@ -81,7 +81,6 @@ void change_task_state(TCB_t* task, TCB_TaskState_t new_state, int block_reason)
         case TASK_BLOCKED:
             // Notify SystemView that the task is now blocked
             SEGGER_SYSVIEW_OnTaskStopReady(task->task_id, block_reason);
-            SEGGER_SYSVIEW_OnTaskStopExec();
             break;
         case TASK_READY:
             // Task wird ready, SystemView benachrichtigen

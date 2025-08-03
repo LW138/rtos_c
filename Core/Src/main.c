@@ -25,6 +25,7 @@
 #include "timer.h"
 #include "mutex.h"
 #include "semaphore.h"
+#include "message_queue.h"
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_SYSVIEW_Conf.h"
@@ -67,6 +68,13 @@ PCD_HandleTypeDef hpcd_USB_OTG_FS;
 Mutex_t shared_mutex;
 uint32_t shared_resource = 0;
 uint32_t task_counters[4] = {0}; // Zähler für jeden Task
+
+
+
+// Variablen für Message Queue Test
+MessageQueue_t message_queue;
+// Buffer für die Message Queue
+uint8_t message_queue_buffer[10 * sizeof(uint32_t)]; // 10 Nachrichten, jede 4 Byte groß
 
 /* USER CODE BEGIN PV */
 
@@ -270,6 +278,39 @@ void led_blink_task_2(void *args) {
 }
 
 
+
+void message_queue_receiver_test(void *args) {
+    int value = 0;
+    while (1) {
+        for (;;) {
+            if (receive_from_message_queue(&message_queue, &value, sizeof(value)) == 0) {
+                SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
+            } else {
+                SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
+            }
+            HAL_Delay(1000);  // 1000 ms warten
+        } // Simuliere Wartezeit für das Senden
+
+    }
+}
+
+
+void message_queue_sender_test(void *args) {
+    int value = 0;
+    while (1) {
+        for (;;) {
+            if (send_to_message_queue(&message_queue, &value, sizeof(value)) == 0) {
+                SEGGER_SYSVIEW_PrintfHost("Producer: gesendet %d\n", value);
+            } else {
+                SEGGER_SYSVIEW_PrintfHost("Producer: Queue voll, konnte %d nicht senden\n", value);
+            }
+            value++;
+            HAL_Delay(300);  // 1000 ms warten
+        }// Simuliere Wartezeit für das Empfangen
+    }
+}
+
+
 /* USER CODE END 0 */
 
 /**
@@ -319,6 +360,10 @@ int main(void)
   SEGGER_SYSVIEW_PrintfHost("Mutex initialisiert\r\n");
 
   init_button_semaphore();
+
+  create_message_queue(&message_queue, "TestQueue", message_queue_buffer, 10, sizeof(uint32_t));
+
+
 
   init_pendsv();
   init_sys_tick_timer();
