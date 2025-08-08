@@ -28,7 +28,7 @@
 #include "message_queue.h"
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
-#include "SEGGER_SYSVIEW_Conf.h"
+#include "SYSVIEW_USER_EVENTS.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -278,6 +278,8 @@ void led_blink_task_2(void *args) {
 }
 
 
+#define MESSAGE_QUEUE_SEND 90
+
 
 void message_queue_receiver_test(void *args) {
     int value = 0;
@@ -301,6 +303,7 @@ void message_queue_sender_test(void *args) {
         for (;;) {
             if (send_to_message_queue(&message_queue, &value, sizeof(value)) == 0) {
                 SEGGER_SYSVIEW_PrintfHost("Producer: gesendet %d\n", value);
+                SEGGER_SYSVIEW_RecordVoid(MESSAGE_QUEUE_SEND);
             } else {
                 SEGGER_SYSVIEW_PrintfHost("Producer: Queue voll, konnte %d nicht senden\n", value);
             }
@@ -352,7 +355,14 @@ int main(void)
 
     SEGGER_RTT_Init();
     SEGGER_SYSVIEW_Conf();
-  SEGGER_SYSVIEW_Start();
+    SEGGER_SYSVIEW_Start();
+    // Modul anmelden und EventOffset füllen
+    SYSVIEW_RegisterUserModule();
+
+    // Modulbeschreibung explizit NACH Start einmal senden
+    SEGGER_SYSVIEW_RecordModuleDescription(&MY_MUTEX, NULL);
+
+
 
 
   // Initialisieren des Mutex
