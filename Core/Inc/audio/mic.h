@@ -23,6 +23,9 @@ int16_t sat16_shift(int32_t x);
 int16_t highpass(int16_t x);
 void HAL_DFSDM_FilterRegConvCpltCallback(DFSDM_Filter_HandleTypeDef *h);
 void HAL_DFSDM_FilterRegConvHalfCpltCallback(DFSDM_Filter_HandleTypeDef *h);
+void init_mic_semaphore(void);
+void mic_read();
+void audio_threashold_check();
 
 
 #endif //RTOS_MIC_H
