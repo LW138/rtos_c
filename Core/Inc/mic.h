@@ -6,25 +6,23 @@
 #define RTOS_MIC_H
 
 #include "stm32l4xx_hal.h"
-
 #include "stm32l4xx_hal_dfsdm.h"
 #include <stdint.h>
 #include <stddef.h>
- // spezieller DFSDM-Header
 
-#define MIC_SAMPLE_RATE_HZ 16000u
-#define MIC_BITS_PER_SAMPLE 16u
-#define MIC_FRAME_SAMPLES 512u
+typedef enum {
+    MIC_INIT_UNINITIALIZED = 0,
+    MIC_INIT_INITIALIZING,
+    MIC_INIT_READY,
+    MIC_INIT_ERROR
+} mic_init_state_t;
 
 
-
-typedef void (*mic_pcm_callback_t)(const int16_t* pcm, size_t count);
-
-void audio_init();
-void mic_init(mic_pcm_callback_t cb);
-void mic_start(void);
-void mic_stop(void);
+mic_init_state_t mic_start(void);
+int16_t sat16_shift(int32_t x);
+int16_t highpass(int16_t x);
 void HAL_DFSDM_FilterRegConvCpltCallback(DFSDM_Filter_HandleTypeDef *h);
+void HAL_DFSDM_FilterRegConvHalfCpltCallback(DFSDM_Filter_HandleTypeDef *h);
 
 
 #endif //RTOS_MIC_H

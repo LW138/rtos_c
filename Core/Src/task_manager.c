@@ -3,7 +3,7 @@
 //
 #include "task_manager.h"
 #include "task.h"
-#include "main.h" // just for task function references
+#include "tests.h" // just for task function references
 #include "SEGGER_SYSVIEW.h"
 
 TCB_t task_list[NUMBER_OF_TASKS];
