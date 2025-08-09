@@ -23,8 +23,8 @@
 #include "SEGGER_SYSVIEW.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "sched.h"
-#include "dispatcher.h"
+#include "scheduling/sched.h"
+#include "scheduling/dispatcher.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

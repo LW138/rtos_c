@@ -3,7 +3,7 @@
 //
 
 
-#include "timer.h"
+#include "sync/timer.h"
 #include "stm32l4xx.h"
 #include "SEGGER_SYSVIEW.h"
 

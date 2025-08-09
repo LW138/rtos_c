@@ -9,7 +9,7 @@
 #include <stdio.h>
 
 // local includes
-#include "task.h"
+#include "tasks/task.h"
 #include "SEGGER_SYSVIEW.h"
 
 

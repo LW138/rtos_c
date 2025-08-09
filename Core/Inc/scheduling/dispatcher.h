@@ -16,7 +16,7 @@
 #ifndef RTOS_DISPATCHER_H
 #define RTOS_DISPATCHER_H
 
-#include "task.h"
+#include "tasks/task.h"
 #include <stdbool.h>
 
 

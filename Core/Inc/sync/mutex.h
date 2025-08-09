@@ -16,7 +16,7 @@
 #ifndef RTOS_MUTEX_H
 #define RTOS_MUTEX_H
 
-#include "tcb.h"
+#include "tasks/tcb.h"
 #include <stdint.h>
 
 /** @brief Global counter for mutex IDs */

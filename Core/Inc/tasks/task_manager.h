@@ -16,7 +16,7 @@
 #ifndef TASK_MANAGER_H
 #define TASK_MANAGER_H
 
-#include "task.h"
+#include "tasks/task.h"
 
 /**
  * @brief   Total number of user-defined tasks (excluding idle task)

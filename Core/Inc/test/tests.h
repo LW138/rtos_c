@@ -5,11 +5,11 @@
 #ifndef RTOS_TESTS_H
 #define RTOS_TESTS_H
 
-#include "message_queue.h"
-#include "mutex.h"
-#include "sched.h"
-#include "delay.h"
-#include "semaphore.h"
+#include "ipc/message_queue.h"
+#include "sync/mutex.h"
+#include "scheduling/sched.h"
+#include "sync/delay.h"
+#include "sync/semaphore.h"
 #include "main.h"
 #include "stm32l4xx_hal.h"
 #include "stm32l4xx_hal_gpio.h"

@@ -2,15 +2,15 @@
 // Created by Niklas Rotter on 03.08.25.
 //
 
-#include "../Inc/delay.h"
+#include "sync/delay.h"
 
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "sched.h"
+#include "scheduling/sched.h"
 #include "SEGGER_SYSVIEW_Conf.h"
 #include "stm32l4xx_hal.h"
-#include "task.h"
+#include "tasks/task.h"
 
 
 SoftTimer_t soft_timers[MAX_SOFT_TIMERS] = {0};

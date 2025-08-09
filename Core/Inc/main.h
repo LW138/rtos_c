@@ -31,10 +31,10 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include  "task.h"
-#include "task_manager.h"
-#include "sched.h"
-#include "semaphore.h"
+#include  "tasks/task.h"
+#include "tasks/task_manager.h"
+#include "scheduling/sched.h"
+#include "sync/semaphore.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

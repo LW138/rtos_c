@@ -2,7 +2,7 @@
 // Created by luca on 09.08.25.
 //
 
-#include "audio.h"
+#include "audio/audio.h"
 #include "SEGGER_SYSVIEW.h"
 
 DFSDM_Channel_HandleTypeDef hdfsdm1_channel2;
@@ -53,7 +53,7 @@ static int MX_DFSDM1_Init(void) {
 int32_t dfsdm_buf[DFSDM_FRAME]; // adjust size as needed
 int init_audio(void) {
     // Initialize the DFSDM1 peripheral
-    __HAL_DMA_ENABLE_IT(&hdma_dfsdm1_flt0, DMA_IT_HT | DMA_IT_TC);
+
 
     if (MX_DFSDM1_Init() != 0) {
         SEGGER_SYSVIEW_PrintfHost("DFSDM1 Initialization failed");
