@@ -9,7 +9,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include "tcb.h"
+#include "tasks/tcb.h"
 
 typedef struct {
     bool active;

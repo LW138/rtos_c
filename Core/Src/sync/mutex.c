@@ -3,11 +3,11 @@
 //
 
 
-#include "mutex.h"
-#include "task.h"
+#include "sync/mutex.h"
+#include "tasks/task.h"
 #include <stddef.h>
 #include <stdlib.h>
-#include <cmsis_gcc.h>
+#include "cmsis_gcc.h"
 #include "SEGGER_SYSVIEW.h"
 
 void create_mutex(Mutex_t* mutex) {

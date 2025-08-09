@@ -1,9 +1,9 @@
 //
 // Created by niki0 on 06.05.2025.
 //
-#include "task_manager.h"
-#include "task.h"
-#include "tests.h" // just for task function references
+#include "tasks/task_manager.h"
+#include "tasks/task.h"
+#include "test/tests.h" // just for task function references
 #include "SEGGER_SYSVIEW.h"
 
 TCB_t task_list[NUMBER_OF_TASKS];

@@ -8,10 +8,11 @@
  * and PendSV trigger behavior with debug tracing.
  */
 
-#include "dispatcher.h"
+#include "scheduling/dispatcher.h"
+#include "stm32l475xx.h"
 #include "core_cm4.h"
-#include "sched.h"
-#include "tcb.h"
+#include "scheduling/sched.h"
+#include "tasks/tcb.h"
 #include "SEGGER_SYSVIEW.h"
 
 /**
@@ -42,7 +43,7 @@ void init_pendsv(void) {
      * PendSV must have the lowest priority so that it
      * only executes when no other exception is active.
      */
-
+    NVIC_SetPriority(PendSV_IRQn, 0xFF);
 }
 
 void trigger_pendsv(void) {

@@ -17,7 +17,7 @@
 #define BINARY_SEMAPHORE_H
 
 #include <stdint.h>
-#include "task.h"  /**< Für TCB_t */
+#include "tasks/task.h"  /**< Für TCB_t */
 
 /** @enum SemaphoreStatus_t
  *  @brief Current status of a semaphore.

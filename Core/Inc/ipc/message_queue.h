@@ -18,7 +18,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include "tcb.h"
+#include "tasks/tcb.h"
 
 /**
  * @brief  Structure representing a task that is waiting for a message in the queue ordered in a linked list.

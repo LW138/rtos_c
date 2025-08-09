@@ -2,7 +2,7 @@
 // Created by luca on 09.08.25.
 //
 
-#include "tests.h"
+#include "test/tests.h"
 #define MESSAGE_QUEUE_SEND 90
 
 MessageQueue_t message_queue;

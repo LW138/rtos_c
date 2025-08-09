@@ -1,5 +1,5 @@
 /**
- * @file    sched.c
+ * @file    scheduling.c
  * @brief   implementation of the RTOS scheduler
  * @ingroup Scheduler
  * @date    2025-08-02
@@ -7,8 +7,8 @@
 */
 
 #include <string.h>
-#include "message_queue.h"
-#include "task.h"
+#include "ipc/message_queue.h"
+#include "tasks/task.h"
 
 
 int create_message_queue(MessageQueue_t *queue, const char *name, void *buffer, size_t length, size_t item_size) {

@@ -1,5 +1,5 @@
 /**
- * @file    sched.c
+ * @file    scheduling.c
  * @brief   implementation of the RTOS scheduler
  * @ingroup Scheduler
  * @date    2025-08-02
@@ -14,10 +14,10 @@
  *
  */
 
-#include "sched.h"
-#include "task.h"
-#include "dispatcher.h"
-#include "task_manager.h"
+#include "scheduling/sched.h"
+#include "tasks/task.h"
+#include "scheduling/dispatcher.h"
+#include "tasks/task_manager.h"
 #include "SEGGER_SYSVIEW.h"
 
 bool       is_context_switching = false;  /**< flag, if scheduler active*/

@@ -19,16 +19,16 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include <stdio.h>
-#include "dispatcher.h"
-#include "timer.h"
-#include "mutex.h"
-#include "semaphore.h"
-#include "message_queue.h"
+#include "scheduling/dispatcher.h"
+#include "sync/timer.h"
+#include "sync/mutex.h"
+#include "sync/semaphore.h"
+#include "ipc/message_queue.h"
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
-#include "mic.h"
-#include "tests.h"
-#include "audio.h"
+#include "audio/mic.h"
+#include "test/tests.h"
+#include "audio/audio.h"
 
 
 /* USER CODE BEGIN PD */
@@ -69,6 +69,7 @@ int main(void)
   create_message_queue(&message_queue, "TestQueue", message_queue_buffer, 10, sizeof(uint32_t));
 
   // configure used peripherals
+  __HAL_DMA_ENABLE_IT(&hdma_dfsdm1_flt0, DMA_IT_HT | DMA_IT_TC);
   init_audio();
   mic_start();
   init_pendsv();

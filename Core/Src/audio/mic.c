@@ -1,5 +1,5 @@
-#include "mic.h"
-#include "audio.h"
+#include "audio/mic.h"
+#include "audio/audio.h"
 #include "stm32l4xx_hal.h"
 #include "SEGGER_SYSVIEW.h"
 

@@ -1,5 +1,5 @@
 /**
- * @file    sched.h
+ * @file    scheduling.h
  * @brief   scheduler of the RTOS
  * @author  Wagner Luca, Rotter Niklas
  * @date    2025-08-02
@@ -17,7 +17,7 @@
 #ifndef RTOS_SCHED_H
 #define RTOS_SCHED_H
 
-#include "task.h"
+#include "tasks/task.h"
 
 #define SCHED_INIT             0  /**< Marker: Scheduler-Initalization */
 #define SCHED_TICK             1  /**< Marker: Scheduler-Tick */

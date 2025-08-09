@@ -1,7 +1,7 @@
-#include "semaphore.h"
+#include "sync/semaphore.h"
 #include <stdlib.h>
 #include <stdio.h>
-#include <cmsis_gcc.h> // Für __disable_irq, __enable_irq
+#include "cmsis_gcc.h" // Für __disable_irq, __enable_irq
 #include "SEGGER_SYSVIEW.h"
 
 void create_semaphore(Semaphore_t* sem) {
