@@ -16,8 +16,16 @@
 #ifndef RTOS_MUTEX_H
 #define RTOS_MUTEX_H
 
+
 #include "tasks/tcb.h"
 #include <stdint.h>
+#include "config/conf.h"
+
+#if ENABLE_LOGGING_IN_MUTEX
+#define MUTEX_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[MQ] " fmt, ##__VA_ARGS__)
+#else
+#define MUTEX_LOGF(fmt, ...) do {} while (0)
+#endif
 
 /** @brief Global counter for mutex IDs */
 static uint8_t mutex_id_counter = 0;

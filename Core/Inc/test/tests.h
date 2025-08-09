@@ -30,9 +30,9 @@ void message_queue_receiver_test(void *args);
 void message_queue_sender_test(void *args);
 
 // priority based scheduling tests
-void medium_priority_task(void *args);
-void high_priority_task(void *args);
-void low_priority_task(void *args);
+void mutex_test1(void *args);
+void mutex_test2(void *args);
+void mutex_test3(void *args);
 
 
 // idle scheduling test

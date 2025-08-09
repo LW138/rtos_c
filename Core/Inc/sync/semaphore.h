@@ -18,6 +18,15 @@
 
 #include <stdint.h>
 #include "tasks/task.h"  /**< Für TCB_t */
+#include "config/conf.h"
+
+// Semaphore Logging Macros
+#if ENABLE_LOGGING_IN_SEMAPHORE
+    #include "SEGGER_SYSVIEW.h"
+    #define SEMAPHORE_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost(fmt, ##__VA_ARGS__)
+#else
+    #define SEMAPHORE_LOGF(fmt, ...)
+#endif
 
 /** @enum SemaphoreStatus_t
  *  @brief Current status of a semaphore.

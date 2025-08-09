@@ -19,6 +19,14 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "tasks/tcb.h"
+#include "config/conf.h"
+
+#if ENABLE_LOGGING_IN_MQUEUE
+#define MQ_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[MQ] " fmt, ##__VA_ARGS__)
+#else
+#define MQ_LOGF(fmt, ...) do {} while (0)
+#endif
+
 
 /**
  * @brief  Structure representing a task that is waiting for a message in the queue ordered in a linked list.

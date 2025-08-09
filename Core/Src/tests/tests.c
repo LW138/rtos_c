@@ -85,7 +85,6 @@ void message_queue_sender_test(void *args) {
         for (;;) {
             if (send_to_message_queue(&message_queue, &value, sizeof(value)) == 0) {
                 SEGGER_SYSVIEW_PrintfHost("Producer: gesendet %d\n", value);
-                SEGGER_SYSVIEW_RecordVoid(MESSAGE_QUEUE_SEND);
             } else {
                 SEGGER_SYSVIEW_PrintfHost("Producer: Queue voll, konnte %d nicht senden\n", value);
             }
@@ -103,7 +102,7 @@ void message_queue_sender_test(void *args) {
  *  Priority Based Scheduling Tests
  *
  */
-void high_priority_task(void *args) {
+void mutex_test1(void *args) {
     int task_id = 1; // Task-ID für Zählerzuordnung
     while (1) {
         SEGGER_SYSVIEW_PrintfHost("HIGH: Versuche Mutex zu sperren\r\n");
@@ -133,7 +132,7 @@ void high_priority_task(void *args) {
 }
 
 // Task mit mittlerer Priorität
-void medium_priority_task(void *args) {
+void mutex_test2(void *args) {
     int task_id = 2; // Task-ID für Zählerzuordnung
     while (1) {
         // Versuchen, den Mutex zu sperren
@@ -165,7 +164,7 @@ void medium_priority_task(void *args) {
 }
 
 // Task mit niedriger Priorität
-void low_priority_task(void *args) {
+void mutex_test3(void *args) {
     int task_id = 3; // Task-ID für Zählerzuordnung
     while (1) {
         // Versuchen, den Mutex zu sperren
