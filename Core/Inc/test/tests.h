@@ -34,6 +34,10 @@ void medium_priority_task(void *args);
 void high_priority_task(void *args);
 void low_priority_task(void *args);
 
+
+// idle scheduling test
+void task_that_will_be_blocked(void *args);
+
 // semaphore tests
 void init_button_semaphore(void);
 void semaphore_test1(void *args);

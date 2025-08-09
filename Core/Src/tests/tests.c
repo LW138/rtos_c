@@ -265,3 +265,21 @@ void mic_task(void *args) {
         }
     }
 }
+
+
+/*
+ *
+ * Idle Test -> Validate with System View
+ *
+ */
+void task_that_will_be_blocked(void *args) {
+    while (1) {
+        SEGGER_SYSVIEW_PrintfHost("Task that will be blocked is running");
+        for (int i = 0; i < 20; i++) {
+            HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+            HAL_Delay(100);
+        }
+        // Blockiere den Task, um zu testen, ob der Scheduler korrekt wechselt
+        change_task_state(get_current_task(), TASK_BLOCKED, NO_BLOCKING);
+    }
+}
