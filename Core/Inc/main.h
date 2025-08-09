@@ -105,8 +105,6 @@ void Error_Handler(void);
 #define ARD_A0_GPIO_Port GPIOC
 #define ARD_D3_Pin GPIO_PIN_0
 #define ARD_D3_GPIO_Port GPIOB
-#define ARD_D6_Pin GPIO_PIN_1
-#define ARD_D6_GPIO_Port GPIOB
 #define ARD_D8_Pin GPIO_PIN_2
 #define ARD_D8_GPIO_Port GPIOB
 #define DFSDM1_DATIN2_Pin GPIO_PIN_7
@@ -197,8 +195,6 @@ void Error_Handler(void);
 #define PMOD_SPI2_SCK_GPIO_Port GPIOD
 #define PMOD_IRQ_EXTI12_Pin GPIO_PIN_2
 #define PMOD_IRQ_EXTI12_GPIO_Port GPIOD
-#define PMOD_UART2_CTS_Pin GPIO_PIN_3
-#define PMOD_UART2_CTS_GPIO_Port GPIOD
 #define PMOD_UART2_RTS_Pin GPIO_PIN_4
 #define PMOD_UART2_RTS_GPIO_Port GPIOD
 #define PMOD_UART2_TX_Pin GPIO_PIN_5
@@ -245,6 +241,8 @@ void example_task3(void *args);
 
   void led_blink_task(void *args);
 void led_blink_task_2(void *args);
+
+void mic_task(void *args);
 
 
 void message_queue_receiver_test(void *args);

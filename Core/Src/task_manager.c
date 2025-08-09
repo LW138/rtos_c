@@ -18,15 +18,14 @@ void init_tasks(void) {
     change_task_state(&idle_task, TASK_READY, NO_BLOCKING); // Set idle task to ready state
 
     // create the first task
-    task_create(&task_list[0], message_queue_receiver_test, 1, 3, 200, NULL);
+    task_create(&task_list[0], message_queue_receiver_test, 2, 3, 200, NULL);
     change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
-    task_create(&task_list[1], message_queue_sender_test, 2, 3, 200, NULL);
+    task_create(&task_list[1], message_queue_sender_test, 3, 3, 200, NULL);
     change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
 
     // create the third task
-    task_create(&task_list[2], low_priority_task, 3, 4, 200, NULL);
+    task_create(&task_list[2], mic_task, 3, 1, 200, NULL);
     change_task_state(&task_list[2], TASK_READY, NO_BLOCKING); // Set third task to ready state
 }
-

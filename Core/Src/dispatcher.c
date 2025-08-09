@@ -43,7 +43,7 @@ void init_pendsv(void) {
      * PendSV must have the lowest priority so that it
      * only executes when no other exception is active.
      */
-    NVIC_SetPriority(PendSV_IRQn, 0xFF);
+
 }
 
 void trigger_pendsv(void) {
