@@ -9,7 +9,6 @@
  */
 
 #include "dispatcher.h"
-#include "stm32l475xx.h"
 #include "core_cm4.h"
 #include "sched.h"
 #include "tcb.h"
