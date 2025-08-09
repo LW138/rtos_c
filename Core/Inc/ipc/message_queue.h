@@ -54,6 +54,7 @@ typedef struct{
  * @param  queue     pointer to a message queue structure
  * @param  name      name of the message queue (for debugging purposes)
  * @param  buffer    buffer for the messages
+ * @param  length    maximum number of messages in the queue
  * @param  item_size size of each message in the queue
  * @return 0 on success, <0 on error
  */

@@ -66,12 +66,12 @@ int main(void)
   // Init some kernel objects required for the tests
   create_mutex(&shared_mutex);
   init_button_semaphore();
-  create_message_queue(&message_queue, "TestQueue", message_queue_buffer, 10, sizeof(uint32_t));
+  init_mic_semaphore();
+  create_message_queue(&message_queue, "AudioQueue", message_queue_buffer, 10, sizeof(uint32_t));
 
   // configure used peripherals
   __HAL_DMA_ENABLE_IT(&hdma_dfsdm1_flt0, DMA_IT_HT | DMA_IT_TC);
   init_audio();
-  mic_start();
   init_pendsv();
   init_sys_tick_timer();
   init_tasks();
