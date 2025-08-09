@@ -11,6 +11,7 @@
 #include "SEGGER_SYSVIEW.h"
 
 void create_mutex(Mutex_t* mutex) {
+    MUTEX_LOGF("Creating mutex with ID %d", mutex_id_counter);
     // Initialize the mutex
     mutex->id = mutex_id_counter++; // increment the global mutex ID counter
     mutex->status = MUTEX_AVAILABLE;
@@ -19,21 +20,21 @@ void create_mutex(Mutex_t* mutex) {
 }
 
 Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
-    SEGGER_SYSVIEW_PrintfHost("MUTEX: Task %u (Prio: %u) requests mutex %d",
-                              requesting_task->task_id, requesting_task->priority, mutex->id);
+    MUTEX_LOGF("Task %u requests blocking lock", (unsigned int) requesting_task->task_id);
     //disable interrupts to ensure atomic access to the mutex
     __disable_irq();
 
     // 1. check if the mutex is already deleted
     if (mutex->status == MUTEX_DELETED) {
+        MUTEX_LOGF("Lock failed - mutex deleted");
         __enable_irq();
         return MUTEX_ERROR;
     }
 
     // 2. If the mutex is available, lock it
     if (mutex->status == MUTEX_AVAILABLE) {
+        MUTEX_LOGF("Mutex available, Locked by task %u", (unsigned int) requesting_task->task_id);
         mutex->status = MUTEX_LOCKED;
-        //SEGGER_SYSVIEW_RecordU32(MUTEX_LOCKED_EVENT_ID, mutex->id); // Record the mutex lock event
         mutex->owner = requesting_task;
         __enable_irq();
         return MUTEX_ACCESS_GRANTED;
@@ -42,6 +43,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     // 3. Check if the same task is trying to lock the mutex it already owns
     if (mutex->owner->task_id == requesting_task->task_id) {
         __enable_irq();
+        MUTEX_LOGF("Mutex request requested by owning task");
         return MUTEX_ACCESS_GRANTED; // Already owns it
     }
 
@@ -57,6 +59,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     // If the task is already waiting, we can return MUTEX_WAITING
     if (current_waiting_task != NULL) {
         __enable_irq();
+        MUTEX_LOGF("Mutex request requested by already waiting task");
         change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_MUTEX_WAITING); // set the task state to blocked
         return MUTEX_WAITING; // Task is already waiting for the mutex
     }
@@ -76,6 +79,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
 
     // If there are no waiting tasks, create a new waiting task
     if (mutex->waiting_task == NULL) {
+        MUTEX_LOGF("Mutex waiting task list was empty, adding new task %u", (unsigned int) requesting_task->task_id);
         mutex->waiting_task = new_waiting_task;
     } else {
         // find the correct position to insert the new waiting task based on priority (higher priority value means lower priority)
@@ -99,6 +103,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     }
 
     // block the task until the mutex is available
+    MUTEX_LOGF("Mutex request requested by task %u, blocking it", (unsigned int) requesting_task->task_id);
     change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_MUTEX_WAITING);
     //requesting_task->state = TASK_BLOCKED;
 
@@ -107,21 +112,25 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
 }
 
 Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
+    MUTEX_LOGF("Task %u requests unlock", (unsigned int) requesting_task->task_id);
     __disable_irq();
 
     // 1. check if the mutex is already deleted
     if (mutex->status == MUTEX_DELETED) {
+        MUTEX_LOGF("Unlock failed - mutex deleted");
         __enable_irq();
         return MUTEX_ERROR;
     }
 
     if (mutex->owner == NULL) {
+        MUTEX_LOGF("Unlock failed - no owner");
         __enable_irq();
         return MUTEX_ERROR;
     }
 
     // 2. check if the requesting task is the owner of the mutex
     if (mutex->owner->task_id != requesting_task->task_id) {
+        MUTEX_LOGF("Unlock denied - not owner");
         __enable_irq();
         return MUTEX_ACCESS_DENIED; // access denied, only the owner can unlock the mutex
     }
@@ -129,12 +138,14 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
     // 3. If there are tasks waiting for the mutex, wake up the first task in the waiting queue
     if (mutex->waiting_task != NULL) {
         Mutex_WaitingTask_t* waking_task = mutex->waiting_task;
+        MUTEX_LOGF("Waking task %u", (unsigned int) waking_task->task->task_id);
         mutex->waiting_task = waking_task->next; // remove the first task from the waiting queue
         change_task_state(waking_task->task, TASK_READY, NO_BLOCKING); // set the waking task state to ready
         mutex->owner = waking_task->task; // set the owner to the waking task
         __enable_irq();
         free(waking_task); // free the memory of the waking task
     } else {
+        MUTEX_LOGF("Mutex released - no waiting tasks");
         mutex->status = MUTEX_AVAILABLE; // set the mutex to available
         mutex->owner = NULL; // clear the owner
         __enable_irq();
@@ -143,19 +154,20 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
 }
 
 Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
-    SEGGER_SYSVIEW_PrintfHost("MUTEX: Task %u (Prio: %u) requests mutex %d",
-                              requesting_task->task_id, requesting_task->priority, mutex->id);
+    MUTEX_LOGF("Task %u requests non-blocking lock", (unsigned int) requesting_task->task_id);
     //disable interrupts to ensure atomic access to the mutex
     __disable_irq();
 
     // 1. check if the mutex is already deleted
     if (mutex->status == MUTEX_DELETED) {
+        MUTEX_LOGF("Non-blocking lock failed - mutex deleted");
         __enable_irq();
         return MUTEX_ERROR;
     }
 
     // 2. If the mutex is available, lock it
     if (mutex->status == MUTEX_AVAILABLE) {
+        MUTEX_LOGF("Non-blocking lock granted to task %u", (unsigned int) requesting_task->task_id);
         mutex->status = MUTEX_LOCKED;
         mutex->owner = requesting_task;
         __enable_irq();
@@ -164,6 +176,7 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
     
     // 3. Check if the same task is trying to lock the mutex it already owns
     if (mutex->owner->task_id == requesting_task->task_id) {
+        MUTEX_LOGF("Non-blocking lock - already owner");
         __enable_irq();
         return MUTEX_ACCESS_GRANTED; // Already owns it
     }
@@ -220,26 +233,31 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
         }
     }
 
+    MUTEX_LOGF("Non-blocking lock failed - mutex busy");
     __enable_irq();
     return MUTEX_WAITING;
 }
 
 Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
+    MUTEX_LOGF("Task %u requests non-blocking unlock", (unsigned int) requesting_task->task_id);
     __disable_irq();
 
     // 1. check if the mutex is already deleted
     if (mutex->status == MUTEX_DELETED) {
+        MUTEX_LOGF("Non-blocking unlock failed - mutex deleted");
         __enable_irq();
         return MUTEX_ERROR;
     }
 
     if (mutex->owner == NULL) {
+        MUTEX_LOGF("Non-blocking unlock failed - no owner");
         __enable_irq();
         return MUTEX_ERROR;
     }
 
     // 2. check if the requesting task is the owner of the mutex
     if (mutex->owner->task_id != requesting_task->task_id) {
+        MUTEX_LOGF("Non-blocking unlock denied - not owner");
         __enable_irq();
         return MUTEX_ACCESS_DENIED; // access denied, only the owner can unlock the mutex
     }
@@ -247,11 +265,13 @@ Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting
     // 3. If there are tasks waiting for the mutex, wake up the first task in the waiting queue
     if (mutex->waiting_task != NULL) {
         Mutex_WaitingTask_t* waking_task = mutex->waiting_task;
+        MUTEX_LOGF("Non-blocking unlock - waking task %u", (unsigned int) waking_task->task->task_id);
         mutex->waiting_task = waking_task->next; // remove the first task from the waiting queue
         mutex->owner = waking_task->task; // set the owner to the waking task
         __enable_irq();
         free(waking_task); // free the memory of the waking task
     } else {
+        MUTEX_LOGF("Non-blocking unlock - mutex released");
         mutex->status = MUTEX_AVAILABLE; // set the mutex to available
         mutex->owner = NULL; // clear the owner
         __enable_irq();
@@ -305,6 +325,8 @@ void info_mutex(Mutex_t* mutex) {
 }
 
 void delete_mutex(Mutex_t* mutex) {
+    MUTEX_LOGF("Deleting mutex");
+
     // 1. free the waiting tasks
     Mutex_WaitingTask_t* current = mutex->waiting_task;
     while (current != NULL) {
@@ -317,4 +339,6 @@ void delete_mutex(Mutex_t* mutex) {
     mutex->status = MUTEX_DELETED;
     mutex->owner = NULL; // clear the owner
     mutex->waiting_task = NULL; // clear the waiting task list
+
+    MUTEX_LOGF("Mutex deleted successfully");
 }

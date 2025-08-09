@@ -5,22 +5,26 @@
 #include "SEGGER_SYSVIEW.h"
 
 void create_semaphore(Semaphore_t* sem) {
+    SEMAPHORE_LOGF("Creating semaphore");
     sem->status = SEMAPHORE_AVAILABLE;
     sem->waiting_task = NULL;
 }
 
 void take_semaphore(Semaphore_t* sem) {
     __disable_irq();
-    SEGGER_SYSVIEW_PrintfHost(">>>take_semaphore");
+    SEMAPHORE_LOGF("Taking semaphore");
     if (sem->status == SEMAPHORE_DELETED) {
+        SEMAPHORE_LOGF("Take failed - semaphore deleted");
         __enable_irq();
         return;
     }
     sem->status = SEMAPHORE_TAKEN;
+    SEMAPHORE_LOGF("Semaphore taken successfully");
     __enable_irq();
 }
 
 void delete_semaphore(Semaphore_t* sem) {
+    SEMAPHORE_LOGF("Deleting semaphore");
     __disable_irq();
     Semaphore_WaitingTask_t* current = sem->waiting_task;
     while (current != NULL) {
@@ -30,18 +34,22 @@ void delete_semaphore(Semaphore_t* sem) {
     }
     sem->status = SEMAPHORE_DELETED;
     sem->waiting_task = NULL;
+    SEMAPHORE_LOGF("Semaphore deleted successfully");
     __enable_irq();
 }
 
 Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* requesting_task) {
+    SEMAPHORE_LOGF("Task %u requests blocking acquire for semaphore", (unsigned int) requesting_task->task_id);
     __disable_irq();
 
     if (sem->status == SEMAPHORE_DELETED) {
+        SEMAPHORE_LOGF("Blocking acquire failed - semaphore deleted");
         __enable_irq();
         return SEMAPHORE_ERROR;
     }
 
     if (sem->status == SEMAPHORE_AVAILABLE) {
+        SEMAPHORE_LOGF("Semaphore available - granted to task %u", (unsigned int) requesting_task->task_id);
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     }
@@ -92,14 +100,17 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* req
 }
 
 Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t* requesting_task) {
+    SEMAPHORE_LOGF("Task %u requests non-blocking acquire for semaphore", (unsigned int) requesting_task->task_id);
     __disable_irq();
 
     if (sem->status == SEMAPHORE_DELETED) {
+        SEMAPHORE_LOGF("Non-blocking acquire failed - semaphore deleted");
         __enable_irq();
         return SEMAPHORE_ERROR;
     }
 
     if (sem->status == SEMAPHORE_AVAILABLE) {
+        SEMAPHORE_LOGF("Non-blocking acquire granted to task %u", (unsigned int) requesting_task->task_id);
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     }
@@ -141,16 +152,17 @@ Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t*
         }
     }
 
+    SEMAPHORE_LOGF("Non-blocking acquire failed - semaphore busy");
     __enable_irq();
     return SEMAPHORE_WAITING;
 }
 
 Semaphore_AccessStatus_t release_semaphore(Semaphore_t* sem) {
+    SEMAPHORE_LOGF("Releasing semaphore");
     __disable_irq();
 
-    SEGGER_SYSVIEW_PrintfHost(">>>release_semaphore");
-
     if (sem->status == SEMAPHORE_DELETED) {
+        SEMAPHORE_LOGF("Release failed - semaphore deleted");
         __enable_irq();
         return SEMAPHORE_ERROR;
     }
@@ -158,15 +170,15 @@ Semaphore_AccessStatus_t release_semaphore(Semaphore_t* sem) {
     if (sem->waiting_task != NULL) {
         // Ersten wartenden Task freigeben
         Semaphore_WaitingTask_t* waking_task = sem->waiting_task;
+        SEMAPHORE_LOGF("Waking task %u", (unsigned int) waking_task->task->task_id);
         sem->waiting_task = waking_task->next;
-        change_task_state(waking_task->task, TASK_READY, NO_BLOCKING); // Setze den Zustand des wartenden Tasks auf bereit
-       // waking_task->task->state = TASK_READY;
+        change_task_state(waking_task->task, TASK_READY, NO_BLOCKING);
         free(waking_task);
         sem->status = SEMAPHORE_AVAILABLE;
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     } else {
-        // Kein Task wartet, Semaphore freigeben
+        SEMAPHORE_LOGF("Semaphore released - no waiting tasks");
         sem->status = SEMAPHORE_AVAILABLE;
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
@@ -174,19 +186,19 @@ Semaphore_AccessStatus_t release_semaphore(Semaphore_t* sem) {
 }
 
 void flush_semaphore(Semaphore_t* sem) {
+    SEMAPHORE_LOGF("Flushing semaphore");
     __disable_irq();
-    SEGGER_SYSVIEW_PrintfHost(">>>flush_semaphore");
 
     Semaphore_WaitingTask_t* current = sem->waiting_task;
     while (current != NULL) {
         Semaphore_WaitingTask_t* next = current->next;
-        change_task_state(current->task, TASK_READY, NO_BLOCKING); // Setze den Zustand des wartenden Tasks auf bereit
-        //current->task->state = TASK_READY;
+        change_task_state(current->task, TASK_READY, NO_BLOCKING);
         free(current);
         current = next;
     }
     sem->waiting_task = NULL;
     sem->status = SEMAPHORE_AVAILABLE;
+    SEMAPHORE_LOGF("All waiting tasks flushed");
     __enable_irq();
 }
 
