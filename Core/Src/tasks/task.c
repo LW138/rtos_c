@@ -29,7 +29,12 @@ void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t
 
     // log the creation of the task to SEGGER SystemView
     char task_name[20];
-    snprintf(task_name, sizeof(task_name), "Task %d", task->task_id);
+    if (task_id == 0){
+        snprintf(task_name, sizeof(task_name), "Idle", task->task_id);
+    }else{
+        snprintf(task_name, sizeof(task_name), "Task %d", task->task_id);
+    }
+
 
     SEGGER_SYSVIEW_OnTaskCreate(task_id);
     //SEGGER_SYSVIEW_NameResource((U32)task, task_name);
