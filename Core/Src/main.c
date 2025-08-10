@@ -28,9 +28,11 @@
 #include "SEGGER_SYSVIEW.h"
 #include "audio/mic.h"
 #include "test/tests.h"
+#include "test/test_mutex.h"
 #include "audio/audio.h"
 #include "test/test_message_queue.h"
 #include "test/test_scheduling.h"
+#include "test/test_semaphore.h"
 
 
 /* USER CODE BEGIN PD */
@@ -65,9 +67,8 @@ int main(void)
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
-  // Init some kernel objects required for the test
-  create_mutex(&shared_mutex);
-  init_button_semaphore();
+
+
   init_mic_semaphore();
   create_message_queue(&message_queue, "AudioQueue", message_queue_buffer, 10, sizeof(uint32_t));
 
@@ -86,7 +87,16 @@ int main(void)
 
 
     // scheduling test
-    init_scheduling_test();
+    //init_scheduling_test();
+
+
+    // semaphore test
+    //init_semaphore_test();
+
+
+    // mutex test
+    init_mutex_test();
+
   init_sched(); // Scheduler initialisieren
 
   while(1) {

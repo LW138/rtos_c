@@ -60,7 +60,7 @@ void trigger_pendsv(void) {
                 nsp,
                 (unsigned int)nst
         );
-        //SEGGER_SYSVIEW_OnTaskStartReady((U32)current_task);
+
         SEGGER_SYSVIEW_OnTaskStartExec(next_task->task_id);
     } else {
         SEGGER_SYSVIEW_PrintfHost("WARNING: next_task is NULL!");

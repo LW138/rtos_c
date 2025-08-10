@@ -13,7 +13,7 @@
 #include "test/tests.h"
 #include "sync/semaphore.h"
 
-void init_semaphore_test(void *args);
+void init_semaphore_test(void);
 void init_button_semaphore(void);
 void semaphore_test1(void *args);
 void semaphore_test2(void *args);

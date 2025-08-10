@@ -37,7 +37,6 @@ void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t
 
 
     SEGGER_SYSVIEW_OnTaskCreate(task_id);
-    //SEGGER_SYSVIEW_NameResource((U32)task, task_name);
     SEGGER_SYSVIEW_TASKINFO Info = {
             .TaskID     = task_id,
             .sName      = task_name,
