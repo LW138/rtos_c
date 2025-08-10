@@ -70,6 +70,7 @@ int main(void)
 
 
   init_mic_semaphore();
+  init_audio_semaphore();
   create_message_queue(&message_queue, "AudioQueue", message_queue_buffer, 10, sizeof(uint32_t));
 
   // configure used peripherals
