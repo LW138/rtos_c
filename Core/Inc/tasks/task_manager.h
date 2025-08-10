@@ -46,14 +46,7 @@ extern TCB_t task_list[NUMBER_OF_TASKS];
  */
 void init_tasks(void);
 
-/**
- * @brief   Sort tasks in task_list by their priority.
- *
- * Uses a simple sorting algorithm to reorder task_list
- * so that tasks with higher priority (lower numerical value)
- * appear first.
- */
-void sort_tasks_by_priority(void);
+void idle(void *args);
 
 #endif // TASK_MANAGER_H
 

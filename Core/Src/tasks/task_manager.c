@@ -10,6 +10,20 @@
 TCB_t task_list[NUMBER_OF_TASKS];
 TCB_t idle_task;
 
+
+void idle(void *args){
+    int count = 0;
+    while (1) {
+        // Idle task does nothing, just waits for context switch
+        count++;
+        if (count == 5) {
+            count = 0;
+            //     context_switch();
+        }
+    }
+}
+
+
 void init_tasks(void) {
 
     // Note: the higher the priority value, the lower the priority of the task
