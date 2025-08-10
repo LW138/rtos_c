@@ -17,6 +17,7 @@ extern int32_t dfsdm_buf[DFSDM_FRAME];  // DMA Ziel (24-bit in 32-bit)
 static int16_t pcm_buf[DFSDM_FRAME];
 
 Semaphore_t mic_sem;
+Semaphore_t audio_sem;
 
 static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
 {
@@ -81,6 +82,11 @@ void init_mic_semaphore(void) {
     take_semaphore(&mic_sem);
 }
 
+void init_audio_semaphore(void) {
+    create_semaphore(&audio_sem);
+    take_semaphore(&audio_sem);
+}
+
 void mic_read()
 {
     while (1) {
@@ -99,6 +105,7 @@ void mic_read()
 
             if (send_to_message_queue(&message_queue, &rms, sizeof(rms)) == 0) {
                 //SEGGER_SYSVIEW_PrintfHost("Producer gesendet");
+                release_semaphore(&audio_sem);
             } else {
                 SEGGER_SYSVIEW_PrintfHost("Producer Queue voll, konnte nicht senden\n");
             }
@@ -111,22 +118,31 @@ void mic_read()
 }
 
 void audio_threshold_check() {
-
     uint32_t value = 0;
     while (1)
     {
-        //SEGGER_SYSVIEW_PrintfHost("Audio Threshold");
-        if (receive_from_message_queue(&message_queue, &value, sizeof(value)) == 0) {
-            //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
-            if (value > THRESHOLD)
-            {
-                SEGGER_SYSVIEW_PrintfHost("Audio Threshold ueberschritten: %d\n", value);
-            } else
-            {
-                SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
+        Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&audio_sem, current_task);
+
+        if (status == SEMAPHORE_ACCESS_GRANTED)
+        {
+            //SEGGER_SYSVIEW_PrintfHost("Audio Threshold");
+            if (receive_from_message_queue(&message_queue, &value, sizeof(value)) == 0) {
+                //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
+                if (value > THRESHOLD)
+                {
+                    SEGGER_SYSVIEW_PrintfHost("Audio Threshold ueberschritten: %d\n", value);
+                } else
+                {
+                    SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
+                }
+            } else {
+                //SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
             }
-        } else {
-            //SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
+            take_semaphore(&audio_sem);
+            scheduler_tick();
+        } else
+        {
+            scheduler_tick();
         }
 
     }

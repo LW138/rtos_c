@@ -23,7 +23,7 @@ void init_tasks(void) {
     change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
-    task_create(&task_list[1], audio_threashold_check, 2, 3, 200, NULL);
+    task_create(&task_list[1], audio_threshold_check, 2, 3, 200, NULL);
     change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
 
     // create the third task
