@@ -17,31 +17,29 @@
 
 
 //idle
-void idle(void *args);
+
 
 // basic example task test
 void example_task(void *args);
-void example_task2(void *args);
-void example_task3(void *args);
+void dummy_task2(void *args);
+void dummy_task3(void *args);
 
 
-// message queue tests function and variables // 10 Nachrichten, jede 4 Byte groß
-void message_queue_receiver_test(void *args);
-void message_queue_sender_test(void *args);
 
-// priority based scheduling tests
+
+// priority based scheduling test
+void init_mutex_test(void *args);
 void mutex_test1(void *args);
 void mutex_test2(void *args);
 void mutex_test3(void *args);
 
 
 // idle scheduling test
+void init_scheduling_idle_test(void *args);
 void task_that_will_be_blocked(void *args);
 
-// semaphore tests
-void init_button_semaphore(void);
-void semaphore_test1(void *args);
-void semaphore_test2(void *args);
+// semaphore test
+
 
 
 // microphone task
