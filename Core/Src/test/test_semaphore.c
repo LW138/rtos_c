@@ -8,6 +8,24 @@
 
 Semaphore_t button_sem;
 
+
+void init_semaphore_test(void) {
+    init_button_semaphore();
+    // Note: the higher the priority value, the lower the priority of the task
+    SEGGER_SYSVIEW_PrintfHost("Initializing Message Queue Test Tasks");
+    //create idle task
+    task_create(&idle_task, idle, 0, 10, 500, NULL);
+    change_task_state(&idle_task, TASK_READY, NO_BLOCKING); // Set idle task to ready state
+
+    // create the first task
+    task_create(&task_list[0],  semaphore_test1, 1, 3, 200, NULL);
+    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
+
+    // create the second task
+    task_create(&task_list[1], semaphore_test2, 2, 3, 200, NULL);
+    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
+}
+
 void init_button_semaphore(void) {
     create_semaphore(&button_sem);
     take_semaphore(&button_sem);
