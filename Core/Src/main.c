@@ -30,6 +30,7 @@
 #include "test/tests.h"
 #include "test/test_mutex.h"
 #include "audio/audio.h"
+#include "mqtt/mqtt_test.h"
 #include "test/test_message_queue.h"
 #include "test/test_scheduling.h"
 #include "test/test_semaphore.h"
@@ -42,13 +43,35 @@ extern Semaphore_t button_sem;
 extern uint8_t message_queue_buffer[10 * sizeof(uint32_t)];
 
 QSPI_HandleTypeDef hqspi;
-SPI_HandleTypeDef hspi3;
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-static void MX_SPI3_Init(void);
 static void MX_DMA_Init(void);
+
+
+/*
+/**
+  * @brief  EXTI line detection callback.
+  * @param  GPIO_Pin: Specifies the port pin connected to corresponding EXTI line.
+  * @retval None
+  */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    switch (GPIO_Pin)
+    {
+        case (GPIO_PIN_1):
+        {
+            SPI_WIFI_ISR();
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
+}
+
 
 /**
   * @brief  The application entry point.
@@ -60,14 +83,13 @@ int main(void)
   SystemClock_Config();
   MX_GPIO_Init();
   MX_DMA_Init();
-  MX_SPI3_Init();
 
   // Init SEGGER RTT and SYSVIEW
   SEGGER_RTT_Init();
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
-
+    WiFi_ConnectAndTest();
 
   init_mic_semaphore();
   init_audio_semaphore();
@@ -78,6 +100,8 @@ int main(void)
   init_audio();
   init_pendsv();
   init_sys_tick_timer();
+
+
 
   // normal mode
   //init_tasks();
@@ -175,36 +199,6 @@ static void MX_DMA_Init(void)
 
     HAL_NVIC_SetPriority(DMA1_Channel4_IRQn, 0, 0);
     HAL_NVIC_EnableIRQ(DMA1_Channel4_IRQn);
-
-}
-
-
-/**
-  * @brief SPI3 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_SPI3_Init(void)
-{
-  /* SPI3 parameter configuration*/
-  hspi3.Instance = SPI3;
-  hspi3.Init.Mode = SPI_MODE_MASTER;
-  hspi3.Init.Direction = SPI_DIRECTION_2LINES;
-  hspi3.Init.DataSize = SPI_DATASIZE_4BIT;
-  hspi3.Init.CLKPolarity = SPI_POLARITY_LOW;
-  hspi3.Init.CLKPhase = SPI_PHASE_1EDGE;
-  hspi3.Init.NSS = SPI_NSS_SOFT;
-  hspi3.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
-  hspi3.Init.FirstBit = SPI_FIRSTBIT_MSB;
-  hspi3.Init.TIMode = SPI_TIMODE_DISABLE;
-  hspi3.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
-  hspi3.Init.CRCPolynomial = 7;
-  hspi3.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi3.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
-  if (HAL_SPI_Init(&hspi3) != HAL_OK)
-  {
-    Error_Handler();
-  }
 
 }
 
