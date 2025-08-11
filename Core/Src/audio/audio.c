@@ -1,7 +1,3 @@
-//
-// Created by luca on 09.08.25.
-//
-
 #include "audio/audio.h"
 #include "SEGGER_SYSVIEW.h"
 
