@@ -1,4 +1,7 @@
 #include "audio/mic.h"
+
+#include <stdlib.h>
+#include <string.h>
 #include "audio/audio.h"
 #include "stm32l4xx_hal.h"
 #include "SEGGER_SYSVIEW.h"
@@ -6,15 +9,22 @@
 #include "scheduling/sched.h"
 #include "sync/semaphore.h"
 
+#define SUCCESS MQTTCLIENT_SUCCESS
+#include "MQTTClient.h"
+#include "mqtt/mqtt.h"
+#undef SUCCESS
+
 // DFSDM handles for microphone
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
 extern MessageQueue_t message_queue;
+extern MQTTClient client;
 
 #define DFSDM_FRAME 256
-#define THRESHOLD 750
 
 extern int32_t dfsdm_buf[DFSDM_FRAME];  // DMA Ziel (24-bit in 32-bit)
 static int16_t pcm_buf[DFSDM_FRAME];
+
+int threshold = 750;
 
 Semaphore_t mic_sem;
 Semaphore_t audio_sem;
@@ -128,9 +138,10 @@ void audio_threshold_check() {
             //SEGGER_SYSVIEW_PrintfHost("Audio Threshold");
             if (receive_from_message_queue(&message_queue, &value, sizeof(value)) == 0) {
                 //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
-                if (value > THRESHOLD)
+                if (value > threshold)
                 {
                     SEGGER_SYSVIEW_PrintfHost("Audio Threshold ueberschritten: %d\n", value);
+                    mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", (const char *)&value);
                 } else
                 {
                     SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
@@ -147,3 +158,78 @@ void audio_threshold_check() {
 
     }
 }
+
+int convertToInt(const char *input, int *outValue) {
+    char *endptr;
+    long val;
+
+    if (input == NULL || outValue == NULL) {
+        return -1; // Ungültige Argumente
+    }
+
+    // Führende Leerzeichen überspringen
+    while (*input == ' ' || *input == '\t') {
+        input++;
+    }
+
+    if (*input == '-') {
+        return -2;
+    }
+    if (*input == '+') {
+        input++;
+    }
+
+    val = strtol(input, &endptr, 10);
+
+    // Keine Ziffer gefunden
+    if (endptr == input) {
+        return -3; // keine Zahl
+    }
+
+    // Reststring prüfen: nur erlaubte Whitespaces am Ende
+    while (*endptr != '\0') {
+        if (*endptr != ' ' && *endptr != '\t' && *endptr != '\n' && *endptr != '\r') {
+            return -4; // ungültiges Zeichen nach Zahl
+        }
+        endptr++;
+    }
+
+    *outValue = (int)val;
+    return 0; // OK
+}
+
+void change_audio_threshold(MessageData* data) {
+    int new_threshold = 0;
+
+    char payloadBuf[256];
+
+    // Payload kopieren und nullterminieren
+    int payloadLen = (data->message->payloadlen < sizeof(payloadBuf) - 1) ? data->message->payloadlen : sizeof(payloadBuf) - 1;
+    memcpy(payloadBuf, data->message->payload, payloadLen);
+    payloadBuf[payloadLen] = '\0';
+
+    SEGGER_SYSVIEW_PrintfHost("Payload: %s", payloadBuf);
+
+    if (convertToInt(payloadBuf, &new_threshold) == 0) {
+        SEGGER_SYSVIEW_PrintfHost("Neuer Audio Threshold: %d", new_threshold);
+    } else {
+        SEGGER_SYSVIEW_PrintfHost("Fehler beim Konvertieren des Audio Thresholds: %s", payloadBuf);
+        return;
+    }
+
+    if (new_threshold >= 0) {
+        threshold = new_threshold;
+        SEGGER_SYSVIEW_PrintfHost("Audio Threshold geaendert: %d\n", threshold);
+    } else {
+        SEGGER_SYSVIEW_PrintfHost("Ungueltiger Audio Threshold: %d\n", new_threshold);
+    }
+}
+
+void send_threshold_to_mqtt(MessageData* data) {
+    char message[20];
+    snprintf(message, sizeof(message), "%d", threshold);
+
+    mqtt_publish(&client, "/ezse/sensor/mp34dt01/get/treshold", message);
+}
+
+

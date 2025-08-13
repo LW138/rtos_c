@@ -10,7 +10,7 @@
 #include "wifi.h"
 #include "es_wifi_conf.h"
 #include "mqtt/network.h"
-// Vor Einbindung MQTTClient.h
+
 #define SUCCESS MQTTCLIENT_SUCCESS
 #include "MQTTClient.h"
 #undef SUCCESS
@@ -33,6 +33,28 @@
 #define MQTT_BROKER_PW        "ezse2025"
 #define MQTT_BROKER_CLIENT_ID "MP34DT01"   // Dein Sensorname
 #define MQTT_KEEP_ALIVE       60           // Sekunden
+
+void messageArrived(MessageData* data)
+{
+    // Puffer für Topic und Payload
+    char topicBuf[128];
+    char payloadBuf[256];
+
+    // Topic kopieren und nullterminieren
+    int topicLen = (data->topicName->lenstring.len < sizeof(topicBuf) - 1) ? data->topicName->lenstring.len : sizeof(topicBuf) - 1;
+    memcpy(topicBuf, data->topicName->lenstring.data, topicLen);
+    topicBuf[topicLen] = '\0';
+
+    // Payload kopieren und nullterminieren
+    int payloadLen = (data->message->payloadlen < sizeof(payloadBuf) - 1) ? data->message->payloadlen : sizeof(payloadBuf) - 1;
+    memcpy(payloadBuf, data->message->payload, payloadLen);
+    payloadBuf[payloadLen] = '\0';
+
+    // Jetzt normale Strings ausgeben
+    SEGGER_SYSVIEW_PrintfHost("Message arrived on topic: %s", topicBuf);
+    SEGGER_SYSVIEW_PrintfHost("Payload: %s", payloadBuf);
+}
+
 
 
 void WiFi_ConnectAndTest(void)
@@ -105,6 +127,25 @@ void WiFi_ConnectAndTest(void)
             client.isconnected = 1; // Verbindung erfolgreich
 
             // Hier kannst du weitere MQTT-Operationen durchführen (z.B. Publish, Subscribe)
+            int rc = 0;
+            if ((rc = MQTTSubscribe(&client, "test1", 2, messageArrived)) != 0)
+                printf("Return code from MQTT subscribe is %d\n", rc);
+
+            int count = 0;
+            while (++count)
+            {
+                MQTTMessage message;
+                char payload[30];
+
+                message.qos = 1;
+                message.retained = 0;
+                message.payload = payload;
+                sprintf(payload, "message number %d", count);
+                message.payloadlen = strlen(payload);
+
+                if ((rc = MQTTPublish(&client, "test2", &message)) != 0)
+                    printf("Return code from MQTT publish is %d\n", rc);
+            }
 
             // Verbindung trennen
             disconnect(&network);
