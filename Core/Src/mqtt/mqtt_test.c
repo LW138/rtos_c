@@ -9,6 +9,12 @@
 #include "es_wifi_io.h"
 #include "wifi.h"
 #include "es_wifi_conf.h"
+#include "mqtt/network.h"
+// Vor Einbindung MQTTClient.h
+#define SUCCESS MQTTCLIENT_SUCCESS
+#include "MQTTClient.h"
+#undef SUCCESS
+
 
 
 #include <string.h>
@@ -20,7 +26,8 @@
 
 
 // === MQTT Konfiguration ===
-#define MQTT_BROKER_IP        "192.168.178.10"
+//#define MQTT_BROKER_IP        "192.168.178.10"
+#define MQTT_BROKER_IP        "192.168.189.3"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
@@ -68,4 +75,52 @@ void WiFi_ConnectAndTest(void)
     {
         SEGGER_SYSVIEW_PrintfHost("Failed to get IP address.\r\n");
     }
+
+
+
+    MQTTClient client;
+    Network network;
+    unsigned char sendbuf[80], readbuf[80];
+    NewNetwork(&network);
+    MQTTClientInit(&client, &network, 1000, sendbuf, sizeof(sendbuf), readbuf, sizeof(readbuf));
+    SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized successfully.\r\n");
+
+    // Netzwerkverbindung zum MQTT-Broker herstellen
+    if (ConnectNetwork(&network, MQTT_BROKER_IP, MQTT_BROKER_PORT) == 0)
+    {
+        SEGGER_SYSVIEW_PrintfHost("Connected to MQTT Broker at %s:%d.\r\n", MQTT_BROKER_IP, MQTT_BROKER_PORT);
+
+        // MQTT Connect-Optionen setzen
+        MQTTPacket_connectData options = MQTTPacket_connectData_initializer;
+        options.clientID.cstring = MQTT_BROKER_CLIENT_ID;
+        options.username.cstring = MQTT_BROKER_USER;
+        options.password.cstring = MQTT_BROKER_PW;
+        options.keepAliveInterval = MQTT_KEEP_ALIVE;
+        options.cleansession = 1;
+
+        // Mit dem Broker verbinden
+        if (MQTTConnect(&client, &options) == SUCCESS)
+        {
+            SEGGER_SYSVIEW_PrintfHost("MQTT Connect successful.\r\n");
+            client.isconnected = 1; // Verbindung erfolgreich
+
+            // Hier kannst du weitere MQTT-Operationen durchführen (z.B. Publish, Subscribe)
+
+            // Verbindung trennen
+            disconnect(&network);
+            SEGGER_SYSVIEW_PrintfHost("Disconnected from MQTT Broker.\r\n");
+        }
+        else
+        {
+            SEGGER_SYSVIEW_PrintfHost("MQTT Connect failed.\r\n");
+        }
+    }
+    else
+    {
+        SEGGER_SYSVIEW_PrintfHost("Failed to connect to MQTT Broker.\r\n");
+    }
+
+
+
+
 }
