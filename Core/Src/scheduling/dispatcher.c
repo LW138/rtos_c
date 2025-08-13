@@ -21,11 +21,10 @@
 bool first_switch = true;
 
 void context_switch(void) {
-    SEGGER_SYSVIEW_Mark(SCHED_CONTEXT_SWITCH);
+    SCHED_MARK(SCHED_CONTEXT_SWITCH);
 
     if (current_task && current_task != next_task) {
-        SEGGER_SYSVIEW_PrintfHost(
-                "Context-Switch from task %u (Prio: %u, State: %u) to task %u (Prio: %u, State: %u)",
+        DISPATCH_LOGF("Context-Switch from task %u (Prio: %u, State: %u) to task %u (Prio: %u, State: %u)",
                 (unsigned int)current_task->task_id,
                 (unsigned int)current_task->priority,
                 (unsigned int)current_task->state,
@@ -53,8 +52,7 @@ void trigger_pendsv(void) {
         uint32_t nsp  = (uint32_t)next_task->task_sp;
         uint8_t nst   = next_task->state;
 
-        SEGGER_SYSVIEW_PrintfHost(
-                "Activating Task %u (Prio: %u, SP: 0x%08x, State: %u)",
+        DISPATCH_LOGF("Activating Task %u (Prio: %u, SP: 0x%08x, State: %u)",
                 (unsigned int)nid,
                 (unsigned int)nprio,
                 nsp,
@@ -63,7 +61,7 @@ void trigger_pendsv(void) {
 
         SEGGER_SYSVIEW_OnTaskStartExec(next_task->task_id);
     } else {
-        SEGGER_SYSVIEW_PrintfHost("WARNING: next_task is NULL!");
+        DISPATCH_LOGF("WARNING: next_task is NULL -> dispatching not possible!");
     }
 
     /* Trigger the PendSV interrupt to perform the context switch */
