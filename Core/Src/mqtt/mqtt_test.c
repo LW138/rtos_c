@@ -4,12 +4,8 @@
 
 #include "mqtt/mqtt_test.h"
 #include "SEGGER_SYSVIEW.h"
-#include "stm32l4xx_hal.h"
 #include "es_wifi.h"
-#include "es_wifi_io.h"
 #include "wifi.h"
-#include "es_wifi_conf.h"
-
 
 #include <string.h>
 #include <stdlib.h>
@@ -28,7 +24,7 @@
 #define MQTT_KEEP_ALIVE       60           // Sekunden
 
 
-void WiFi_ConnectAndTest(void)
+void WiFi_ConnectAndTest_MQTT(void)
 {
     WIFI_Status_t status;
 
