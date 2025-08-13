@@ -20,11 +20,6 @@
 #include "tasks/task.h"
 #include "config/conf.h"
 
-#define SCHED_INIT             0  /**< Marker: Scheduler-Initalization */
-#define SCHED_TICK             1  /**< Marker: Scheduler-Tick */
-#define SCHED_TASK_SELECTION   2  /**< Marker: Task-Selection */
-#define SCHED_CONTEXT_SWITCH   3  /**< Marker: Context Switch */
-
 
 #if ENABLE_LOGGING_IN_SCHEDULING
 #define SCHED_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[SCHED] " fmt, ##__VA_ARGS__)
@@ -33,7 +28,7 @@
 #endif
 
 #if ENABLE_LOGGING_IN_SCHEDULING
-#define SCHED_MARK(ID) SEGGER_SYSVIEW_Mark(SCHED_TICK);
+#define SCHED_MARK(ID) SEGGER_SYSVIEW_Mark(ID);
 #else
 #define SCHED_MARK(ID) do {} while (0)
 #endif
