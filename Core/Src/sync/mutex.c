@@ -7,6 +7,8 @@
 #include "tasks/task.h"
 #include <stddef.h>
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
 #include "cmsis_gcc.h"
 #include "SEGGER_SYSVIEW.h"
 
@@ -35,6 +37,8 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     if (mutex->status == MUTEX_AVAILABLE) {
         MUTEX_LOGF("Mutex available, Locked by task %u", (unsigned int) requesting_task->task_id);
         mutex->status = MUTEX_LOCKED;
+        MUTEX_MARK(MUTEX_LOCKED_MARKER );
+
         mutex->owner = requesting_task;
         __enable_irq();
         return MUTEX_ACCESS_GRANTED;
@@ -103,7 +107,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     }
 
     // block the task until the mutex is available
-    MUTEX_LOGF("Mutex request requested by task %u, blocking it", (unsigned int) requesting_task->task_id);
+    MUTEX_LOGF("Mutex request requested by task %u, block the task until mutex is available again", (unsigned int) requesting_task->task_id);
     change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_MUTEX_WAITING);
     //requesting_task->state = TASK_BLOCKED;
 
@@ -147,9 +151,11 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
     } else {
         MUTEX_LOGF("Mutex released - no waiting tasks");
         mutex->status = MUTEX_AVAILABLE; // set the mutex to available
+        MUTEX_MARK(MUTEX_UNLOCKED_MARKER );
         mutex->owner = NULL; // clear the owner
         __enable_irq();
     }
+
     return MUTEX_UNLOCKED; // access granted, mutex unlocked successfully
 }
 
@@ -168,6 +174,8 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
     // 2. If the mutex is available, lock it
     if (mutex->status == MUTEX_AVAILABLE) {
         MUTEX_LOGF("Non-blocking lock granted to task %u", (unsigned int) requesting_task->task_id);
+        MUTEX_MARK(MUTEX_LOCKED_MARKER );
+
         mutex->status = MUTEX_LOCKED;
         mutex->owner = requesting_task;
         __enable_irq();
@@ -272,55 +280,61 @@ Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting
         free(waking_task); // free the memory of the waking task
     } else {
         MUTEX_LOGF("Non-blocking unlock - mutex released");
+        MUTEX_MARK(MUTEX_UNLOCKED_MARKER );
+
         mutex->status = MUTEX_AVAILABLE; // set the mutex to available
         mutex->owner = NULL; // clear the owner
         __enable_irq();
     }
+
     return MUTEX_UNLOCKED; // access granted, mutex unlocked successfully
 }
 
 void info_mutex(Mutex_t* mutex) {
     if (mutex == NULL) {
-        SEGGER_SYSVIEW_PrintfHost("Mutex is NULL\r\n");
+        SEGGER_SYSVIEW_PrintfHost("Mutex is NULL");
         return;
     }
-    
-    SEGGER_SYSVIEW_PrintfHost("Mutex ID: %d\r\n", mutex->id);
-    
+
+    uint8_t mutex_id = mutex->id;
+    uint8_t owner_id;
+    uint8_t owner_priority;
+
+    mutex_id = mutex->id;
+
+    if (mutex->owner != NULL) {
+        owner_id = mutex->owner->task_id;
+        owner_priority = mutex->owner->priority;
+    } else {
+        owner_id = 0; // No owner
+        owner_priority = 0; // No owner
+    }
+
+    MUTEX_LOGF("Mutex Info: ID: %u, Owner: Task %u (Prio %u)",
+               (unsigned int)mutex_id, (unsigned int)owner_id, (unsigned int)owner_priority);
+
+
     switch (mutex->status) {
         case MUTEX_AVAILABLE:
-            SEGGER_SYSVIEW_PrintfHost("Status: AVAILABLE\r\n");
+            MUTEX_LOGF("Mutex Status: AVAILABLE");
             break;
         case MUTEX_LOCKED:
-            SEGGER_SYSVIEW_PrintfHost("Status: LOCKED\r\n");
+            MUTEX_LOGF("Mutex Status: LOCKED by Task %u (Prio %u)",
+                       (unsigned int)owner_id, (unsigned int)owner_priority);
             break;
         case MUTEX_DELETED:
-            SEGGER_SYSVIEW_PrintfHost("Status: DELETED\r\n");
+            MUTEX_LOGF("Mutex Status: DELETED");
             break;
         default:
-            SEGGER_SYSVIEW_PrintfHost("Status: UNKNOWN\r\n");
+            MUTEX_LOGF("Mutex Status: UNKNOWN");
     }
-    
-    if (mutex->owner != NULL) {
-        SEGGER_SYSVIEW_PrintfHost("Owner Task ID: %d\r\n", mutex->owner->task_id);
-        SEGGER_SYSVIEW_PrintfHost("Owner Priority: %d\r\n", mutex->owner->priority);
-    } else {
-        SEGGER_SYSVIEW_PrintfHost("Owner: None\r\n");
-    }
-    
-    SEGGER_SYSVIEW_PrintfHost("Waiting Tasks: ");
+
+// Separate Schleife für die wartenden Tasks
     Mutex_WaitingTask_t* current = mutex->waiting_task;
-    if (current == NULL) {
-        SEGGER_SYSVIEW_PrintfHost("None\r\n");
-    } else {
-        while (current != NULL) {
-            SEGGER_SYSVIEW_PrintfHost("Task %d (Prio %d) ", current->task->task_id, current->task->priority);
-            current = current->next;
-            if (current != NULL) {
-                SEGGER_SYSVIEW_PrintfHost("-> ");
-            }
-        }
-        SEGGER_SYSVIEW_PrintfHost("\r\n");
+    while (current != NULL) {
+        SEGGER_SYSVIEW_PrintfHost(" -> Waiting Task: Task %u (Prio %u)",
+                                  current->task->task_id, current->task->priority);
+        current = current->next;
     }
 }
 

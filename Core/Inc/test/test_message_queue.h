@@ -1,6 +1,7 @@
-//
-// Created by luca on 09.08.25.
-//
+/**
+ * @file test_message_queue.h
+ * @brief Producer/consumer test using a FIFO message queue.
+ */
 
 #ifndef RTOS_TEST_MESSAGE_QUEUE_H
 #define RTOS_TEST_MESSAGE_QUEUE_H
@@ -13,9 +14,21 @@
 #include "SEGGER_SYSVIEW.h"
 #include "tasks/task.h"
 
-// message queue test function and variables // 10 Nachrichten, jede 4 Byte groß
+/**
+ * @brief Initializes the message queue test (idle + producer/consumer tasks).
+ */
 void init_message_queue_test(void);
+
+/**
+ * @brief Receiver task: dequeues 32-bit integers and logs them.
+ * @param args Unused
+ */
 void message_queue_receiver_test(void *args);
+
+/**
+ * @brief Sender task: enqueues 32-bit integers periodically and logs the result.
+ * @param args Unused
+ */
 void message_queue_sender_test(void *args);
 
 #endif //RTOS_TEST_MESSAGE_QUEUE_H
