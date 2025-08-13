@@ -6,4 +6,4 @@
 #define MQTT_TEST_H
 
 #endif //MQTT_TEST_H
-void WiFi_ConnectAndTest(void);
+void WiFi_ConnectAndTest_MQTT(void);

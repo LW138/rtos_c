@@ -3,9 +3,6 @@
  * @brief   Semaphore test definitions and task prototypes.
  */
 
-//
-// Created by luca on 10.08.25.
-//
 
 #ifndef RTOS_TEST_SEMAPHORE_H
 #define RTOS_TEST_SEMAPHORE_H
