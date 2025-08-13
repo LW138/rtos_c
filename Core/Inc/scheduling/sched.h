@@ -18,11 +18,25 @@
 #define RTOS_SCHED_H
 
 #include "tasks/task.h"
+#include "config/conf.h"
 
 #define SCHED_INIT             0  /**< Marker: Scheduler-Initalization */
 #define SCHED_TICK             1  /**< Marker: Scheduler-Tick */
 #define SCHED_TASK_SELECTION   2  /**< Marker: Task-Selection */
 #define SCHED_CONTEXT_SWITCH   3  /**< Marker: Context Switch */
+
+
+#if ENABLE_LOGGING_IN_SCHEDULING
+#define SCHED_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[SCHED] " fmt, ##__VA_ARGS__)
+#else
+#define SCHED_LOGF(fmt, ...) do {} while (0)
+#endif
+
+#if ENABLE_LOGGING_IN_SCHEDULING
+#define SCHED_MARK(ID) SEGGER_SYSVIEW_Mark(SCHED_TICK);
+#else
+#define SCHED_MARK(ID) do {} while (0)
+#endif
 
 extern TCB_t*   current_task;        /**< Pointer to the current task*/
 extern int8_t   current_task_index;  /**< Index of current task in task list */

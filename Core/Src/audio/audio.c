@@ -50,7 +50,6 @@ int32_t dfsdm_buf[DFSDM_FRAME]; // adjust size as needed
 int init_audio(void) {
     // Initialize the DFSDM1 peripheral
 
-
     if (MX_DFSDM1_Init() != 0) {
         SEGGER_SYSVIEW_PrintfHost("DFSDM1 Initialization failed");
         return -1;

@@ -33,59 +33,61 @@ TCB_t* get_current_task(void) {
 }
 
 void init_sched(void) {
-    // system view markers for the scheduler
+    // register system view markers for the scheduler
     SEGGER_SYSVIEW_NameMarker(SCHED_INIT,           "Init Scheduler");
     SEGGER_SYSVIEW_NameMarker(SCHED_TICK,           "Scheduler Tick");
     SEGGER_SYSVIEW_NameMarker(SCHED_TASK_SELECTION, "Task Selection");
     SEGGER_SYSVIEW_NameMarker(SCHED_CONTEXT_SWITCH, "Context Switch");
 
-    SEGGER_SYSVIEW_Mark(SCHED_INIT);
-    SEGGER_SYSVIEW_PrintfHost("Scheduler initialized");
+    //trigger sched init mark
+    SCHED_MARK(SCHED_INIT);
+    SCHED_LOGF("Scheduler initialized successfully!");
 
+    //enable contex switching and trigger first scheduler run
     is_context_switching = true;
     scheduler_tick();
 }
 
 void scheduler_tick(void) {
-    SEGGER_SYSVIEW_OnTaskStopExec();
-    SEGGER_SYSVIEW_Mark(SCHED_TICK);
+    /* check if the scheduler is already initialized because systick interrupt could also be called before init_sched
+     * if so -> early return */
 
-    // check if the scheduler is already intialized because systick interrupt could be called before init_sched
     if (!is_context_switching) {
         return;
     }
+
+    SEGGER_SYSVIEW_OnTaskStopExec();
+    SCHED_MARK(SCHED_TICK);
 
     scheduler_select_next_task();
     context_switch();
 }
 
 void scheduler_select_next_task(void) {
-    SEGGER_SYSVIEW_Mark(SCHED_TASK_SELECTION);
+    if (!is_context_switching){
+        SCHED_LOGF("Scheduler not initialized!");
+        return;
+    }
 
-    // Remember current task for debugging
+    SCHED_MARK(SCHED_TASK_SELECTION);
+
+    // Remember current task to log if task has changed later
     TCB_t* old_next_task = next_task;
 
-
     uint8_t highest_priority = UINT8_MAX;
-    uint8_t ready_count = 0;
 
-    /* find task with the highest priority among all read or running tasks*/
+    /* find task with the highest priority among all tasks in ready or running state*/
     for (int i = 0; i < NUMBER_OF_TASKS; i++) {
         if (task_list[i].state == TASK_READY || task_list[i].state == TASK_RUNNING) {
-            ready_count++;
             if (task_list[i].priority < highest_priority) {
                 highest_priority = task_list[i].priority;
-                SEGGER_SYSVIEW_PrintfHost(
-                        "Highest priority: %u (Task %u)",
-                        highest_priority,
-                        task_list[i].task_id);
+                SCHED_LOGF("Highest priority: %u (Task %u)", highest_priority, task_list[i].task_id);
             }
         }
     }
-    SEGGER_SYSVIEW_PrintfHost("%u tasks are ready or running",
-                              ready_count);
 
-    /* do round-robin within all task with same priority, use a index to avoid starvation of equal prioritized tasks */
+
+    /* do round-robin within all task with the highest priority, use an index to avoid starvation of equal prioritized tasks */
     bool found = false;
     for (int i = 1; i <= NUMBER_OF_TASKS; i++) {
         int idx = (current_task_index + i) % NUMBER_OF_TASKS;
@@ -95,29 +97,22 @@ void scheduler_select_next_task(void) {
             next_task = &task_list[idx];
             current_task_index = idx;
             found = true;
-            SEGGER_SYSVIEW_PrintfHost(
-                    "Selected Task %u (Priority %u)",
-                    next_task->task_id, next_task->priority);
+            SCHED_LOGF("Scheduler selected task %u with priority %u!", next_task->task_id, next_task->priority);
             break;
         }
     }
 
-    // If no task is in ready or running state, set the next task to the idle task
+    // If no task could be scheduler, set the next task to the idle task
     if (!found) {
         next_task = &idle_task;
-        SEGGER_SYSVIEW_PrintfHost("Switching to idle task");
+        SCHED_LOGF("No user task available, switch to idle task!");
         SEGGER_SYSVIEW_OnIdle();
     }
 
     // Log if the next task is different from the old one
     if (old_next_task != next_task) {
-        SEGGER_SYSVIEW_PrintfHost(
-                "Task switch: from %u to %u",
-                old_next_task ? old_next_task->task_id : 0,
-                next_task->task_id);
+        SCHED_LOGF("Task switch: from %u to %u, start dispatching", old_next_task ? old_next_task->task_id : 0, next_task->task_id);
     } else {
-        SEGGER_SYSVIEW_PrintfHost(
-                "Same task remains: %u",
-                next_task->task_id);
+        SCHED_LOGF("Same task remains: %u", next_task->task_id);
     }
 }
