@@ -4,9 +4,9 @@
       <debugger kind="GDB" isBundled="true" />
       <env />
     </debugger>
-    <gdbserver exe="$USER_HOME$/opt/SEGGER/JLink_Linux_V826_x86_64/JLinkGDBServerCLExe" />
+    <gdbserver exe="/Applications/SEGGER/JLink_V838/JLinkGDBServerCLExe" />
     <console port="2334" />
-    <target device="STM32L475VG" reset-before="false" frequency="4000" />
+    <target device="STM32L475VG" reset-before="false" />
     <connection port="4444" warmup-ms="500" />
     <swo />
   </jlink-debug-target>

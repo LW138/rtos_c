@@ -19,6 +19,8 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include <stdio.h>
+
+#include "es_wifi_io.h"
 #include "scheduling/dispatcher.h"
 #include "sync/timer.h"
 #include "sync/mutex.h"
