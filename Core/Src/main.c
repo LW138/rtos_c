@@ -32,6 +32,7 @@
 #include "test/tests.h"
 #include "test/test_mutex.h"
 #include "audio/audio.h"
+#include "mqtt/mqtt.h"
 #include "mqtt/mqtt_test.h"
 #include "test/test_message_queue.h"
 #include "test/test_scheduling.h"
@@ -45,6 +46,7 @@ extern Semaphore_t button_sem;
 extern uint8_t message_queue_buffer[10 * sizeof(uint32_t)];
 
 QSPI_HandleTypeDef hqspi;
+MQTTClient client;
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -91,7 +93,11 @@ int main(void)
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
-    WiFi_ConnectAndTest();
+    //WiFi_ConnectAndTest();
+  mqtt_init(&client);
+  SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized");
+  mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/set/treshold", change_audio_threshold);
+  mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/get/treshold", send_threshold_to_mqtt);
 
   init_mic_semaphore();
   init_audio_semaphore();

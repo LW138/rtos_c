@@ -10,6 +10,10 @@
 #include <stdint.h>
 #include <stddef.h>
 
+#define SUCCESS MQTTCLIENT_SUCCESS
+#include "MQTTClient.h"
+#undef SUCCESS
+
 typedef enum {
     MIC_INIT_UNINITIALIZED = 0,
     MIC_INIT_INITIALIZING,
@@ -27,6 +31,8 @@ void init_mic_semaphore(void);
 void init_audio_semaphore(void);
 void mic_read();
 void audio_threshold_check();
+void change_audio_threshold(MessageData* data);
+void send_threshold_to_mqtt(MessageData* data) ;
 
 
 #endif //RTOS_MIC_H
