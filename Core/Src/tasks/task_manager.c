@@ -3,7 +3,6 @@
 //
 #include "tasks/task_manager.h"
 #include "tasks/task.h"
-#include "test/tests.h" // just for task function references
 #include "SEGGER_SYSVIEW.h"
 #include "audio/mic.h"
 
@@ -40,7 +39,4 @@ void init_tasks(void) {
     task_create(&task_list[1], audio_threshold_check, 2, 3, 200, NULL);
     change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
 
-    // create the third task
-    task_create(&task_list[2], example_task, 3, 5, 200, NULL);
-    change_task_state(&task_list[2], TASK_READY, NO_BLOCKING); // Set third task to ready state
 }

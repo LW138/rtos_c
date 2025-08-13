@@ -46,6 +46,15 @@ extern TCB_t task_list[NUMBER_OF_TASKS];
  */
 void init_tasks(void);
 
+
+/**
+ * @brief   The idle task function that runs when no other tasks are ready.
+ *
+ * This function is a simple loop that does nothing but wait for
+ * context switches, ensuring the CPU remains active.
+ *
+ * @param args  Pointer to any arguments (not used in idle task).
+ */
 void idle(void *args);
 
 #endif // TASK_MANAGER_H

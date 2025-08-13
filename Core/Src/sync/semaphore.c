@@ -158,6 +158,16 @@ Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t*
 }
 
 Semaphore_AccessStatus_t release_semaphore(Semaphore_t* sem) {
+    if (sem->status == SEMAPHORE_DELETED) {
+        SEMAPHORE_LOGF("Release failed - semaphore deleted");
+        return SEMAPHORE_ERROR;
+    }
+
+    if (sem->status == SEMAPHORE_AVAILABLE) {
+        return SEMAPHORE_ACCESS_GRANTED;
+    }
+
+
     SEMAPHORE_LOGF("Releasing semaphore");
     __disable_irq();
 

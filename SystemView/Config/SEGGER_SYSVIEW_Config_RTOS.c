@@ -11,8 +11,8 @@
 
 #include "SEGGER_SYSVIEW.h"
 #include "stm32l4xx.h"
+#include "config/conf.h"
 
-#define SYSVIEW_CPU_FREQ 16000000 // CPU-Frequenz
 
 // DWT-Zähler aktivieren, damit SEGGER_SYSVIEW korrekte Zeitstempel erhält
 static void _EnableDWT(void) {
@@ -24,9 +24,21 @@ static void _EnableDWT(void) {
     ITM->TER            |= (1UL << 0);
 }
 
+
+void SYSVIEW_X_GetSysDesc(void) {
+    SEGGER_SYSVIEW_NameMarker(SCHED_INIT,           "Init Scheduler");
+    SEGGER_SYSVIEW_NameMarker(SCHED_TICK,           "Scheduler Tick");
+    SEGGER_SYSVIEW_NameMarker(SCHED_TASK_SELECTION, "Task Selection");
+    SEGGER_SYSVIEW_NameMarker(SCHED_CONTEXT_SWITCH, "Context Switch");
+    SEGGER_SYSVIEW_NameMarker(MUTEX_LOCKED_MARKER , "Mutex locked");
+    SEGGER_SYSVIEW_NameMarker(MUTEX_UNLOCKED_MARKER , "Mutex unlocked");
+
+    SEGGER_SYSVIEW_SendSysDesc("M#1=Init_Phase");
+}
+
 void SEGGER_SYSVIEW_Conf(void) {
     _EnableDWT();
-    SEGGER_SYSVIEW_Init(SystemCoreClock, SystemCoreClock, NULL, NULL);
+    SEGGER_SYSVIEW_Init(SystemCoreClock, SystemCoreClock, NULL, SYSVIEW_X_GetSysDesc);
     SEGGER_SYSVIEW_SetRAMBase(0x20000000);
 }
 
