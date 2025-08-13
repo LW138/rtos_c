@@ -33,12 +33,6 @@ TCB_t* get_current_task(void) {
 }
 
 void init_sched(void) {
-    // register system view markers for the scheduler
-    SEGGER_SYSVIEW_NameMarker(SCHED_INIT,           "Init Scheduler");
-    SEGGER_SYSVIEW_NameMarker(SCHED_TICK,           "Scheduler Tick");
-    SEGGER_SYSVIEW_NameMarker(SCHED_TASK_SELECTION, "Task Selection");
-    SEGGER_SYSVIEW_NameMarker(SCHED_CONTEXT_SWITCH, "Context Switch");
-
     //trigger sched init mark
     SCHED_MARK(SCHED_INIT);
     SCHED_LOGF("Scheduler initialized successfully!");

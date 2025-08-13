@@ -23,7 +23,7 @@
 // Semaphore Logging Macros
 #if ENABLE_LOGGING_IN_SEMAPHORE
     #include "SEGGER_SYSVIEW.h"
-    #define SEMAPHORE_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[SEM]: " fmt,, ##__VA_ARGS__)
+    #define SEMAPHORE_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[SEM]: " fmt, ##__VA_ARGS__)
 #else
     #define SEMAPHORE_LOGF(fmt, ...)
 #endif

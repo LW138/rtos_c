@@ -36,3 +36,23 @@ void delay_non_blocking(TCB_t* task, uint32_t ms) {
     }
 }
 
+bool delay_tick(void) {
+    bool woke_any = false;
+    for (int i = 0; i < MAX_SOFT_TIMERS; i++) {
+        if (soft_timers[i].active) {
+            if (soft_timers[i].ticks_remaining > 0) {
+                soft_timers[i].ticks_remaining--;
+            }
+            if (soft_timers[i].ticks_remaining == 0) {
+                // Wake the associated task
+                soft_timers[i].active = false;
+                if (soft_timers[i].task) {
+                    change_task_state(soft_timers[i].task, TASK_READY, NO_BLOCKING);
+                }
+                soft_timers[i].task = NULL;
+                woke_any = true;
+            }
+        }
+    }
+    return woke_any;
+}

@@ -27,9 +27,9 @@
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
 #include "audio/mic.h"
-#include "test/tests.h"
 #include "test/test_mutex.h"
 #include "audio/audio.h"
+#include "es_wifi_io.h"
 #include "mqtt/mqtt_test.h"
 #include "test/test_message_queue.h"
 #include "test/test_scheduling.h"
@@ -89,7 +89,7 @@ int main(void)
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
-    WiFi_ConnectAndTest();
+    //WiFi_ConnectAndTest();
 
   init_mic_semaphore();
   init_audio_semaphore();
@@ -108,11 +108,12 @@ int main(void)
 
 
   // message queue test
-  //init_message_queue_test();
+  init_message_queue_test();
 
 
     // scheduling test
-    //init_scheduling_test();
+    //init_scheduling_test(2, 2, 5);
+    //init_idle_scheduling_test();
 
 
     // semaphore test
@@ -120,8 +121,7 @@ int main(void)
 
 
     // mutex test
-    init_mutex_test();
-
+    //init_mutex_test();
   init_sched(); // Scheduler initialisieren
 
   while(1) {
