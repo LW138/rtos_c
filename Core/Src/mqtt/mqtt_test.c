@@ -129,7 +129,7 @@ void WiFi_ConnectAndTest(void)
             // Hier kannst du weitere MQTT-Operationen durchführen (z.B. Publish, Subscribe)
             int rc = 0;
             if ((rc = MQTTSubscribe(&client, "test1", 2, messageArrived)) != 0)
-                printf("Return code from MQTT subscribe is %d\n", rc);
+                SEGGER_SYSVIEW_PrintfHost("Return code from MQTT subscribe is %d\n", rc);
 
             int count = 0;
             while (++count)
