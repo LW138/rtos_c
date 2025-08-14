@@ -9,7 +9,7 @@
  */
 
 /** @defgroup MessageQueue Message Queue
- *  @brief RTOS-Message-Queue for uni-directional communication between tasks
+ *  @brief Message-Queue for uni-directional communication between tasks
  *  @{
  */
 
@@ -71,7 +71,7 @@ int send_to_message_queue(MessageQueue_t *queue, const void *data, size_t size);
 
 /**
  * @brief Receives an item from the queue (non-blocking).
- * @param queue    Pointer to initialized queue
+ * @param queue Pointer to initialized queue
  * @param data Pointer to buffer to receive data
  * @param size Size of buffer; must equal item_size
  * @return 0 on success, -1 if queue empty, -2 on size mismatch
@@ -79,7 +79,7 @@ int send_to_message_queue(MessageQueue_t *queue, const void *data, size_t size);
 int receive_from_message_queue(MessageQueue_t *queue, void *data, size_t size);
 
 /**
- * @brief  delete a message from the queue (blocking until a message is available)
+ * @brief  delete a message queue instance
  * @param  queue pointer to the message queue
  * @return 0 on success, -1 if queue empty, -2 on size mismatch
  */
