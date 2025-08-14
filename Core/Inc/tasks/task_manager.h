@@ -9,7 +9,7 @@
  */
 
 /** @defgroup TaskManager Task Manager
- *  @brief    Task initialization and priority sorting
+ *  @brief    Task creation and management utilities
  *  @{
  */
 

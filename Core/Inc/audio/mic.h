@@ -14,6 +14,17 @@
 #include <stddef.h>
 #include "config/conf.h"
 
+#define SUCCESS MQTTCLIENT_SUCCESS
+#include "MQTTClient.h"
+#undef SUCCESS
+
+typedef enum {
+    MIC_INIT_UNINITIALIZED = 0,
+    MIC_INIT_INITIALIZING,
+    MIC_INIT_READY,
+    MIC_INIT_ERROR
+} mic_init_state_t;
+
 #if ENABLE_LOGGING_IN_AUDIO_PROCESSING
 #define AUDIO_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[MIC] " fmt, ##__VA_ARGS__)
 #else
@@ -65,6 +76,8 @@ void mic_read();
  * @brief Checks if the audio threshold has been exceeded.
  */
 void audio_threshold_check();
+void change_audio_threshold(MessageData* data);
+void send_threshold_to_mqtt(MessageData* data) ;
 
 
 #endif //RTOS_MIC_H
