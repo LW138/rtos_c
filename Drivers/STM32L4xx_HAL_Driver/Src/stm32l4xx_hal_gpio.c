@@ -103,11 +103,11 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
-#include "main.h"
 #include "SEGGER_SYSVIEW.h"
-#include "semaphore.h"
+#include "sync/semaphore.h"
 #include "stm32l4xx_hal.h"
 
+extern Semaphore_t  button_sem;
 /** @addtogroup STM32L4xx_HAL_Driver
   * @{
   */
