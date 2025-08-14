@@ -49,7 +49,7 @@ static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
     // Glätten (alpha = 0.9)
     rms_smooth = (rms_smooth * 9 + r) / 10;
 
-    SEGGER_SYSVIEW_PrintfHost("RMS: %lu", (unsigned long)rms_smooth);
+    AUDIO_LOGF("RMS: %U calculated from Mic Input Buffer", (unsigned long)rms_smooth);
     return rms_smooth;
 }
 
@@ -103,7 +103,7 @@ void mic_read()
         Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&mic_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED) {
-            SEGGER_SYSVIEW_PrintfHost("buffer full\r\n");
+            AUDIO_LOGF("DFSM Buffer is full, start processing!");
 
             for (size_t i = 0; i < DFSDM_FRAME; i++) {
                 int16_t s = sat16_shift(dfsdm_buf[i]);   // >>8 skaliert
@@ -114,10 +114,9 @@ void mic_read()
             rms = calc_rms_and_print(&pcm_buf[0], DFSDM_FRAME);
 
             if (send_to_message_queue(&message_queue, &rms, sizeof(rms)) == 0) {
-                //SEGGER_SYSVIEW_PrintfHost("Producer gesendet");
                 release_semaphore(&audio_sem);
             } else {
-                SEGGER_SYSVIEW_PrintfHost("Producer Queue voll, konnte nicht senden\n");
+                AUDIO_LOGF("Failed to send new RMS value, MQ is full!");
             }
             take_semaphore(&mic_sem);
             scheduler_tick();
@@ -135,7 +134,6 @@ void audio_threshold_check() {
 
         if (status == SEMAPHORE_ACCESS_GRANTED)
         {
-            //SEGGER_SYSVIEW_PrintfHost("Audio Threshold");
             if (receive_from_message_queue(&message_queue, &value, sizeof(value)) == 0) {
                 //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
                 if (value > threshold)
@@ -146,10 +144,10 @@ void audio_threshold_check() {
                     mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
                 } else
                 {
-                    SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
+                    AUDIO_LOGF("Auido Peak not reached");
                 }
             } else {
-                //SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
+                AUDIO_LOGF("Audio Peak Detection: Message Queue does not contain new values");
             }
             take_semaphore(&audio_sem);
             scheduler_tick();
