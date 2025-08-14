@@ -4,9 +4,7 @@
 
 #include "mqtt/mqtt_test.h"
 #include "SEGGER_SYSVIEW.h"
-#include "stm32l4xx_hal.h"
 #include "es_wifi.h"
-#include "es_wifi_io.h"
 #include "wifi.h"
 #include "es_wifi_conf.h"
 #include "mqtt/network.h"
@@ -57,7 +55,7 @@ void messageArrived(MessageData* data)
 
 
 
-void WiFi_ConnectAndTest(void)
+void WiFi_ConnectAndTest_MQTT(void)
 {
     WIFI_Status_t status;
 

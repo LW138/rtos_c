@@ -22,9 +22,15 @@
 #include "config/conf.h"
 
 #if ENABLE_LOGGING_IN_MUTEX
-#define MUTEX_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[MQ] " fmt, ##__VA_ARGS__)
+#define MUTEX_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[MUT] " fmt, ##__VA_ARGS__)
 #else
 #define MUTEX_LOGF(fmt, ...) do {} while (0)
+#endif
+
+#if ENABLE_LOGGING_IN_MUTEX
+#define MUTEX_MARK(ID) SEGGER_SYSVIEW_Mark(ID);
+#else
+#define MUTEX_MARK(ID) do {} while (0)
 #endif
 
 /** @brief Global counter for mutex IDs */

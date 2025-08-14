@@ -25,6 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "scheduling/sched.h"
 #include "scheduling/dispatcher.h"
+#include "sync/delay.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -94,7 +95,8 @@ void HardFault_Handler(void)
     #endif
   while (1)
   {
-
+      SEGGER_SYSVIEW_PrintfHost("HardFault occurred!");
+      HAL_Delay(500);
   }
     #if ENABLE_LOGGING_IN_ISR
         SEGGER_SYSVIEW_RecordExitISR();
@@ -111,8 +113,8 @@ void MemManage_Handler(void)
     #endif
   while (1)
   {
-
-
+      SEGGER_SYSVIEW_PrintfHost("Memory Management Fault occurred!");
+      HAL_Delay(500);
   }
 
     #if ENABLE_LOGGING_IN_ISR
@@ -130,7 +132,8 @@ void BusFault_Handler(void)
     #endif
   while (1)
   {
-
+      SEGGER_SYSVIEW_PrintfHost("Bus Fault occurred!");
+        HAL_Delay(500);
   }
 
     #if ENABLE_LOGGING_IN_ISR
@@ -150,7 +153,8 @@ void UsageFault_Handler(void)
 
   while (1)
   {
-
+      SEGGER_SYSVIEW_PrintfHost("Usage Fault occurred!");
+        HAL_Delay(500);
   }
 
     #if ENABLE_LOGGING_IN_ISR
@@ -259,6 +263,12 @@ void PendSV_Handler(void)
 void SysTick_Handler(void)
 {
     HAL_IncTick();
+
+    // Process non-blocking delay timers; if any task was woken, reschedule
+    if (delay_tick()) {
+      scheduler_tick();
+      return;
+    }
 
     ms_ticks++;
     if (ms_ticks >= current_task->time_slice) {

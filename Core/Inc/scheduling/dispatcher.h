@@ -19,6 +19,11 @@
 #include "tasks/task.h"
 #include <stdbool.h>
 
+#if ENABLE_LOGGING_IN_SCHEDULING
+#define DISPATCH_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[DISPATCH]: " fmt, ##__VA_ARGS__)
+#else
+#define DISPATCH_LOGF(fmt, ...) do {} while (0)
+#endif
 
 /**
  * @brief  Flag indicating if the first context switch has occurred

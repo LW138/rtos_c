@@ -1,155 +1,129 @@
-//
-// Created by luca on 10.08.25.
-//
+/*
+ * Scheduling Test
+ *
+ * There are two types of scheduling tests:
+ * 1. Priority Scheduling Test: Tests the scheduling behavior with custom priorities for three CPU-bound tasks.
+ * 2. Idle Scheduling Test: Tests the idle task and a task that will be blocked for a longer time.
+ *
+ * The priority scheduling test can be used to verify the scheduling behavior with custom priorities.
+ * It allows you to configure the priorities of three CPU-bound tasks and observe how the scheduler handles preemption and task switching.
+ * The scheduling order can be controlled by analyzing the SystemView logs. To demonstrate that context switching works correctly, the tasks compute Fibonacci workloads in a loop.
+ *
+ *
+ * The idle scheduling test is designed to test the idle task and a task that will be blocked for a longer time.
+ * This test allows you to observe how the idle task behaves when there are no other tasks ready to run.
+ * The blocked task simulates a long blocking operation, allowing you to see how the scheduler handles task blocking and context switching.
+ *
+ * How to use
+ *
+ * 1. Call `init_scheduling_test(prio1, prio2, prio3)` with desired priorities for the three tasks or just 'init_scheduling_idle()'
+ * 2. Observe the task switching and execution order in SystemView.
+ * 3. In case of scheduling: Check for the output of the fibonacci calculations in the SystemView logs to verify that the tasks are running as expected.
+ * 4. In case of idle scheduling: Observe the idle task and the blocked task in SystemView.
+ */
 
 #include "test/test_scheduling.h"
 #include "tasks/task_manager.h"
 
-uint8_t low_initial_priority = 6;
-uint8_t medium_initial_priority = 4;
-uint8_t high_initial_priority = 2;
 
-void init_scheduling_test(void) {
+void init_scheduling_test(uint8_t prio1, uint8_t prio2, uint8_t prio3) {
     // Note: the higher the priority value, the lower the priority of the task
-    SEGGER_SYSVIEW_PrintfHost("Initializing Message Queue Test Tasks");
-    //create idle task
+    SEGGER_SYSVIEW_PrintfHost("Initializing Scheduling Test Tasks");
+    // create idle task
     task_create(&idle_task, idle, 0, 10, 500, NULL);
     change_task_state(&idle_task, TASK_READY, NO_BLOCKING); // Set idle task to ready state
 
-    // create the first task
-    task_create(&task_list[0],  low_priority_task, 1, low_initial_priority, 200, NULL);
-    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
+    // create three worker tasks with user-provided priorities
+    task_create(&task_list[0],  task1, 1, prio1, 200, NULL);
+    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING);
 
-    // create the second task
-    task_create(&task_list[1], medium_priority_task, 2, medium_initial_priority, 200, NULL);
-    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
+    task_create(&task_list[1], task2, 2, prio2, 200, NULL);
+    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING);
 
-    // create the second task
-    task_create(&task_list[2], high_priority_task, 3, high_initial_priority, 200, NULL);
-    change_task_state(&task_list[2], TASK_READY, NO_BLOCKING); // Set second task to ready state
-
+    task_create(&task_list[2], task3, 3, prio3, 200, NULL);
+    change_task_state(&task_list[2], TASK_READY, NO_BLOCKING);
 }
+
 
 void init_idle_scheduling_test(void) {
     SEGGER_SYSVIEW_PrintfHost("Initializing Idle Scheduling Test Tasks");
 
-    // Idle Task erstellen
+    // create idle task
     task_create(&idle_task, idle, 0, 10, 500, NULL);
     change_task_state(&idle_task, TASK_READY, NO_BLOCKING);
 
-    // Idle Scheduling Test Tasks erstellen
-    task_create(&task_list[0], init_scheduling_idle_test, 1, 5, 200, NULL);
-    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING);
-
-    task_create(&task_list[1], task_that_will_be_blocked, 2, 3, 200, NULL);
+    task_create(&task_list[1], task_that_will_be_blocked, 1, 3, 200, NULL);
     change_task_state(&task_list[1], TASK_READY, NO_BLOCKING);
 }
 
 
-void set_task_priority(uint8_t priority) {
-    // Set the priority of the current task to the given priority
-    TCB_t* task = get_current_task();
-    task->priority = priority;
-    SEGGER_SYSVIEW_PrintfHost("Scheduling Test: Task %u priority changed to %u", (unsigned int)task->task_id, priority);
-}
-
-void init_scheduling_idle_test(void *args) {
-    (void)args; // Vermeidet Warnung über unbenutzte Parameter
-    int counter = 0;
-
-    while (1) {
-        counter++;
-        SEGGER_SYSVIEW_PrintfHost("Idle Test: Task läuft, Counter = %d", counter);
-
-        if (counter % 10 == 0) {
-            SEGGER_SYSVIEW_PrintfHost("Idle Test: Triggering scheduler tick");
-            scheduler_tick();
-        }
-
-        HAL_Delay(500);
-    }
-}
-
 void task_that_will_be_blocked(void *args) {
-    (void)args; // Vermeidet Warnung über unbenutzte Parameter
+    (void)args; // avoid unused parameter warning
     int delay_count = 0;
 
     while (1) {
         delay_count++;
-        SEGGER_SYSVIEW_PrintfHost("Blocked Task: Vor Blocking-Delay, Count = %d", delay_count);
+        SEGGER_SYSVIEW_PrintfHost("Blocked Task: Before blocking delay, count = %d", delay_count);
+        HAL_Delay(500);
+        // Task is blocked for a longer time
+        delay_non_blocking(get_current_task(), 2000);
 
-        // Task wird für längere Zeit blockiert
-        delay_blocking(2000);
+        SEGGER_SYSVIEW_PrintfHost("Blocked Task: After blocking delay, count = %d", delay_count);
 
-        SEGGER_SYSVIEW_PrintfHost("Blocked Task: Nach Blocking-Delay, Count = %d", delay_count);
-
-        HAL_Delay(1000);
     }
 }
 
 
-void low_priority_task(void *args) {
-    int counter = 0;
-    int priority_changed = 0;
+
+
+
+
+
+// Fibonacci workload to consume CPU cycles without recursion (safe stack usage)
+static uint32_t fib_iter(uint32_t n) {
+    uint32_t a = 0, b = 1;
+    for (uint32_t i = 0; i < n; ++i) {
+        uint32_t t = a + b;
+        a = b;
+        b = t;
+        HAL_Delay(150);
+    }
+    return a; // F(n)
+}
+
+
+
+
+
+
+
+// Dummy worker tasks now compute Fibonacci workloads
+void task1(void *args) {
+    (void)args;
     while (1) {
-        if (priority_changed) {
-            set_task_priority(low_initial_priority);
-            priority_changed = 0;
-            scheduler_tick();
-        } else {
-            counter++;
-            if (counter == 5) {
-                set_task_priority(15); // temporär höchste Priorität
-                counter = 0;
-                priority_changed = 1;
-                scheduler_tick();
-            }
-        }
+        uint32_t acc = 0;
+        acc = fib_iter(32u);
+        SEGGER_SYSVIEW_PrintfHost("Task1 workload done, acc=%lu", acc);
         HAL_Delay(100);
     }
 }
 
-void medium_priority_task(void *args) {
-    int counter = 0;
-    int priority_changed = 0;
+void task2(void *args) {
+    (void)args;
     while (1) {
-
-
-        if (priority_changed) {
-            set_task_priority(medium_initial_priority);
-            priority_changed = 0;
-            scheduler_tick();
-        } else {
-            counter++;
-            if (counter == 5) {
-                set_task_priority(15);
-                counter = 0;
-                priority_changed = 1;
-                scheduler_tick();
-            }
-        }
+        uint32_t acc = 0;
+        acc = fib_iter(34u);
+        SEGGER_SYSVIEW_PrintfHost("Task2 workload done, acc=%lu", acc);
         HAL_Delay(100);
     }
 }
 
-void high_priority_task(void *args) {
-    int counter = 0;
-    int priority_changed = 0;
+void task3(void *args) {
+    (void)args;
     while (1) {
-
-        if (priority_changed) {
-            set_task_priority(high_initial_priority);
-            priority_changed = 0;
-            scheduler_tick();
-        } else {
-            counter++;
-            if (counter == 5) {
-                set_task_priority(15);
-                counter = 0;
-                priority_changed = 1;
-                scheduler_tick();
-            }
-        }
+        uint32_t acc = 0;
+        acc = fib_iter(36u);
+        SEGGER_SYSVIEW_PrintfHost("Task3 workload done, acc=%lu", acc);
         HAL_Delay(100);
     }
 }

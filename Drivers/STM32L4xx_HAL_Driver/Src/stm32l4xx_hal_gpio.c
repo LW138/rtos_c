@@ -105,7 +105,6 @@
 /* Includes ------------------------------------------------------------------*/
 #include "SEGGER_SYSVIEW.h"
 #include "sync/semaphore.h"
-#include "test/tests.h"
 #include "stm32l4xx_hal.h"
 
 extern Semaphore_t  button_sem;

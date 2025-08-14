@@ -29,7 +29,6 @@
 #include "SEGGER_RTT.h"
 #include "SEGGER_SYSVIEW.h"
 #include "audio/mic.h"
-#include "test/tests.h"
 #include "test/test_mutex.h"
 #include "audio/audio.h"
 #include "mqtt/mqtt.h"
@@ -37,7 +36,7 @@
 #include "test/test_message_queue.h"
 #include "test/test_scheduling.h"
 #include "test/test_semaphore.h"
-
+#include "test/test_wifi_connection.h"
 
 /* USER CODE BEGIN PD */
 extern MessageQueue_t message_queue;
@@ -88,6 +87,7 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
 
+
   // Init SEGGER RTT and SYSVIEW
   SEGGER_RTT_Init();
   SEGGER_SYSVIEW_Conf();
@@ -125,9 +125,18 @@ int main(void)
   // message queue test
   //init_message_queue_test();
 
+  if (WIFI_STATUS_OK == WiFi_ConnectAndTest()){
+      SEGGER_SYSVIEW_PrintfHost("WiFi connection successful");
+      if (WIFI_STATUS_OK == WiFi_TestConnection()){
+          SEGGER_SYSVIEW_PrintfHost("WiFi up and running");
+      }
+  };
+
+
 
     // scheduling test
-    //init_scheduling_test();
+    //init_scheduling_test(2, 2, 5);
+    //init_idle_scheduling_test();
 
 
     // semaphore test
