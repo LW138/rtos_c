@@ -102,10 +102,7 @@ Additional information:
 #define SEGGER_SYSVIEW_UNLOCK()             SEGGER_RTT_UNLOCK()
 
 
-#define NO_BLOCKING  0
-#define BLOCK_FOR_SEMAPHORE_WAITING  1
-#define BLOCK_FOR_MUTEX_WAITING   2
-#define BLOCK_FOR_DELAY    3
+
 
 
 #endif // SEGGER_SYSVIEW_CONF_H

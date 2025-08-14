@@ -31,10 +31,10 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include  "task.h"
-#include "task_manager.h"
-#include "sched.h"
-#include "semaphore.h"
+#include  "tasks/task.h"
+#include "tasks/task_manager.h"
+#include "scheduling/sched.h"
+#include "sync/semaphore.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -105,8 +105,6 @@ void Error_Handler(void);
 #define ARD_A0_GPIO_Port GPIOC
 #define ARD_D3_Pin GPIO_PIN_0
 #define ARD_D3_GPIO_Port GPIOB
-#define ARD_D6_Pin GPIO_PIN_1
-#define ARD_D6_GPIO_Port GPIOB
 #define ARD_D8_Pin GPIO_PIN_2
 #define ARD_D8_GPIO_Port GPIOB
 #define DFSDM1_DATIN2_Pin GPIO_PIN_7
@@ -197,8 +195,6 @@ void Error_Handler(void);
 #define PMOD_SPI2_SCK_GPIO_Port GPIOD
 #define PMOD_IRQ_EXTI12_Pin GPIO_PIN_2
 #define PMOD_IRQ_EXTI12_GPIO_Port GPIOD
-#define PMOD_UART2_CTS_Pin GPIO_PIN_3
-#define PMOD_UART2_CTS_GPIO_Port GPIOD
 #define PMOD_UART2_RTS_Pin GPIO_PIN_4
 #define PMOD_UART2_RTS_GPIO_Port GPIOD
 #define PMOD_UART2_TX_Pin GPIO_PIN_5
@@ -227,28 +223,7 @@ void Error_Handler(void);
 #define ISM43362_DRDY_EXTI1_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
-  extern Semaphore_t button_sem;
-
-void medium_priority_task(void *args);
-
-void high_priority_task(void *args);
-
-void low_priority_task(void *args);
-
-void idle(void *args);
-
-void example_task(void *args);
-
-void example_task2(void *args);
-
-void example_task3(void *args);
-
-  void led_blink_task(void *args);
-void led_blink_task_2(void *args);
-
-
-void message_queue_receiver_test(void *args);
-void message_queue_sender_test(void *args);
+extern SPI_HandleTypeDef hspi;
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

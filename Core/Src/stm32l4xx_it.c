@@ -23,13 +23,15 @@
 #include "SEGGER_SYSVIEW.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "sched.h"
-#include "dispatcher.h"
+#include "scheduling/sched.h"
+#include "scheduling/dispatcher.h"
+#include "sync/delay.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
-
+extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
+extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
 /* USER CODE END TD */
 
 /* Private define ------------------------------------------------------------*/
@@ -71,14 +73,16 @@ static uint32_t ms_ticks = 0;
   */
 void NMI_Handler(void)
 {
-  /* USER CODE BEGIN NonMaskableInt_IRQn 0 */
-
-  /* USER CODE END NonMaskableInt_IRQn 0 */
-  /* USER CODE BEGIN NonMaskableInt_IRQn 1 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
    while (1)
   {
   }
-  /* USER CODE END NonMaskableInt_IRQn 1 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
+
 }
 
 /**
@@ -86,14 +90,17 @@ void NMI_Handler(void)
   */
 void HardFault_Handler(void)
 {
-  /* USER CODE BEGIN HardFault_IRQn 0 */
-
-  /* USER CODE END HardFault_IRQn 0 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
   while (1)
   {
-    /* USER CODE BEGIN W1_HardFault_IRQn 0 */
-    /* USER CODE END W1_HardFault_IRQn 0 */
+      SEGGER_SYSVIEW_PrintfHost("HardFault occurred!");
+      HAL_Delay(500);
   }
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
 }
 
 /**
@@ -101,14 +108,18 @@ void HardFault_Handler(void)
   */
 void MemManage_Handler(void)
 {
-  /* USER CODE BEGIN MemoryManagement_IRQn 0 */
-
-  /* USER CODE END MemoryManagement_IRQn 0 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
   while (1)
   {
-    /* USER CODE BEGIN W1_MemoryManagement_IRQn 0 */
-    /* USER CODE END W1_MemoryManagement_IRQn 0 */
+      SEGGER_SYSVIEW_PrintfHost("Memory Management Fault occurred!");
+      HAL_Delay(500);
   }
+
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
 }
 
 /**
@@ -116,14 +127,19 @@ void MemManage_Handler(void)
   */
 void BusFault_Handler(void)
 {
-  /* USER CODE BEGIN BusFault_IRQn 0 */
-
-  /* USER CODE END BusFault_IRQn 0 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
   while (1)
   {
-    /* USER CODE BEGIN W1_BusFault_IRQn 0 */
-    /* USER CODE END W1_BusFault_IRQn 0 */
+      SEGGER_SYSVIEW_PrintfHost("Bus Fault occurred!");
+        HAL_Delay(500);
   }
+
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
+
 }
 
 /**
@@ -131,14 +147,19 @@ void BusFault_Handler(void)
   */
 void UsageFault_Handler(void)
 {
-  /* USER CODE BEGIN UsageFault_IRQn 0 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
 
-  /* USER CODE END UsageFault_IRQn 0 */
   while (1)
   {
-    /* USER CODE BEGIN W1_UsageFault_IRQn 0 */
-    /* USER CODE END W1_UsageFault_IRQn 0 */
+      SEGGER_SYSVIEW_PrintfHost("Usage Fault occurred!");
+        HAL_Delay(500);
   }
+
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
 }
 
 /**
@@ -241,20 +262,20 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
-  /* USER CODE BEGIN SysTick_IRQn 0 */
+    HAL_IncTick();
 
-  /* USER CODE END SysTick_IRQn 0 */
-  HAL_IncTick();
+    // Process non-blocking delay timers; if any task was woken, reschedule
+    if (delay_tick()) {
+      scheduler_tick();
+      return;
+    }
 
-  ms_ticks++;
-  if (ms_ticks >= current_task->time_slice) {
+    ms_ticks++;
+    if (ms_ticks >= current_task->time_slice) {
       ms_ticks = 0;
       scheduler_tick();
-  }
+    }
 
-  /* USER CODE BEGIN SysTick_IRQn 1 */
-
-  /* USER CODE END SysTick_IRQn 1 */
 }
 
 /******************************************************************************/
@@ -269,16 +290,19 @@ void SysTick_Handler(void)
   */
 void EXTI9_5_IRQHandler(void)
 {
-  /* USER CODE BEGIN EXTI9_5_IRQn 0 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
 
-  /* USER CODE END EXTI9_5_IRQn 0 */
-  HAL_GPIO_EXTI_IRQHandler(SPSGRF_915_GPIO3_EXTI5_Pin);
-  HAL_GPIO_EXTI_IRQHandler(SPBTLE_RF_IRQ_EXTI6_Pin);
-  HAL_GPIO_EXTI_IRQHandler(VL53L0X_GPIO1_EXTI7_Pin);
-  HAL_GPIO_EXTI_IRQHandler(LSM3MDL_DRDY_EXTI8_Pin);
-  /* USER CODE BEGIN EXTI9_5_IRQn 1 */
+    HAL_GPIO_EXTI_IRQHandler(SPSGRF_915_GPIO3_EXTI5_Pin);
+    HAL_GPIO_EXTI_IRQHandler(SPBTLE_RF_IRQ_EXTI6_Pin);
+    HAL_GPIO_EXTI_IRQHandler(VL53L0X_GPIO1_EXTI7_Pin);
+    HAL_GPIO_EXTI_IRQHandler(LSM3MDL_DRDY_EXTI8_Pin);
 
-  /* USER CODE END EXTI9_5_IRQn 1 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
+
 }
 
 /**
@@ -286,19 +310,81 @@ void EXTI9_5_IRQHandler(void)
   */
 void EXTI15_10_IRQHandler(void)
 {
-  /* USER CODE BEGIN EXTI15_10_IRQn 0 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
 
-  /* USER CODE END EXTI15_10_IRQn 0 */
-  HAL_GPIO_EXTI_IRQHandler(LPS22HB_INT_DRDY_EXTI0_Pin);
-  HAL_GPIO_EXTI_IRQHandler(LSM6DSL_INT1_EXTI11_Pin);
-  HAL_GPIO_EXTI_IRQHandler(BUTTON_EXTI13_Pin);
-  HAL_GPIO_EXTI_IRQHandler(ARD_D2_Pin);
-  HAL_GPIO_EXTI_IRQHandler(HTS221_DRDY_EXTI15_Pin);
-  /* USER CODE BEGIN EXTI15_10_IRQn 1 */
+    HAL_GPIO_EXTI_IRQHandler(LPS22HB_INT_DRDY_EXTI0_Pin);
+    HAL_GPIO_EXTI_IRQHandler(LSM6DSL_INT1_EXTI11_Pin);
+    HAL_GPIO_EXTI_IRQHandler(BUTTON_EXTI13_Pin);
+    HAL_GPIO_EXTI_IRQHandler(ARD_D2_Pin);
+    HAL_GPIO_EXTI_IRQHandler(HTS221_DRDY_EXTI15_Pin);
 
-  /* USER CODE END EXTI15_10_IRQn 1 */
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
+
 }
 
 /* USER CODE BEGIN 1 */
+/**
+  * @brief This function handles DFSDM1 filter0 global interrupt.
+  */
+void DFSDM1_FLT0_IRQHandler(void)
+{
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
+
+    HAL_DFSDM_IRQHandler(&hdfsdm1_filter0);
+
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
+}
+
+/**
+  * @brief This function handles DMA1 channel4 global interrupt.
+  */
+void DMA1_Channel4_IRQHandler(void)
+{
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordEnterISR();
+    #endif
+
+    HAL_DMA_IRQHandler(&hdma_dfsdm1_flt0);
+
+    #if ENABLE_LOGGING_IN_ISR
+        SEGGER_SYSVIEW_RecordExitISR();
+    #endif
+}
+
+/**
+  * @brief This function handles EXTI line1 interrupt.
+  */
+void EXTI1_IRQHandler(void)
+{
+    /* USER CODE BEGIN EXTI1_IRQn 0 */
+
+    /* USER CODE END EXTI1_IRQn 0 */
+    HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_1);
+    /* USER CODE BEGIN EXTI1_IRQn 1 */
+
+    /* USER CODE END EXTI1_IRQn 1 */
+}
+
+
+/**
+  * @brief This function handles SPI3 global interrupt.
+  */
+void SPI3_IRQHandler(void) {
+    /* USER CODE BEGIN SPI3_IRQn 0 */
+
+    /* USER CODE END SPI3_IRQn 0 */
+    HAL_SPI_IRQHandler(&hspi);
+    /* USER CODE BEGIN SPI3_IRQn 1 */
+}
+
+
 
 /* USER CODE END 1 */
