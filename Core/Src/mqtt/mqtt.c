@@ -26,14 +26,17 @@
 
 
 // === MQTT Konfiguration ===
+#define MQTT_BROKER_IP "192.168.179.4"
 //#define MQTT_BROKER_IP        "192.168.178.10"
-#define MQTT_BROKER_IP        "192.168.189.3"
+//#define MQTT_BROKER_IP        "192.168.189.3"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
 #define MQTT_BROKER_CLIENT_ID "MP34DT01"   // Dein Sensorname
 #define MQTT_KEEP_ALIVE       60           // Sekunden
 
+static unsigned char sendbuf[512], readbuf[512];
+Network network;
 
 int mqtt_init(MQTTClient *client)
 {
@@ -78,8 +81,7 @@ int mqtt_init(MQTTClient *client)
     }
 
     
-    Network network;
-    unsigned char sendbuf[80], readbuf[80];
+
     NewNetwork(&network);
     MQTTClientInit(client, &network, 1000, sendbuf, sizeof(sendbuf), readbuf, sizeof(readbuf));
     SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized successfully.");

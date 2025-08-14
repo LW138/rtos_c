@@ -40,10 +40,13 @@ static int sendPacket(MQTTClient* c, int length, Timer* timer)
 
     while (sent < length && !TimerIsExpired(timer))
     {
-        rc = c->ipstack->mqttwrite(c->ipstack, &c->buf[sent], length, TimerLeftMS(timer));
-        if (rc < 0)  // there was an error writing the data
+        int to_send = length - sent;
+        int n = c->ipstack->mqttwrite(c->ipstack, &c->buf[sent], to_send, TimerLeftMS(timer));
+        if (n <= 0) { // Fehler oder keine Fortschritte
+            rc = FAILURE;
             break;
-        sent += rc;
+        }
+        sent += n;
     }
     if (sent == length)
     {
@@ -112,19 +115,17 @@ exit:
 
 static int readPacket(MQTTClient* c, Timer* timer)
 {
-    MQTTHeader header = {0};
+    MQTTHeader header = (MQTTHeader){0};
     int len = 0;
     int rem_len = 0;
 
-    /* 1. read the header byte.  This has the packet type in it */
     int rc = c->ipstack->mqttread(c->ipstack, c->readbuf, 1, TimerLeftMS(timer));
     if (rc != 1)
         goto exit;
 
     len = 1;
-    /* 2. read the remaining length.  This is variable in itself */
     decodePacket(c, &rem_len, TimerLeftMS(timer));
-    len += MQTTPacket_encode(c->readbuf + 1, rem_len); /* put the original remaining length back into the buffer */
+    len += MQTTPacket_encode(c->readbuf + 1, rem_len);
 
     if (rem_len > (c->readbuf_size - len))
     {
@@ -132,17 +133,16 @@ static int readPacket(MQTTClient* c, Timer* timer)
         goto exit;
     }
 
-    /* 3. read the rest of the buffer using a callback to supply the rest of the data */
-    if (rem_len > 0 && (rc = c->ipstack->mqttread(c->ipstack, c->readbuf + len, rem_len, TimerLeftMS(timer)) != rem_len)) {
-        rc = 0;
-        goto exit;
+    if (rem_len > 0) {
+        rc = c->ipstack->mqttread(c->ipstack, c->readbuf + len, rem_len, TimerLeftMS(timer));
+        if (rc != rem_len) { rc = 0; goto exit; }
     }
 
     header.byte = c->readbuf[0];
     rc = header.bits.type;
     if (c->keepAliveInterval > 0)
-        TimerCountdown(&c->last_received, c->keepAliveInterval); // record the fact that we have successfully received a packet
-exit:
+        TimerCountdown(&c->last_received, c->keepAliveInterval);
+    exit:
     return rc;
 }
 

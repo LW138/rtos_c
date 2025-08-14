@@ -96,6 +96,8 @@ int main(void)
     //WiFi_ConnectAndTest();
   mqtt_init(&client);
   SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized");
+
+
   mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/set/treshold", change_audio_threshold);
   mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/get/treshold", send_threshold_to_mqtt);
 
@@ -109,7 +111,7 @@ int main(void)
   init_pendsv();
   init_sys_tick_timer();
 
-
+//
 
   // normal mode
   //init_tasks();
