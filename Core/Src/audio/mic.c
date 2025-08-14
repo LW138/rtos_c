@@ -141,7 +141,9 @@ void audio_threshold_check() {
                 if (value > threshold)
                 {
                     SEGGER_SYSVIEW_PrintfHost("Audio Threshold ueberschritten: %d\n", value);
-                    mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", (const char *)&value);
+                    char msg[12];
+                    int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
+                    mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
                 } else
                 {
                     SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
@@ -226,10 +228,10 @@ void change_audio_threshold(MessageData* data) {
 }
 
 void send_threshold_to_mqtt(MessageData* data) {
-    char message[20];
-    snprintf(message, sizeof(message), "%d", threshold);
+    char msg[12];
+    int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)threshold);
 
-    mqtt_publish(&client, "/ezse/sensor/mp34dt01/get/treshold", message);
+    mqtt_publish(&client, "/ezse/sensor/mp34dt01/get/treshold", msg);
 }
 
 
