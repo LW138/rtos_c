@@ -3,8 +3,25 @@
 #include "SEGGER_SYSVIEW.h"
 #include <string.h>
 
-#define MQTT_BROKER_IP        "192.168.178.10"
-#define MQTT_BROKER_PORT      "1883"   // Port als String
+int string_to_ip4(const char *ip_str, uint8_t ip[4]) {
+	int a, b, c, d;
+
+	if (sscanf(ip_str, "%d.%d.%d.%d", &a, &b, &c, &d) != 4) {
+		return -1; // Formatfehler
+	}
+
+	// Wertebereich prüfen (0–255)
+	if ((a | b | c | d) & ~0xFF) {
+		return -2; // Ungültiger wert
+	}
+
+	ip[0] = (uint8_t)a;
+	ip[1] = (uint8_t)b;
+	ip[2] = (uint8_t)c;
+	ip[3] = (uint8_t)d;
+
+	return 0;
+}
 
 void TimerInit(Timer *T) {
 	T->xTicksToWait = 0;
@@ -132,7 +149,10 @@ int ConnectNetwork(Network* n, char* addr, int port)
 	// SysTickEnable();
 	//
 	// return retVal;
-	const uint8_t broker_ip[] = {192, 168, 189, 3};
+	const uint8_t broker_ip[] = {0, 0, 0, 0}; // Platzhalter für die IP-Adresse
+	if (string_to_ip4(addr, (uint8_t *)broker_ip) != 0) {
+		return -1; // Ungültige IP-Adresse
+	}
 	if (WIFI_OpenClientConnection(n->my_socket, WIFI_TCP_PROTOCOL, "test",broker_ip, port, 0) == WIFI_STATUS_OK)
 	{
 		// Socket erfolgreich geöffnet, nutze n->my_socket weiter zum Schreiben/Lesen

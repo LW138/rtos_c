@@ -19,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include <stdio.h>
-
+#include <string.h>
 #include "es_wifi_io.h"
 #include "scheduling/dispatcher.h"
 #include "sync/timer.h"
@@ -93,8 +93,13 @@ int main(void)
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
-    //WiFi_ConnectAndTest();
-  mqtt_init(&client);
+  //WiFi_ConnectAndTest();
+  if (mqtt_init(&client) != 1)
+  {
+    SEGGER_SYSVIEW_PrintfHost("MQTT initialization failed!");
+    while(1); // Endlosschleife bei Fehler
+  }
+
   SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized");
 
 
@@ -114,7 +119,7 @@ int main(void)
 //
 
   // normal mode
-  //init_tasks();
+  init_tasks();
 
 
   // message queue test
@@ -130,7 +135,7 @@ int main(void)
 
 
     // mutex test
-    init_mutex_test();
+    //init_mutex_test();
 
   init_sched(); // Scheduler initialisieren
 
