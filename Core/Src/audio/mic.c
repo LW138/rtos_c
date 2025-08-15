@@ -51,7 +51,7 @@ static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
     // Glätten (alpha = 0.9)
     rms_smooth = (rms_smooth * 9 + r) / 10;
 
-    SEGGER_SYSVIEW_PrintfHost("RMS: %lu", (unsigned long)rms_smooth);
+    AUDIO_LOGF("RMS: %u calculated from Mic Input Buffer", (unsigned long)rms_smooth);
     return rms_smooth;
 }
 
@@ -110,7 +110,7 @@ void mic_read()
         Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&mic_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED) {
-            SEGGER_SYSVIEW_PrintfHost("buffer full\r\n");
+            AUDIO_LOGF("DFSM Buffer is full, start processing!");
 
             for (size_t i = 0; i < DFSDM_FRAME; i++) {
                 int16_t s = sat16_shift(dfsdm_buf[i]);   // >>8 skaliert
@@ -124,7 +124,7 @@ void mic_read()
                 //SEGGER_SYSVIEW_PrintfHost("Producer gesendet");
                 release_semaphore(&audio_sem);
             } else {
-                SEGGER_SYSVIEW_PrintfHost("Producer Queue voll, konnte nicht senden\n");
+                AUDIO_LOGF("Producer Queue full, could not sent\n");
                 release_semaphore(&audio_sem);
             }
             take_semaphore(&mic_sem);
@@ -148,11 +148,11 @@ void audio_threshold_check() {
                 //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
                 if (value > threshold)
                 {
-                    SEGGER_SYSVIEW_PrintfHost("Audio Threshold ueberschritten: %d\n", value);
+                    AUDIO_LOGF("Audio Threshold exceeded: %d\n", value);
                     release_semaphore(&send_sem);
                 } else
                 {
-                    SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
+                    AUDIO_LOGF("Audio Threshold not exceeded: %d\n", value);
                 }
             } else {
                 //SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
@@ -242,20 +242,20 @@ void change_audio_threshold(MessageData* data) {
     memcpy(payloadBuf, data->message->payload, payloadLen);
     payloadBuf[payloadLen] = '\0';
 
-    SEGGER_SYSVIEW_PrintfHost("Payload: %s", payloadBuf);
+    AUDIO_LOGF("Payload: %s", payloadBuf);
 
     if (convertToInt(payloadBuf, &new_threshold) == 0) {
-        SEGGER_SYSVIEW_PrintfHost("Neuer Audio Threshold: %d", new_threshold);
+        AUDIO_LOGF("New Audio Threshold: %d", new_threshold);
     } else {
-        SEGGER_SYSVIEW_PrintfHost("Fehler beim Konvertieren des Audio Thresholds: %s", payloadBuf);
+        AUDIO_LOGF("Error while converting Audio Thresholds");
         return;
     }
 
     if (new_threshold >= 0) {
         threshold = new_threshold;
-        SEGGER_SYSVIEW_PrintfHost("Audio Threshold geaendert: %d\n", threshold);
+        AUDIO_LOGF("Audio Threshold changed: %d\n", threshold);
     } else {
-        SEGGER_SYSVIEW_PrintfHost("Ungueltiger Audio Threshold: %d\n", new_threshold);
+        AUDIO_LOGF("Invalid Audio Threshold: %d\n", new_threshold);
     }
 }
 

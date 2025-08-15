@@ -26,17 +26,18 @@
 /**
  * @brief   The idle task used when no other task is ready.
  *
- * The idle task must always be in TASK_RUNNING state and
+ * The idle task must always be in TaskState_Running state and
  * provides a safe loop when no other tasks are available.
  */
-extern TCB_t idle_task;
+extern TCB_sctTCB_t idle_task;
+#define IDLE_TASK_ID 0
 
 /**
  * @brief   Array of all user tasks managed by the RTOS.
  *
  * The scheduler selects from this list based on task state and priority.
  */
-extern TCB_t task_list[NUMBER_OF_TASKS];
+extern TCB_sctTCB_t task_list[NUMBER_OF_TASKS];
 
 /**
  * @brief   Initialize all tasks and configure their initial state.

@@ -5,6 +5,7 @@
 #ifndef RTOS_CONF_H
 #define RTOS_CONF_H
 
+#define SCHEDULING_TIME_INTERVAL_IN_MS 200
 
 #define SCHED_INIT             0  /**< Marker: Scheduler-Initalization */
 #define SCHED_TICK             1  /**< Marker: Scheduler-Tick */
@@ -26,7 +27,7 @@
 #define ENABLE_LOGGING_IN_MQUEUE 1
 #define ENABLE_LOGGING_IN_MUTEX 0
 #define ENABLE_LOGGING_IN_SEMAPHORE 0
-#define ENABLE_LOGGING_IN_AUDIO_PROCESSING 0
+#define ENABLE_LOGGING_IN_AUDIO_PROCESSING 1
 #define ENABLE_LOGGING_IN_SCHEDULING 1
 
 #endif //RTOS_CONF_H

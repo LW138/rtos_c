@@ -28,16 +28,16 @@ void init_message_queue_test(void) {
     }
 
     // create idle task
-    task_create(&idle_task, idle, 0, 10, 500, NULL);
-    change_task_state(&idle_task, TASK_READY, NO_BLOCKING); // Set idle task to ready state
+    task_create(&idle_task, idle, 0, 10, NULL);
+    change_task_state(&idle_task, TaskState_Ready, NO_BLOCKING); // Set idle task to ready state
 
     // create receiver task
-    task_create(&task_list[0],  message_queue_receiver_test, 1, 3, 200, NULL);
-    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING);
+    task_create(&task_list[0],  message_queue_receiver_test, 1, 3, NULL);
+    change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING);
 
     // create sender task
-    task_create(&task_list[1], message_queue_sender_test, 2, 3, 200, NULL);
-    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING);
+    task_create(&task_list[1], message_queue_sender_test, 2, 3, NULL);
+    change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING);
 }
 
 void message_queue_receiver_test(void *args) {

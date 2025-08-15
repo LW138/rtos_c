@@ -29,16 +29,16 @@ void init_semaphore_test(void) {
     SEGGER_SYSVIEW_PrintfHost("Initializing Semaphore Test Tasks");
 
     //create idle task
-    task_create(&idle_task, idle, 0, 10, 500, NULL);
-    change_task_state(&idle_task, TASK_READY, NO_BLOCKING); // Set idle task to ready state
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
+
 
     // create the first task
-    task_create(&task_list[0],  semaphore_test1, 1, 3, 200, NULL);
-    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
+    task_create(&task_list[0],  semaphore_test1, 1, 3, NULL);
+    change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
-    task_create(&task_list[1], semaphore_test2, 2, 3, 200, NULL);
-    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
+    task_create(&task_list[1], semaphore_test2, 2, 3, NULL);
+    change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING); // Set second task to ready state
 }
 
 // This function initializes a semaphore for the blue user button

@@ -23,13 +23,13 @@ void delay_blocking(uint32_t ms) {
     }
 }
 
-void delay_non_blocking(TCB_t* task, uint32_t ms) {
+void delay_non_blocking(TCB_sctTCB_t* task, uint32_t ms) {
     for (int i = 0; i < MAX_SOFT_TIMERS; i++) {
         if (!soft_timers[i].active) {
             soft_timers[i].active = true;
             soft_timers[i].ticks_remaining = ms;
             soft_timers[i].task = task;
-            change_task_state(task, TASK_BLOCKED, BLOCK_FOR_DELAY);
+            change_task_state(task, TaskState_Blocked, BLOCK_FOR_DELAY);
             scheduler_tick();
             return;
         }
@@ -47,7 +47,7 @@ bool delay_tick(void) {
                 // Wake the associated task
                 soft_timers[i].active = false;
                 if (soft_timers[i].task) {
-                    change_task_state(soft_timers[i].task, TASK_READY, NO_BLOCKING);
+                    change_task_state(soft_timers[i].task, TaskState_Ready, NO_BLOCKING);
                 }
                 soft_timers[i].task = NULL;
                 woke_any = true;

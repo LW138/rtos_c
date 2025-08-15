@@ -33,11 +33,10 @@
  * @param[in]  burst_time  Initial CPU time slice or workload estimate
  * @param[in]  args        Argument passed to the task function
  */
-void task_create(TCB_t* task,
+void task_create(TCB_sctTCB_t* task,
                  void (*task_func)(void*),
                  uint8_t task_id,
                  uint8_t priority,
-                 uint32_t burst_time,
                  void* args);
 
 /**
@@ -50,7 +49,7 @@ void task_create(TCB_t* task,
  * @param[in]     task_func   Entry function for the task
  * @param[in]     args        Argument passed to the task function
  */
-void init_stack(TCB_t* task,
+void init_stack(TCB_sctTCB_t* task,
                 void (*task_func)(void*),
                 void* args);
 
@@ -60,9 +59,9 @@ void init_stack(TCB_t* task,
  * Updates the task's state field to the new state.
  *
  * @param[in,out] task        Pointer to the TCB to update
- * @param[in]     new_state   New state to assign (TCB_TaskState_t)
+ * @param[in]     new_state   New state to assign (TCB_eTastStates_t)
  */
-void change_task_state(TCB_t* task, TCB_TaskState_t new_state, int block_reason);
+void change_task_state(TCB_sctTCB_t* task, TCB_eTastStates_t new_state, int block_reason);
 
 #endif // RTOS_TASK_H
 

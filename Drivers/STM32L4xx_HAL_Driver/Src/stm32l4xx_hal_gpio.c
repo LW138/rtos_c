@@ -516,7 +516,7 @@ void HAL_GPIO_EXTI_IRQHandler(uint16_t GPIO_Pin)
   {
     if(GPIO_Pin == GPIO_PIN_13)
     {
-      SEGGER_SYSVIEW_PrintfHost("=============> Button pressed\r\n");
+      SEGGER_SYSVIEW_PrintfHost("======> Button pressed");
       //release_semaphore(&button_sem);
       if (button_sem.status == SEMAPHORE_AVAILABLE)
       {

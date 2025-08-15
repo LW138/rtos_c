@@ -26,12 +26,12 @@
  * @brief Soft timer entry used by the non-blocking delay mechanism.
  *
  * Each active soft timer counts down in the SysTick handler and, on expiry,
- * wakes the associated task by setting it to TASK_READY.
+ * wakes the associated task by setting it to TaskState_Ready.
  */
 typedef struct {
     bool active;                 /**< True if this timer slot is in use. */
     uint32_t ticks_remaining;    /**< Remaining ticks (typically milliseconds) until expiry. */
-    TCB_t* task;                 /**< Task to wake when the timer expires. */
+    TCB_sctTCB_t* task;                 /**< Task to wake when the timer expires. */
 } SoftTimer_t;
 
 /**
@@ -53,10 +53,10 @@ void delay_blocking(uint32_t ms);
  * @param task Pointer to the task to be blocked for the duration.
  * @param ms   Duration in milliseconds (SysTick time base).
  *
- * The task is moved to TASK_BLOCKED and will be set to TASK_READY once the
+ * The task is moved to TaskState_Blocked and will be set to TaskState_Ready once the
  * timer expires. Requires delay_tick() to be called periodically from SysTick.
  */
-void delay_non_blocking(TCB_t* task, uint32_t ms);
+void delay_non_blocking(TCB_sctTCB_t* task, uint32_t ms);
 
 /**
  * @brief Advances all active soft timers by one tick.
