@@ -13,10 +13,8 @@
   * in the root directory of this software component.
   * If no LICENSE file comes with this software, it is provided AS-IS.
   *
-  ******************************************************************************
-  */
-/* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
+  ******************************************************************************/
+
 #include "main.h"
 #include <stdio.h>
 #include <string.h>
@@ -32,13 +30,12 @@
 #include "test/test_mutex.h"
 #include "audio/audio.h"
 #include "mqtt/mqtt.h"
-#include "mqtt/mqtt_test.h"
 #include "test/test_message_queue.h"
 #include "test/test_scheduling.h"
 #include "test/test_semaphore.h"
 #include "test/test_wifi_connection.h"
+#include "test/test_mqtt.h"
 
-/* USER CODE BEGIN PD */
 extern MessageQueue_t message_queue;
 extern Mutex_t shared_mutex;
 extern Semaphore_t button_sem;
@@ -54,8 +51,42 @@ MQTTClient client;
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
+static void init_system_basics(void);
+static void init_os_and_audio(void);
+static void init_wifi_and_mqtt(void);
+static void start_system(void);
+static void init_systemview(void);
+
+enum {
+    NORMAL_MODE,
+    MESSAGE_QUEUE_TEST,
+    SCHEDULING_TEST_PRIORITY,
+    SCHEDULING_TEST_IDLE,
+    SEMAPHORE_TEST,
+    MUTEX_TEST,
+    WIFI_CONNECTION_TEST,
+    MQTT_TEST
+};
+
+
+static uint8_t task_mode_flag = MQTT_TEST; // Set to NORMAL_MODE by default
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+    init_system_basics();
+    init_systemview();
+    init_os_and_audio();
+    init_wifi_and_mqtt();
+    start_system();
+}
+
 
 
 /*
@@ -80,94 +111,111 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
     }
 }
 
-void mqtt_yield_task()
+
+/**
+ * @brief Initialize basic system services.
+ * @details Runs HAL_Init(), configures clocks, initializes GPIO and DMA, and enables half/complete DMA IRQs for audio.
+ */
+static void init_system_basics(void)
 {
-    while (1)
-    {
-        // MQTT Client yield to process incoming messages
-        mqtt_yield(&client, 100);
-        scheduler_tick();
-    }
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_DMA_Init();
+    // Halbtransfer/Transfer-Complete-IRQs einschalten
+    __HAL_DMA_ENABLE_IT(&hdma_dfsdm1_flt0, DMA_IT_HT | DMA_IT_TC);
 }
 
 
 /**
-  * @brief  The application entry point.
-  * @retval int
-  */
-int main(void)
+ * @brief Initialize SEGGER RTT and SystemView tracing.
+ * @details Configures and starts runtime tracing for debugging and performance analysis.
+ */
+static void init_systemview(void)
 {
-  HAL_Init();
-  SystemClock_Config();
-  MX_GPIO_Init();
-  MX_DMA_Init();
-
-
-  // Init SEGGER RTT and SYSVIEW
-  SEGGER_RTT_Init();
-  SEGGER_SYSVIEW_Conf();
-  SEGGER_SYSVIEW_Start();
-
-  init_mic_semaphore();
-  init_audio_semaphore();
-  init_send_semaphore();
-  create_message_queue(&audio_queue, "AudioQueue", audio_queue_buffer, 10, sizeof(uint32_t));
-  create_message_queue(&send_queue, "AudioQueue", send_queue_buffer, 10, sizeof(uint32_t));
-
-  //WiFi_ConnectAndTest();
-  if (mqtt_init(&client) != 1)
-  {
-    SEGGER_SYSVIEW_PrintfHost("MQTT initialization failed!");
-    while(1); // Endlosschleife bei Fehler
-  }
-
-  SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized");
-
-
-  mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/set/treshold", change_audio_threshold);
-  mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/get/treshold", send_threshold_to_mqtt);
-
-  // configure used peripherals
-  __HAL_DMA_ENABLE_IT(&hdma_dfsdm1_flt0, DMA_IT_HT | DMA_IT_TC);
-  init_audio();
-  init_pendsv();
-  init_sys_tick_timer();
-
-  // normal mode
-  init_tasks();
-
-
-  // message queue test
-  //init_message_queue_test();
-
-  // if (WIFI_STATUS_OK == WiFi_ConnectAndTest()){
-  //     SEGGER_SYSVIEW_PrintfHost("WiFi connection successful");
-  //     if (WIFI_STATUS_OK == WiFi_TestConnection()){
-  //         SEGGER_SYSVIEW_PrintfHost("WiFi up and running");
-  //     }
-  // };
-
-
-
-    // scheduling test
-    //init_scheduling_test(2, 2, 5);
-    //init_idle_scheduling_test();
-
-
-    // semaphore test
-    //init_semaphore_test();
-
-
-    // mutex test
-    //init_mutex_test();
-
-  init_sched(); // Scheduler initialisieren
-
-  while(1) {
-
-  }
+    SEGGER_RTT_Init();
+    SEGGER_SYSVIEW_Conf();
+    SEGGER_SYSVIEW_Start();
 }
 
+
+/**
+ * @brief Initialize OS primitives and audio pipeline.
+ * @details Creates required semaphores, initializes audio/microphone, configures PendSV and SysTick, and creates IPC queues.
+ */
+static void init_os_and_audio(void)
+{
+    init_mic_semaphore();
+    init_audio_semaphore();
+    init_send_semaphore();
+
+    init_audio();
+    init_pendsv();
+    init_sys_tick_timer();
+
+    create_message_queue(&audio_queue, "AudioQueue", audio_queue_buffer, 10, sizeof(uint32_t));
+    create_message_queue(&send_queue,  "SendQueue",  send_queue_buffer,  10, sizeof(uint32_t));
+}
+
+
+/**
+ * @brief Initialize the MQTT client and topic subscriptions.
+ * @details Initializes the MQTT client, logs status, and subscribes to threshold control/query topics. Blocks on failure.
+ */
+static void init_wifi_and_mqtt(void)
+{
+    if (mqtt_init(&client) != 1)
+    {
+        SEGGER_SYSVIEW_PrintfHost("MQTT initialization failed!");
+        while (1) { }
+    }
+
+    SEGGER_SYSVIEW_PrintfHost("MQTT Client initialized");
+
+    mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/set/treshold", change_audio_threshold);
+    mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/get/treshold", send_threshold_to_mqtt);
+}
+
+
+/**
+ * @brief Initialize tasks based on the selected operation mode.
+ * @details Uses task_mode_flag to start test scenarios or normal mode; in normal mode it initializes tasks and the scheduler.
+ */
+static void start_system(void) {
+    switch (task_mode_flag) {
+        case MESSAGE_QUEUE_TEST:
+            init_message_queue_test();
+            init_sched();
+            break;
+        case SCHEDULING_TEST_PRIORITY:
+            init_scheduling_test(2, 2, 5);
+            init_sched();
+            break;
+        case SCHEDULING_TEST_IDLE:
+            init_idle_scheduling_test();
+            init_sched();
+            break;
+        case SEMAPHORE_TEST:
+            init_semaphore_test();
+            init_sched();
+            break;
+        case MUTEX_TEST:
+            init_mutex_test();
+            init_sched();
+            break;
+        case WIFI_CONNECTION_TEST:
+            test_wifi_init();
+            test_wifi_connection();
+            break;
+        case MQTT_TEST:
+            init_mqtt_test();
+            break;
+        case NORMAL_MODE:
+            init_tasks();
+            init_sched();
+            break;
+    }
+}
 
 /**
   * @brief System Clock Configuration

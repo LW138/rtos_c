@@ -36,8 +36,7 @@
 static unsigned char sendbuf[512], readbuf[512];
 Network network;
 
-int mqtt_init(MQTTClient *client)
-{
+void wifi_init(){
     // Initialisiere WiFi
     WIFI_Status_t status;
 
@@ -50,11 +49,6 @@ int mqtt_init(MQTTClient *client)
     }
 
     SEGGER_SYSVIEW_PrintfHost("WiFi Initialization successful.");
-    uint8_t  MAC_Addr[6] = {0};
-    if(WIFI_GetMAC_Address(MAC_Addr, sizeof(MAC_Addr)) == WIFI_STATUS_OK)
-    {
-
-    }
 
     // Verbindung zum WLAN herstellen
     status = WIFI_Connect(WIFI_SSID, WIFI_PW, WIFI_ECN_WPA2_PSK);
@@ -74,6 +68,10 @@ int mqtt_init(MQTTClient *client)
         SEGGER_SYSVIEW_PrintfHost("Failed to get IP address.");
     }
 
+}
+int mqtt_init(MQTTClient *client)
+{
+    wifi_init();
     
 
     NewNetwork(&network);
@@ -119,17 +117,11 @@ void mqtt_deinit(MQTTClient *client)
 {
     if (client->isconnected)
     {
-        // MQTT-Verbindung trennen
         MQTTDisconnect(client);
         client->isconnected = 0;
         SEGGER_SYSVIEW_PrintfHost("MQTT disconnected.");
     }
 
-    // Netzwerkverbindung schließen
-    //disconnect(&client->ipstack);
-    //SEGGER_SYSVIEW_PrintfHost("Network disconnected.");
-
-    // WiFi Modul zurücksetzen
     WIFI_Disconnect();
     SEGGER_SYSVIEW_PrintfHost("WiFi disconnected.");
 }
