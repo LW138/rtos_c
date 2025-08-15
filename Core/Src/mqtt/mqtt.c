@@ -25,8 +25,7 @@
 
 // === MQTT Konfiguration ===
 //#define MQTT_BROKER_IP        "192.168.178.10"
-//#define MQTT_BROKER_IP        "192.168.189.3"
-#define MQTT_BROKER_IP        "192.168.179.4"
+#define MQTT_BROKER_IP        "192.168.189.3"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
@@ -45,7 +44,7 @@ void wifi_init(){
     if (status != WIFI_STATUS_OK)
     {
         SEGGER_SYSVIEW_PrintfHost("WiFi Initialization failed!");
-        return -1;
+        return;
     }
 
     SEGGER_SYSVIEW_PrintfHost("WiFi Initialization successful.");
@@ -55,7 +54,7 @@ void wifi_init(){
     if (status != WIFI_STATUS_OK)
     {
         SEGGER_SYSVIEW_PrintfHost("WiFi connection failed!");
-        return -1;
+        return;
     }
 
     SEGGER_SYSVIEW_PrintfHost("Connected to WiFi network");

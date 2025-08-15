@@ -13,7 +13,6 @@ extern MQTTClient client; // MQTT client instance
 void idle(void *args){
     while (1) {
         // Idle task does nothing, just waits for context switch
-        HAL_Delay(100);
         mqtt_yield(&client, 100);
     }
 }

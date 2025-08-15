@@ -1,5 +1,4 @@
 #include "audio/mic.h"
-
 #include <stdlib.h>
 #include <string.h>
 #include "audio/audio.h"
@@ -144,8 +143,13 @@ void audio_threshold_check() {
             if (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
                 if (value > threshold)
                 {
+                    if (send_to_message_queue(&send_queue, &value, sizeof(value)) == 0) {
+                        release_semaphore(&send_sem);
+                    } else {
+                        AUDIO_LOGF("Send Queue full, could not sent\n");
+                        release_semaphore(&send_sem);
+                    }
                     AUDIO_LOGF("Audio Threshold exceeded: %d\n", value);
-                    release_semaphore(&send_sem);
                 } else
                 {
                 //    AUDIO_LOGF("Audio Threshold not exceeded: %d\n", value);
@@ -171,6 +175,8 @@ void send_audio_peak()
                 char msg[12];
                 int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
                 mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
+            } else {
+                AUDIO_LOGF("Send Queue empty, could not sent\n");
             }
             take_semaphore(&send_sem);
             scheduler_tick();
