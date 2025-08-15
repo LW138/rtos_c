@@ -21,7 +21,7 @@
 /**
  * @brief   Total number of user-defined tasks (excluding idle task)
  */
-#define NUMBER_OF_TASKS 4
+#define NUMBER_OF_TASKS 3
 
 /**
  * @brief   The idle task used when no other task is ready.
