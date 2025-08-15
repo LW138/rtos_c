@@ -10,15 +10,13 @@
 #include "wifi.h"
 #include "es_wifi_conf.h"
 #include "mqtt/network.h"
+#include <string.h>
+#include <stdlib.h>
 
 #define SUCCESS MQTTCLIENT_SUCCESS
 #include "MQTTClient.h"
 #undef SUCCESS
 
-
-
-#include <string.h>
-#include <stdlib.h>
 
 // === WiFi Konfiguration ===
 #define WIFI_SSID         "EZSE_MQTT_PROJECTS"
@@ -26,9 +24,8 @@
 
 
 // === MQTT Konfiguration ===
-#define MQTT_BROKER_IP "192.168.179.4"
 //#define MQTT_BROKER_IP        "192.168.178.10"
-//#define MQTT_BROKER_IP        "192.168.189.3"
+#define MQTT_BROKER_IP        "192.168.189.3"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
@@ -168,4 +165,14 @@ int mqtt_subscribe(MQTTClient *client, const char *topicName, messageHandler mes
     }
 
     return SUCCESS;
+}
+
+void mqtt_yield(MQTTClient *client, int timeout_ms)
+{
+    // MQTT Client auf eingehende Nachrichten prüfen
+    int rc = MQTTYield(client, timeout_ms);
+    if (rc != SUCCESS)
+    {
+        SEGGER_SYSVIEW_PrintfHost("MQTT Yield failed with code: %d", rc);
+    }
 }

@@ -68,16 +68,34 @@ void init_mic_semaphore(void);
 void init_audio_semaphore(void);
 
 /**
+ * @brief Initializes the semaphore for sending audio data.
+ */
+void init_send_semaphore(void);
+
+/**
  * @brief Reads and processes microphone data (DFSDM, DMA, PCM).
  */
 void mic_read();
 
 /**
+ * @brief task to send audio peak values to MQTT.
+ */
+void send_audio_peak();
+
+/**
  * @brief Checks if the audio threshold has been exceeded.
  */
 void audio_threshold_check();
+
+/**
+ * @brief Callback function for changing the audio threshold via MQTT.
+ */
 void change_audio_threshold(MessageData* data);
-void send_threshold_to_mqtt(MessageData* data) ;
+
+/**
+ * @brief Sends the current audio threshold to MQTT.
+ */
+void send_threshold_to_mqtt(MessageData* data);
 
 
 #endif //RTOS_MIC_H
