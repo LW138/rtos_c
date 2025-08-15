@@ -32,6 +32,7 @@
 /* USER CODE BEGIN TD */
 extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
+extern unsigned long MilliTimer;
 /* USER CODE END TD */
 
 /* Private define ------------------------------------------------------------*/
@@ -263,6 +264,8 @@ void PendSV_Handler(void)
 void SysTick_Handler(void)
 {
     HAL_IncTick();
+
+    MilliTimer++; // Increment the millisecond timer
 
     // Process non-blocking delay timers; if any task was woken, reschedule
     if (delay_tick()) {

@@ -23,31 +23,34 @@ int string_to_ip4(const char *ip_str, uint8_t ip[4]) {
 	return 0;
 }
 
-void TimerInit(Timer *T) {
-	T->xTicksToWait = 0;
-	T->xTicksStartTime = 0;
+unsigned long MilliTimer;
+
+char TimerIsExpired(Timer* timer) {
+	long left = timer->end_time - MilliTimer;
+	return (left < 0);
 }
 
-char TimerIsExpired(Timer *T) {
-	uint32_t now = HAL_GetTick();
-	uint32_t elapsed = now - T->xTicksStartTime;
-	return (elapsed >= T->xTicksToWait) ? 1 : 0;
+
+void TimerCountdownMS(Timer* timer, unsigned int timeout) {
+	timer->end_time = MilliTimer + timeout;
 }
 
-void TimerCountdownMS(Timer *T, unsigned int timeout) {
-	T->xTicksToWait = timeout;
-	T->xTicksStartTime = HAL_GetTick();
+
+void TimerCountdown(Timer* timer, unsigned int timeout) {
+	timer->end_time = MilliTimer + (timeout * 1000);
 }
 
-void TimerCountdown(Timer *T, unsigned int timeout) {
-	TimerCountdownMS(T, timeout * 1000);
+
+int TimerLeftMS(Timer* timer) {
+	long left = timer->end_time - MilliTimer;
+	return (left < 0) ? 0 : left;
 }
 
-int TimerLeftMS(Timer *T) {
-	uint32_t now = HAL_GetTick();
-	uint32_t elapsed = now - T->xTicksStartTime;
-	return (elapsed >= T->xTicksToWait) ? 0 : (int)(T->xTicksToWait - elapsed);
+
+void TimerInit(Timer* timer) {
+	timer->end_time = 0;
 }
+
 
 
 int read(Network* n, unsigned char* buffer, int len, int timeout_ms) {

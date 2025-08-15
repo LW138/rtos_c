@@ -44,6 +44,11 @@ extern Mutex_t shared_mutex;
 extern Semaphore_t button_sem;
 extern uint8_t message_queue_buffer[10 * sizeof(uint32_t)];
 
+MessageQueue_t audio_queue;
+uint8_t audio_queue_buffer[10 * sizeof(uint32_t)];
+MessageQueue_t send_queue;
+uint8_t send_queue_buffer[10 * sizeof(uint32_t)];
+
 QSPI_HandleTypeDef hqspi;
 MQTTClient client;
 
@@ -75,6 +80,16 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
     }
 }
 
+void mqtt_yield_task()
+{
+    while (1)
+    {
+        // MQTT Client yield to process incoming messages
+        mqtt_yield(&client, 100);
+        scheduler_tick();
+    }
+}
+
 
 /**
   * @brief  The application entry point.
@@ -93,6 +108,12 @@ int main(void)
   SEGGER_SYSVIEW_Conf();
   SEGGER_SYSVIEW_Start();
 
+  init_mic_semaphore();
+  init_audio_semaphore();
+  init_send_semaphore();
+  create_message_queue(&audio_queue, "AudioQueue", audio_queue_buffer, 10, sizeof(uint32_t));
+  create_message_queue(&send_queue, "AudioQueue", send_queue_buffer, 10, sizeof(uint32_t));
+
   //WiFi_ConnectAndTest();
   if (mqtt_init(&client) != 1)
   {
@@ -106,17 +127,11 @@ int main(void)
   mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/set/treshold", change_audio_threshold);
   mqtt_subscribe(&client, "/ezse/sensor/mp34dt01/get/treshold", send_threshold_to_mqtt);
 
-  init_mic_semaphore();
-  init_audio_semaphore();
-  create_message_queue(&message_queue, "AudioQueue", message_queue_buffer, 10, sizeof(uint32_t));
-
   // configure used peripherals
   __HAL_DMA_ENABLE_IT(&hdma_dfsdm1_flt0, DMA_IT_HT | DMA_IT_TC);
   init_audio();
   init_pendsv();
   init_sys_tick_timer();
-
-//
 
   // normal mode
   init_tasks();
@@ -125,12 +140,12 @@ int main(void)
   // message queue test
   //init_message_queue_test();
 
-  if (WIFI_STATUS_OK == WiFi_ConnectAndTest()){
-      SEGGER_SYSVIEW_PrintfHost("WiFi connection successful");
-      if (WIFI_STATUS_OK == WiFi_TestConnection()){
-          SEGGER_SYSVIEW_PrintfHost("WiFi up and running");
-      }
-  };
+  // if (WIFI_STATUS_OK == WiFi_ConnectAndTest()){
+  //     SEGGER_SYSVIEW_PrintfHost("WiFi connection successful");
+  //     if (WIFI_STATUS_OK == WiFi_TestConnection()){
+  //         SEGGER_SYSVIEW_PrintfHost("WiFi up and running");
+  //     }
+  // };
 
 
 

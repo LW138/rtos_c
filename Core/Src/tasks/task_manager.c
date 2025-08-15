@@ -2,6 +2,8 @@
 // Created by niki0 on 06.05.2025.
 //
 #include "tasks/task_manager.h"
+
+#include "main.h"
 #include "tasks/task.h"
 #include "SEGGER_SYSVIEW.h"
 #include "audio/mic.h"
@@ -36,7 +38,14 @@ void init_tasks(void) {
     change_task_state(&task_list[0], TASK_READY, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
-    task_create(&task_list[1], audio_threshold_check, 2, 3, 200, NULL);
+    task_create(&task_list[1], audio_threshold_check, 2, 2, 200, NULL);
     change_task_state(&task_list[1], TASK_READY, NO_BLOCKING); // Set second task to ready state
 
+    task_create(&task_list[2], send_audio_peak, 3, 2, 200, NULL);
+    change_task_state(&task_list[2], TASK_READY, NO_BLOCKING);
+
+    // create the third task
+    task_create(&task_list[3], mqtt_yield_task, 4, 4, 200, NULL);
+    //change_task_state(&task_list[3], TASK_READY, NO_BLOCKING); // Set third task to ready state
+    SEGGER_SYSVIEW_PrintfHost("Tasks initialized successfully");
 }

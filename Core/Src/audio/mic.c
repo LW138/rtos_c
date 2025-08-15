@@ -16,7 +16,8 @@
 
 // DFSDM handles for microphone
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
-extern MessageQueue_t message_queue;
+extern MessageQueue_t audio_queue;
+extern MessageQueue_t send_queue;
 extern MQTTClient client;
 
 #define DFSDM_FRAME 256
@@ -28,6 +29,7 @@ int threshold = 750;
 
 Semaphore_t mic_sem;
 Semaphore_t audio_sem;
+Semaphore_t send_sem;
 
 static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
 {
@@ -49,7 +51,7 @@ static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
     // Glätten (alpha = 0.9)
     rms_smooth = (rms_smooth * 9 + r) / 10;
 
-    AUDIO_LOGF("RMS: %U calculated from Mic Input Buffer", (unsigned long)rms_smooth);
+    SEGGER_SYSVIEW_PrintfHost("RMS: %lu", (unsigned long)rms_smooth);
     return rms_smooth;
 }
 
@@ -97,13 +99,18 @@ void init_audio_semaphore(void) {
     take_semaphore(&audio_sem);
 }
 
+void init_send_semaphore(void) {
+    create_semaphore(&send_sem);
+    take_semaphore(&send_sem);
+}
+
 void mic_read()
 {
     while (1) {
         Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&mic_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED) {
-            AUDIO_LOGF("DFSM Buffer is full, start processing!");
+            SEGGER_SYSVIEW_PrintfHost("buffer full\r\n");
 
             for (size_t i = 0; i < DFSDM_FRAME; i++) {
                 int16_t s = sat16_shift(dfsdm_buf[i]);   // >>8 skaliert
@@ -113,10 +120,12 @@ void mic_read()
             uint32_t rms = 0;
             rms = calc_rms_and_print(&pcm_buf[0], DFSDM_FRAME);
 
-            if (send_to_message_queue(&message_queue, &rms, sizeof(rms)) == 0) {
+            if (send_to_message_queue(&audio_queue, &rms, sizeof(rms)) == 0) {
+                //SEGGER_SYSVIEW_PrintfHost("Producer gesendet");
                 release_semaphore(&audio_sem);
             } else {
-                AUDIO_LOGF("Failed to send new RMS value, MQ is full!");
+                SEGGER_SYSVIEW_PrintfHost("Producer Queue voll, konnte nicht senden\n");
+                release_semaphore(&audio_sem);
             }
             take_semaphore(&mic_sem);
             scheduler_tick();
@@ -134,20 +143,19 @@ void audio_threshold_check() {
 
         if (status == SEMAPHORE_ACCESS_GRANTED)
         {
-            if (receive_from_message_queue(&message_queue, &value, sizeof(value)) == 0) {
+            //SEGGER_SYSVIEW_PrintfHost("Audio Threshold");
+            if (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
                 //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
                 if (value > threshold)
                 {
                     SEGGER_SYSVIEW_PrintfHost("Audio Threshold ueberschritten: %d\n", value);
-                    char msg[12];
-                    int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
-                    mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
+                    release_semaphore(&send_sem);
                 } else
                 {
-                    AUDIO_LOGF("Auido Peak not reached");
+                    SEGGER_SYSVIEW_PrintfHost("Audio Threshold nicht ueberschritten: %d\n", value);
                 }
             } else {
-                AUDIO_LOGF("Audio Peak Detection: Message Queue does not contain new values");
+                //SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
             }
             take_semaphore(&audio_sem);
             scheduler_tick();
@@ -157,6 +165,32 @@ void audio_threshold_check() {
         }
 
     }
+}
+
+void send_audio_peak()
+{
+    uint32_t value = 0;
+    while (1)
+    {
+        Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&send_sem, current_task);
+
+        if (status == SEMAPHORE_ACCESS_GRANTED)
+        {
+            if (receive_from_message_queue(&send_queue, &value, sizeof(value)) == 0) {
+                char msg[12];
+                int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
+                mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
+            }
+            take_semaphore(&send_sem);
+            scheduler_tick();
+        } else
+        {
+            scheduler_tick();
+        }
+
+    }
+
+
 }
 
 int convertToInt(const char *input, int *outValue) {

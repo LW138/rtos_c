@@ -9,8 +9,8 @@
 typedef struct Timer Timer;
 
 struct Timer {
-    uint32_t xTicksToWait;
-    uint32_t xTicksStartTime;
+    unsigned long systick_period;
+    unsigned long end_time;
 };
 
 void TimerInit(Timer *T);
