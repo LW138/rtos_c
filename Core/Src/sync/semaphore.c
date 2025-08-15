@@ -38,8 +38,8 @@ void delete_semaphore(Semaphore_t* sem) {
     __enable_irq();
 }
 
-Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* requesting_task) {
-    SEMAPHORE_LOGF("Task %u requests blocking acquire for semaphore", (unsigned int) requesting_task->task_id);
+Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_sctTCB_t* requesting_task) {
+    SEMAPHORE_LOGF("Task %u requests blocking acquire for semaphore", (unsigned int) requesting_task->u8TaskId);
     __disable_irq();
 
     if (sem->status == SEMAPHORE_DELETED) {
@@ -49,7 +49,7 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* req
     }
 
     if (sem->status == SEMAPHORE_AVAILABLE) {
-        SEMAPHORE_LOGF("Semaphore available - granted to task %u", (unsigned int) requesting_task->task_id);
+        SEMAPHORE_LOGF("Semaphore available - granted to task %u", (unsigned int) requesting_task->u8TaskId);
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     }
@@ -58,8 +58,8 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* req
     while (current_task != NULL) {
         if (current_task->task == requesting_task) {
             __enable_irq();
-            change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_SEMAPHORE_WAITING);
-            //requesting_task->state = TASK_BLOCKED;
+            change_task_state(requesting_task, TaskState_Blocked, BLOCK_FOR_SEMAPHORE_WAITING);
+            //requesting_task->state = TaskState_Blocked;
             return SEMAPHORE_WAITING;
         }
         current_task = current_task->next;
@@ -79,7 +79,7 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* req
         Semaphore_WaitingTask_t* current = sem->waiting_task;
         Semaphore_WaitingTask_t* previous = NULL;
 
-        while (current != NULL && current->task->priority <= requesting_task->priority) {
+        while (current != NULL && current->task->u8TaskPrio <= requesting_task->u8TaskPrio) {
             previous = current;
             current = current->next;
         }
@@ -92,15 +92,15 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* req
             previous->next = new_waiting_task;
         }
     }
-    change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_SEMAPHORE_WAITING);
-   // requesting_task->state = TASK_BLOCKED;
+    change_task_state(requesting_task, TaskState_Blocked, BLOCK_FOR_SEMAPHORE_WAITING);
+   // requesting_task->state = TaskState_Blocked;
 
     __enable_irq();
     return SEMAPHORE_WAITING;
 }
 
-Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t* requesting_task) {
-    SEMAPHORE_LOGF("Task %u requests non-blocking acquire for semaphore", (unsigned int) requesting_task->task_id);
+Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_sctTCB_t* requesting_task) {
+    SEMAPHORE_LOGF("Task %u requests non-blocking acquire for semaphore", (unsigned int) requesting_task->u8TaskId);
     __disable_irq();
 
     if (sem->status == SEMAPHORE_DELETED) {
@@ -110,7 +110,7 @@ Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t*
     }
 
     if (sem->status == SEMAPHORE_AVAILABLE) {
-        SEMAPHORE_LOGF("Non-blocking acquire granted to task %u", (unsigned int) requesting_task->task_id);
+        SEMAPHORE_LOGF("Non-blocking acquire granted to task %u", (unsigned int) requesting_task->u8TaskId);
         __enable_irq();
         return SEMAPHORE_ACCESS_GRANTED;
     }
@@ -138,7 +138,7 @@ Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t*
         Semaphore_WaitingTask_t* current = sem->waiting_task;
         Semaphore_WaitingTask_t* previous = NULL;
 
-        while (current != NULL && current->task->priority <= requesting_task->priority) {
+        while (current != NULL && current->task->u8TaskPrio <= requesting_task->u8TaskPrio) {
             previous = current;
             current = current->next;
         }
@@ -180,9 +180,9 @@ Semaphore_AccessStatus_t release_semaphore(Semaphore_t* sem) {
     if (sem->waiting_task != NULL) {
         // Ersten wartenden Task freigeben
         Semaphore_WaitingTask_t* waking_task = sem->waiting_task;
-        SEMAPHORE_LOGF("Waking task %u", (unsigned int) waking_task->task->task_id);
+        SEMAPHORE_LOGF("Waking task %u", (unsigned int) waking_task->task->u8TaskId);
         sem->waiting_task = waking_task->next;
-        change_task_state(waking_task->task, TASK_READY, NO_BLOCKING);
+        change_task_state(waking_task->task, TaskState_Ready, NO_BLOCKING);
         free(waking_task);
         sem->status = SEMAPHORE_AVAILABLE;
         __enable_irq();
@@ -202,7 +202,7 @@ void flush_semaphore(Semaphore_t* sem) {
     Semaphore_WaitingTask_t* current = sem->waiting_task;
     while (current != NULL) {
         Semaphore_WaitingTask_t* next = current->next;
-        change_task_state(current->task, TASK_READY, NO_BLOCKING);
+        change_task_state(current->task, TaskState_Ready, NO_BLOCKING);
         free(current);
         current = next;
     }
@@ -224,7 +224,7 @@ void info_semaphore(Semaphore_t* sem) {
         printf("None\n");
     } else {
         while (current != NULL) {
-            printf("Task %d (Prio %d) ", current->task->task_id, current->task->priority);
+            printf("Task %d (Prio %d) ", current->task->u8TaskId, current->task->u8TaskPrio);
             current = current->next;
             if (current != NULL) {
                 printf("-> ");

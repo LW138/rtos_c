@@ -21,8 +21,8 @@ void create_mutex(Mutex_t* mutex) {
     mutex->waiting_task = NULL; // no tasks waiting initially
 }
 
-Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
-    MUTEX_LOGF("Task %u requests blocking lock", (unsigned int) requesting_task->task_id);
+Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task) {
+    MUTEX_LOGF("Task %u requests blocking lock", (unsigned int) requesting_task->u8TaskId);
     //disable interrupts to ensure atomic access to the mutex
     __disable_irq();
 
@@ -35,7 +35,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
 
     // 2. If the mutex is available, lock it
     if (mutex->status == MUTEX_AVAILABLE) {
-        MUTEX_LOGF("Mutex available, Locked by task %u", (unsigned int) requesting_task->task_id);
+        MUTEX_LOGF("Mutex available, Locked by task %u", (unsigned int) requesting_task->u8TaskId);
         mutex->status = MUTEX_LOCKED;
         MUTEX_MARK(MUTEX_LOCKED_MARKER );
 
@@ -45,7 +45,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     }
 
     // 3. Check if the same task is trying to lock the mutex it already owns
-    if (mutex->owner->task_id == requesting_task->task_id) {
+    if (mutex->owner->u8TaskId == requesting_task->u8TaskId) {
         __enable_irq();
         MUTEX_LOGF("Mutex request requested by owning task");
         return MUTEX_ACCESS_GRANTED; // Already owns it
@@ -64,7 +64,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     if (current_waiting_task != NULL) {
         __enable_irq();
         MUTEX_LOGF("Mutex request requested by already waiting task");
-        change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_MUTEX_WAITING); // set the task state to blocked
+        change_task_state(requesting_task, TaskState_Blocked, BLOCK_FOR_MUTEX_WAITING); // set the task state to blocked
         return MUTEX_WAITING; // Task is already waiting for the mutex
     }
 
@@ -83,14 +83,14 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
 
     // If there are no waiting tasks, create a new waiting task
     if (mutex->waiting_task == NULL) {
-        MUTEX_LOGF("Mutex waiting task list was empty, adding new task %u", (unsigned int) requesting_task->task_id);
+        MUTEX_LOGF("Mutex waiting task list was empty, adding new task %u", (unsigned int) requesting_task->u8TaskId);
         mutex->waiting_task = new_waiting_task;
     } else {
         // find the correct position to insert the new waiting task based on priority (higher priority value means lower priority)
         Mutex_WaitingTask_t* current = mutex->waiting_task;
         Mutex_WaitingTask_t* previous = NULL;
 
-        while (current != NULL && current->task->priority <= requesting_task->priority) {
+        while (current != NULL && current->task->u8TaskPrio <= requesting_task->u8TaskPrio) {
             previous = current;
             current = current->next;
         }
@@ -107,16 +107,16 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
     }
 
     // block the task until the mutex is available
-    MUTEX_LOGF("Mutex request requested by task %u, block the task until mutex is available again", (unsigned int) requesting_task->task_id);
-    change_task_state(requesting_task, TASK_BLOCKED, BLOCK_FOR_MUTEX_WAITING);
-    //requesting_task->state = TASK_BLOCKED;
+    MUTEX_LOGF("Mutex request requested by task %u, block the task until mutex is available again", (unsigned int) requesting_task->u8TaskId);
+    change_task_state(requesting_task, TaskState_Blocked, BLOCK_FOR_MUTEX_WAITING);
+    //requesting_task->state = TaskState_Blocked;
 
     __enable_irq();
     return MUTEX_WAITING;
 }
 
-Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
-    MUTEX_LOGF("Task %u requests unlock", (unsigned int) requesting_task->task_id);
+Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task) {
+    MUTEX_LOGF("Task %u requests unlock", (unsigned int) requesting_task->u8TaskId);
     __disable_irq();
 
     // 1. check if the mutex is already deleted
@@ -133,7 +133,7 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
     }
 
     // 2. check if the requesting task is the owner of the mutex
-    if (mutex->owner->task_id != requesting_task->task_id) {
+    if (mutex->owner->u8TaskId != requesting_task->u8TaskId) {
         MUTEX_LOGF("Unlock denied - not owner");
         __enable_irq();
         return MUTEX_ACCESS_DENIED; // access denied, only the owner can unlock the mutex
@@ -142,9 +142,9 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
     // 3. If there are tasks waiting for the mutex, wake up the first task in the waiting queue
     if (mutex->waiting_task != NULL) {
         Mutex_WaitingTask_t* waking_task = mutex->waiting_task;
-        MUTEX_LOGF("Waking task %u", (unsigned int) waking_task->task->task_id);
+        MUTEX_LOGF("Waking task %u", (unsigned int) waking_task->task->u8TaskId);
         mutex->waiting_task = waking_task->next; // remove the first task from the waiting queue
-        change_task_state(waking_task->task, TASK_READY, NO_BLOCKING); // set the waking task state to ready
+        change_task_state(waking_task->task, TaskState_Ready, NO_BLOCKING); // set the waking task state to ready
         mutex->owner = waking_task->task; // set the owner to the waking task
         __enable_irq();
         free(waking_task); // free the memory of the waking task
@@ -159,8 +159,8 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
     return MUTEX_UNLOCKED; // access granted, mutex unlocked successfully
 }
 
-Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
-    MUTEX_LOGF("Task %u requests non-blocking lock", (unsigned int) requesting_task->task_id);
+Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task) {
+    MUTEX_LOGF("Task %u requests non-blocking lock", (unsigned int) requesting_task->u8TaskId);
     //disable interrupts to ensure atomic access to the mutex
     __disable_irq();
 
@@ -173,7 +173,7 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
 
     // 2. If the mutex is available, lock it
     if (mutex->status == MUTEX_AVAILABLE) {
-        MUTEX_LOGF("Non-blocking lock granted to task %u", (unsigned int) requesting_task->task_id);
+        MUTEX_LOGF("Non-blocking lock granted to task %u", (unsigned int) requesting_task->u8TaskId);
         MUTEX_MARK(MUTEX_LOCKED_MARKER );
 
         mutex->status = MUTEX_LOCKED;
@@ -183,7 +183,7 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
     }
     
     // 3. Check if the same task is trying to lock the mutex it already owns
-    if (mutex->owner->task_id == requesting_task->task_id) {
+    if (mutex->owner->u8TaskId == requesting_task->u8TaskId) {
         MUTEX_LOGF("Non-blocking lock - already owner");
         __enable_irq();
         return MUTEX_ACCESS_GRANTED; // Already owns it
@@ -225,7 +225,7 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
         Mutex_WaitingTask_t* current = mutex->waiting_task;
         Mutex_WaitingTask_t* previous = NULL;
 
-        while (current != NULL && current->task->priority <= requesting_task->priority) {
+        while (current != NULL && current->task->u8TaskPrio <= requesting_task->u8TaskPrio) {
             previous = current;
             current = current->next;
         }
@@ -246,8 +246,8 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
     return MUTEX_WAITING;
 }
 
-Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task) {
-    MUTEX_LOGF("Task %u requests non-blocking unlock", (unsigned int) requesting_task->task_id);
+Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task) {
+    MUTEX_LOGF("Task %u requests non-blocking unlock", (unsigned int) requesting_task->u8TaskId);
     __disable_irq();
 
     // 1. check if the mutex is already deleted
@@ -264,7 +264,7 @@ Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting
     }
 
     // 2. check if the requesting task is the owner of the mutex
-    if (mutex->owner->task_id != requesting_task->task_id) {
+    if (mutex->owner->u8TaskId != requesting_task->u8TaskId) {
         MUTEX_LOGF("Non-blocking unlock denied - not owner");
         __enable_irq();
         return MUTEX_ACCESS_DENIED; // access denied, only the owner can unlock the mutex
@@ -273,7 +273,7 @@ Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting
     // 3. If there are tasks waiting for the mutex, wake up the first task in the waiting queue
     if (mutex->waiting_task != NULL) {
         Mutex_WaitingTask_t* waking_task = mutex->waiting_task;
-        MUTEX_LOGF("Non-blocking unlock - waking task %u", (unsigned int) waking_task->task->task_id);
+        MUTEX_LOGF("Non-blocking unlock - waking task %u", (unsigned int) waking_task->task->u8TaskId);
         mutex->waiting_task = waking_task->next; // remove the first task from the waiting queue
         mutex->owner = waking_task->task; // set the owner to the waking task
         __enable_irq();
@@ -303,8 +303,8 @@ void info_mutex(Mutex_t* mutex) {
     mutex_id = mutex->id;
 
     if (mutex->owner != NULL) {
-        owner_id = mutex->owner->task_id;
-        owner_priority = mutex->owner->priority;
+        owner_id = mutex->owner->u8TaskId;
+        owner_priority = mutex->owner->u8TaskPrio;
     } else {
         owner_id = 0; // No owner
         owner_priority = 0; // No owner
@@ -333,7 +333,7 @@ void info_mutex(Mutex_t* mutex) {
     Mutex_WaitingTask_t* current = mutex->waiting_task;
     while (current != NULL) {
         SEGGER_SYSVIEW_PrintfHost(" -> Waiting Task: Task %u (Prio %u)",
-                                  current->task->task_id, current->task->priority);
+                                  current->task->u8TaskId, current->task->u8TaskPrio);
         current = current->next;
     }
 }

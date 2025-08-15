@@ -12,6 +12,7 @@
 #include "stm32l475xx.h"
 #include "core_cm4.h"
 #include "scheduling/sched.h"
+#include "tasks/task_manager.h"
 #include "tasks/tcb.h"
 #include "SEGGER_SYSVIEW.h"
 
@@ -25,12 +26,12 @@ void context_switch(void) {
 
     if (current_task && current_task != next_task) {
         DISPATCH_LOGF("Context-Switch from task %u (Prio: %u, State: %u) to task %u (Prio: %u, State: %u)",
-                (unsigned int)current_task->task_id,
-                (unsigned int)current_task->priority,
-                (unsigned int)current_task->state,
-                (unsigned int)next_task->task_id,
-                (unsigned int)next_task->priority,
-                (unsigned int)next_task->state
+                (unsigned int)current_task->u8TaskId,
+                (unsigned int)current_task->u8TaskPrio,
+                (unsigned int)current_task->eTaskState,
+                (unsigned int)next_task->u8TaskId,
+                (unsigned int)next_task->u8TaskPrio,
+                (unsigned int)next_task->eTaskState
         );
     }
 
@@ -47,10 +48,10 @@ void init_pendsv(void) {
 
 void trigger_pendsv(void) {
     if (next_task) {
-        uint8_t nid   = next_task->task_id;
-        uint8_t nprio = next_task->priority;
-        uint32_t nsp  = (uint32_t)next_task->task_sp;
-        uint8_t nst   = next_task->state;
+        uint8_t nid   = next_task->u8TaskId;
+        uint8_t nprio = next_task->u8TaskPrio;
+        uint32_t nsp  = next_task->u32TaskSP;
+        uint8_t nst   = next_task->eTaskState;
 
         DISPATCH_LOGF("Activating Task %u (Prio: %u, SP: 0x%08x, State: %u)",
                 (unsigned int)nid,
@@ -59,7 +60,12 @@ void trigger_pendsv(void) {
                 (unsigned int)nst
         );
 
-        SEGGER_SYSVIEW_OnTaskStartExec(next_task->task_id);
+        if(nid == IDLE_TASK_ID) {
+            DISPATCH_LOGF("Switching to idle task");
+        }else{
+            SEGGER_SYSVIEW_OnTaskStartExec(next_task->u8TaskId);
+        }
+
     } else {
         DISPATCH_LOGF("WARNING: next_task is NULL -> dispatching not possible!");
     }

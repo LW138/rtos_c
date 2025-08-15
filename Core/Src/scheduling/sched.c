@@ -21,14 +21,14 @@
 #include "SEGGER_SYSVIEW.h"
 
 bool       is_context_switching = false;  /**< flag, if scheduler active*/
-TCB_t*     current_task;                  /**< pointer to current task */
-TCB_t*     next_task;                     /**< pointer to next selected task */
+TCB_sctTCB_t*     current_task;                  /**< pointer to current task */
+TCB_sctTCB_t*     next_task;                     /**< pointer to next selected task */
 int8_t     current_task_index = -1;       /**< index of current task */
 
 /**
  * @brief  return pointer to the current task control block (TCB) that is selected to be executed.
  */
-TCB_t* get_current_task(void) {
+TCB_sctTCB_t* get_current_task(void) {
     return current_task;
 }
 
@@ -66,16 +66,16 @@ void scheduler_select_next_task(void) {
     SCHED_MARK(SCHED_TASK_SELECTION);
 
     // Remember current task to log if task has changed later
-    TCB_t* old_next_task = next_task;
+    TCB_sctTCB_t* old_next_task = next_task;
 
     uint8_t highest_priority = UINT8_MAX;
 
     /* find task with the highest priority among all tasks in ready or running state*/
     for (int i = 0; i < NUMBER_OF_TASKS; i++) {
-        if (task_list[i].state == TASK_READY || task_list[i].state == TASK_RUNNING) {
-            if (task_list[i].priority < highest_priority) {
-                highest_priority = task_list[i].priority;
-                SCHED_LOGF("Highest priority: %u (Task %u)", highest_priority, task_list[i].task_id);
+        if (task_list[i].eTaskState == TaskState_Ready || task_list[i].eTaskState == TaskState_Running) {
+            if (task_list[i].u8TaskPrio < highest_priority) {
+                highest_priority = task_list[i].u8TaskPrio;
+                SCHED_LOGF("Highest priority: %u (Task %u)", highest_priority, task_list[i].u8TaskId);
             }
         }
     }
@@ -85,13 +85,13 @@ void scheduler_select_next_task(void) {
     bool found = false;
     for (int i = 1; i <= NUMBER_OF_TASKS; i++) {
         int idx = (current_task_index + i) % NUMBER_OF_TASKS;
-        if ((task_list[idx].state == TASK_READY ||
-             task_list[idx].state == TASK_RUNNING) &&
-            task_list[idx].priority == highest_priority) {
+        if ((task_list[idx].eTaskState == TaskState_Ready ||
+             task_list[idx].eTaskState == TaskState_Running) &&
+            task_list[idx].u8TaskPrio == highest_priority) {
             next_task = &task_list[idx];
             current_task_index = idx;
             found = true;
-            SCHED_LOGF("Scheduler selected task %u with priority %u!", next_task->task_id, next_task->priority);
+            SCHED_LOGF("Scheduler selected task %u with priority %u!", next_task->u8TaskId, next_task->u8TaskPrio);
             break;
         }
     }
@@ -105,8 +105,8 @@ void scheduler_select_next_task(void) {
 
     // Log if the next task is different from the old one
     if (old_next_task != next_task) {
-        SCHED_LOGF("Task switch: from %u to %u, start dispatching", old_next_task ? old_next_task->task_id : 0, next_task->task_id);
+        SCHED_LOGF("Task switch: from %u to %u, start dispatching", old_next_task ? old_next_task->u8TaskId : 0, next_task->u8TaskId);
     } else {
-        SCHED_LOGF("Same task remains: %u", next_task->task_id);
+        SCHED_LOGF("Same task remains: %u", next_task->u8TaskId);
     }
 }

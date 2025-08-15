@@ -9,7 +9,10 @@
  */
 
 /** @defgroup MessageQueue Message Queue
- *  @brief Message-Queue for uni-directional communication between tasks
+ *  @brief
+ *
+ *
+ *  Message-Queue for uni-directional communication between tasks
  *  @{
  */
 
@@ -32,7 +35,7 @@
  * @brief  Structure representing a task that is waiting for a message in the queue ordered in a linked list.
  */
 typedef struct message_queue_waiting_task {
-    TCB_t* task; // Pointer to the task that is waiting for the message queue
+    TCB_sctTCB_t* task; // Pointer to the task that is waiting for the message queue
     struct message_queue_waiting_task* next; // Pointer to the next waiting task in the queue
 } MessageQueue_WaitingTask_t;
 

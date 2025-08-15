@@ -33,9 +33,9 @@
 #define SCHED_MARK(ID) do {} while (0)
 #endif
 
-extern TCB_t*   current_task;        /**< Pointer to the current task*/
+extern TCB_sctTCB_t*   current_task;        /**< Pointer to the current task*/
 extern int8_t   current_task_index;  /**< Index of current task in task list */
-extern TCB_t*   next_task;           /**< pointer to the next task */
+extern TCB_sctTCB_t*   next_task;           /**< pointer to the next task */
 
 /**
  * @brief   initialize the scheduler.
@@ -57,7 +57,7 @@ void scheduler_select_next_task(void);
  * @brief   return pointer to the current task control block (TCB) that is selected to be executed.
  * @return  pointer to the current task control block (TCB)
  */
-TCB_t* get_current_task(void);
+TCB_sctTCB_t* get_current_task(void);
 
 #endif // RTOS_SCHED_H
 

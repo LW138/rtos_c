@@ -17,7 +17,7 @@
 #define BINARY_SEMAPHORE_H
 
 #include <stdint.h>
-#include "tasks/task.h"  /**< Für TCB_t */
+#include "tasks/task.h"  /**< Für TCB_sctTCB_t */
 #include "config/conf.h"
 
 // Semaphore Logging Macros
@@ -41,7 +41,7 @@ typedef enum {
  *  @brief Node representing a task waiting for the semaphore.
  */
 typedef struct Semaphore_WaitingTask_t {
-    TCB_t* task;                         /**< Pointer to the waiting task */
+    TCB_sctTCB_t* task;                         /**< Pointer to the waiting task */
     struct Semaphore_WaitingTask_t* next; /**< Next waiting task in queue */
 } Semaphore_WaitingTask_t;
 
@@ -89,7 +89,7 @@ void delete_semaphore(Semaphore_t* sem);
  * @param[in]     requesting_task Pointer to the task requesting the semaphore.
  * @return  Semaphore_AccessStatus_t Result of the acquire operation.
  */
-Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* requesting_task);
+Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_sctTCB_t* requesting_task);
 
 /**
  * @brief   Attempts to acquire a semaphore without blocking.
@@ -97,7 +97,7 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_t* req
  * @param[in]     requesting_task Pointer to the task requesting the semaphore.
  * @return  Semaphore_AccessStatus_t Result of the acquire operation.
  */
-Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_t* requesting_task);
+Semaphore_AccessStatus_t acquire_semaphore_non_blocking(Semaphore_t* sem, TCB_sctTCB_t* requesting_task);
 
 /**
  * @brief   Releases a semaphore, potentially waking a waiting task.

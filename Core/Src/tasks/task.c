@@ -10,47 +10,44 @@
 
 // local includes
 #include "tasks/task.h"
+#include "tasks/task_manager.h"
 #include "scheduling/sched.h"
 #include "SEGGER_SYSVIEW.h"
 
 
-void task_create(TCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, uint32_t time_slice, void* args) {
+void task_create(TCB_sctTCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, void* args) {
     // create a new task control block
-    //TCB_t* task = (TCB_t*)malloc(sizeof(TCB_t));
-    memset(task, 0, sizeof(TCB_t)); // initialize the task control block to zero
+    //TCB_sctTCB_t* task = (TCB_sctTCB_t*)malloc(sizeof(TCB_sctTCB_t));
+    memset(task, 0, sizeof(TCB_sctTCB_t)); // initialize the task control block to zero
 
-    // set fixed values for task_id and priority as well as the task function and initial state
-    task->task_id = task_id;
-    task->priority = priority;
-    task->time_slice = time_slice;
-    task->state = TASK_CREATED;
+    // set fixed values for u8TaskId and priority as well as the task function and initial state
+    task->u8TaskId = task_id;
+    task->u8TaskPrio = priority;
+    task->eTaskState = TaskState_Created;
 
     // Initialize the stack of the task
     init_stack(task, task_func, NULL);
 
     // log the creation of the task to SEGGER SystemView
     char task_name[20];
-    if (task_id == 0){
-        snprintf(task_name, sizeof(task_name), "Idle", task->task_id);
-    }else{
-        snprintf(task_name, sizeof(task_name), "Task %d", task->task_id);
+    if (task_id != IDLE_TASK_ID){
+        snprintf(task_name, sizeof(task_name), "Task %d", task->u8TaskId);
+        SEGGER_SYSVIEW_OnTaskCreate(task_id);
+        SEGGER_SYSVIEW_TASKINFO Info = {
+                .TaskID     = task_id,
+                .sName      = task_name,
+                .Prio       = task->u8TaskPrio,
+                .StackBase  = task->u32TaskSP,   // or wherever your stack starts
+        };
+        SEGGER_SYSVIEW_SendTaskInfo(&Info);
     }
 
-
-    SEGGER_SYSVIEW_OnTaskCreate(task_id);
-    SEGGER_SYSVIEW_TASKINFO Info = {
-            .TaskID     = task_id,
-            .sName      = task_name,
-            .Prio       = task->priority,
-            .StackBase  = (U32)task->task_sp,   // or wherever your stack starts
-    };
-    SEGGER_SYSVIEW_SendTaskInfo(&Info);
 }
 
 
-void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
+void init_stack(TCB_sctTCB_t* task, void (*task_func)(void*), void* args){
     // set the stack pointer to the end of the array because the stack grows downwards
-    uint32_t* sp = &task->stack[TCB_TASK_STACK_SIZE - 1];
+    uint32_t* sp = &task->au32TaskStack[TCB_TASK_STACK_SIZE - 1];
 
     // create an initial stack frame for the first context switch
     *(--sp) = 0x01000000;               // PSR reset value
@@ -72,35 +69,35 @@ void init_stack(TCB_t* task, void (*task_func)(void*), void* args){
     *(--sp) = 0x05050505;
     *(--sp) = 0x04040404;
 
-    task->task_sp = sp;
+    task->u32TaskSP = (uint32_t) sp;
 }
 
-void change_task_state(TCB_t* task, TCB_TaskState_t new_state, int block_reason) {
+void change_task_state(TCB_sctTCB_t* task, TCB_eTastStates_t new_state, int block_reason) {
     if (task == NULL) {
         SEGGER_SYSVIEW_PrintfHost("Error: Task pointer is NULL\r\n");
         return;
     }
+    // Interner Status wird zuletzt aktualisiert
+    task->eTaskState = new_state;
 
     // Notify SystemView of state transitions
     switch (new_state) {
-        case TASK_BLOCKED:
+        case TaskState_Blocked:
             // Notify SystemView that the task is now blocked
-            SEGGER_SYSVIEW_OnTaskStopReady(task->task_id, block_reason);
+            SEGGER_SYSVIEW_OnTaskStopReady(task->u8TaskId, block_reason);
             scheduler_tick();
             break;
-        case TASK_READY:
+        case TaskState_Ready:
             // Task wird ready, SystemView benachrichtigen
-            SEGGER_SYSVIEW_OnTaskStartReady(task->task_id);
+            SEGGER_SYSVIEW_OnTaskStartReady(task->u8TaskId);
             break;
-        case TASK_DELETED:
+        case TaskState_Deleted:
             // Notify SystemView that the task is being deleted
-            SEGGER_SYSVIEW_OnTaskTerminate(task->task_id);
+            SEGGER_SYSVIEW_OnTaskTerminate(task->u8TaskId);
             break;
-
         default:
             break;
     }
 
-    // Interner Status wird zuletzt aktualisiert
-    task->state = new_state;
+
 }

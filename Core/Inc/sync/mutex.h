@@ -61,7 +61,7 @@ typedef enum{
  * @brief Structure representing a task waiting for a mutex.
  */
 typedef struct Mutex_WaitingTask {
-    TCB_t* task; /**< Pointer to the task that is waiting for the mutex */
+    TCB_sctTCB_t* task; /**< Pointer to the task that is waiting for the mutex */
     struct Mutex_WaitingTask* next; /**< Pointer to the next task in the waiting queue */
 } Mutex_WaitingTask_t;
 
@@ -78,7 +78,7 @@ typedef struct Mutex_WaitingTask {
 typedef struct{
     uint8_t id; /**< Unique identifier for the mutex */
     Mutex_Status_t status; /**< Current status of the mutex */
-    TCB_t* owner; /**< Pointer to the task that owns the mutex */
+    TCB_sctTCB_t* owner; /**< Pointer to the task that owns the mutex */
     Mutex_WaitingTask_t* waiting_task; /**< Pointer to the task that is waiting for the mutex */
     uint8_t original_priority; /**< Original priority of the mutex owner (for priority inheritance) */
 } Mutex_t;
@@ -95,7 +95,7 @@ void create_mutex(Mutex_t* mutex);
  * @param[in]     requesting_task  Pointer to the task requesting the lock.
  * @return  Mutex_AccessStatus_t    Result of the lock operation.
  */
-Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task);
+Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task);
 
 /**
  * @brief   Unlocks a mutex, potentially waking a waiting task.
@@ -103,7 +103,7 @@ Mutex_AccessStatus_t lock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task)
  * @param[in]     requesting_task  Pointer to the task releasing the lock.
  * @return  Mutex_AccessStatus_t    Result of the unlock operation.
  */
-Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_task);
+Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task);
 
 /**
  * @brief   Attempts to lock a mutex without blocking.
@@ -111,7 +111,7 @@ Mutex_AccessStatus_t unlock_mutex_blocking(Mutex_t* mutex, TCB_t* requesting_tas
  * @param[in]     requesting_task  Pointer to the task requesting the lock.
  * @return  Mutex_AccessStatus_t    Result of the lock operation.
  */
-Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task);
+Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task);
 
 /**
  * @brief   Attempts to unlock a mutex without blocking.
@@ -119,7 +119,7 @@ Mutex_AccessStatus_t lock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_t
  * @param[in]     requesting_task  Pointer to the task releasing the lock.
  * @return  Mutex_AccessStatus_t    Result of the unlock operation.
  */
-Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_t* requesting_task);
+Mutex_AccessStatus_t unlock_mutex_non_blocking(Mutex_t* mutex, TCB_sctTCB_t* requesting_task);
 
 /**
  * @brief   Outputs information about the mutex state (for debugging).

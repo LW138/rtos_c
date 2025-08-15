@@ -26,12 +26,17 @@
 #include "scheduling/sched.h"
 #include "scheduling/dispatcher.h"
 #include "sync/delay.h"
+#include "config/conf.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
 extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
+
+enum { TCB_OFF_SP = offsetof(TCB_sctTCB_t, u32TaskSP) };
+_Static_assert(TCB_OFF_SP < 4096, "Offset zu groß für [rX, #imm12]");
+
 extern unsigned long MilliTimer;
 /* USER CODE END TD */
 
@@ -203,10 +208,14 @@ void PendSV_Handler(void)
         __asm volatile (
                 "ldr r2, =next_task\n" // ldr loads the address of next_task to r2
                 "ldr r2, [r2]\n" // ldr dereferences the pointer to the structure of next_task to r2
-                "ldr r0, [r2, #4]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
+                "ldr r0, [r2, #%c[spoff]]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
 
                 "ldmia r0!, {r4-r11}\n"
                 "msr msp, r0\n"
+
+                :
+                : [spoff] "i" (TCB_OFF_SP)
+                : "r0","r2","memory"
                 );
 
         first_switch = false;
@@ -216,40 +225,55 @@ void PendSV_Handler(void)
                 // save further registers
                 "mrs r0, msp\n" //save msp to r0
                 "stmdb r0!, {r4-r11}\n" // save r4-r11 to the stack (sp of current_task)
+                :
+                :
+                : "r0","memory"
                 );
 
         __asm volatile (
                 //save msp to current_task->task_sp
                 "ldr r1, =current_task\n" // ldr loads the address of the pointer to current_task to r0
                 "ldr r1, [r1]\n" // ldr dereferences the pointer to the structure of current_task to r0
-                "str r0, [r1, #4]\n" // with an offset of 4 (4 byte, including padding, in struct is task_sp) store the current msp in current_task->task_sp
+                "str r0, [r1, #%c[spoff]]\n" // with an offset of 4 (4 byte, including padding, in struct is task_sp) store the current msp in current_task->task_sp
+                :
+                : [spoff] "i" (TCB_OFF_SP)
+                : "r0","r1","memory"
                 );
 
         __asm volatile (
                 // load the next_task->task_sp
                 "ldr r2, =next_task\n" // ldr loads the address of next_task to r2
                 "ldr r2, [r2]\n" // ldr dereferences the pointer to the structure of next_task to r2
-                "ldr r0, [r2, #4]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
+                "ldr r0, [r2, #%c[spoff]]\n" // load the task_sp of next_task (address in r2 offset 4) into r0
+                :
+                : [spoff] "i" (TCB_OFF_SP)
+                : "r0","r2","memory"
                 );
 
         __asm volatile (
                 // set register to next_task stack values and msp to next_task->task_sp
                 "ldmia r0!, {r4-r11}\n" // load r4-r11 from the stack (sp of next_task)
+                :
+                :
+                : "r0","memory"
                 );
 
         __asm volatile(
                 "msr msp, r0\n" // set msp to the value of next_task->task_sp
+                :
+                :
+                : "r0","memory"
                 );
 
-      if (current_task->state == TASK_RUNNING)
+      if (current_task->eTaskState == TaskState_Running)
       {
-        current_task->state = TASK_READY;
+        current_task->eTaskState = TaskState_Ready;
       }
     }
 
 
     current_task = next_task;
-    current_task->state = TASK_RUNNING;
+    current_task->eTaskState = TaskState_Running;
 
     __asm volatile(
             "cpsie f\n" // enable interrupts again
@@ -274,7 +298,7 @@ void SysTick_Handler(void)
     }
 
     ms_ticks++;
-    if (ms_ticks >= current_task->time_slice) {
+    if (ms_ticks >= SCHEDULING_TIME_INTERVAL_IN_MS) {
       ms_ticks = 0;
       scheduler_tick();
     }

@@ -29,18 +29,17 @@ void init_mutex_test(void) {
     create_mutex(&shared_mutex);
 
     // create idle task
-    task_create(&idle_task, idle, 0, 10, 500, NULL);
-    change_task_state(&idle_task, TASK_READY, NO_BLOCKING);
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
 
     // create test tasks with equal priority to concurrently try to access the mutex
-    task_create(&task_list[0], mutex_test1, 1, 2, 200, NULL);
-    change_task_state(&task_list[0], TASK_READY, NO_BLOCKING);
+    task_create(&task_list[0], mutex_test1, 1, 2, NULL);
+    change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING);
 
-    task_create(&task_list[1], mutex_test2, 2, 2, 200, NULL);
-    change_task_state(&task_list[1], TASK_READY, NO_BLOCKING);
+    task_create(&task_list[1], mutex_test2, 2, 2, NULL);
+    change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING);
 
-    task_create(&task_list[2], mutex_test3, 3, 2, 200, NULL);
-    change_task_state(&task_list[2], TASK_READY, NO_BLOCKING);
+    task_create(&task_list[2], mutex_test3, 3, 2, NULL);
+    change_task_state(&task_list[2], TaskState_Ready, NO_BLOCKING);
 }
 
 void mutex_test1(void *args) {

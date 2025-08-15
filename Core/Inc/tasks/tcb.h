@@ -1,54 +1,44 @@
-/**
- * @file    tcb.h
- * @brief   Task Control Block (TCB) definition for RTOS
- * @author  Wagner Luca, Rotter Niklas
- * @date    2025-08-02
- *
- * This module defines the Task Control Block structure and
- * related types used to represent and manage tasks within the RTOS.
+/*
+ * tcb.h
+ *  Task control block
+ *  Created on: Mar 31, 2025
+ *      Author: David
  */
 
-/** @defgroup TCB Task Control Block
- *  @brief    Data structures for task management
- *  @{
- */
-
-#ifndef RTOS_TCB_H
-#define RTOS_TCB_H
+#ifndef DOS_INC_TCB_H_
+#define DOS_INC_TCB_H_
 
 #include <stdint.h>
 
-/**
- * @brief   Stack size allocated to each task (in 32-bit words)
- */
-#define TCB_TASK_STACK_SIZE (256u)
+/// Stack size of a single task
+#define TCB_TASK_STACK_SIZE                 ( 256u )    ///< TODO: Must be adapted if a task requires a lot of stack!
 
-/**
- * @brief   Task state enumeration
- */
-typedef enum {
-    TASK_CREATED,
-    TASK_READY,       /**< Task is ready to run */
-    TASK_RUNNING,     /**< Task is currently running */
-    TASK_BLOCKED,     /**< Task is blocked, waiting for event */
-    TASK_DELETED,
-} TCB_TaskState_t;
+/// Enum for task states
+typedef enum
+{
+    // TODO: For the future
+    TaskState_Created = 0U, ///< [FUTURE] Indicates that a task is created
 
-/**
- * @brief   Task Control Block structure
- *
- * Contains all context and metadata required to manage
- * a task within the RTOS scheduler and dispatcher.
- */
-typedef struct {
-    uint8_t           task_id;      /**< Unique task identifier */
-    uint8_t           priority;     /**< Task priority (lower value = higher priority) */
-    uint32_t*         task_sp;      /**< Current stack pointer */
-    TCB_TaskState_t   state;        /**< Current execution state */
-    uint32_t          time_slice;   /**< Remaining time slice for round-robin */
-    uint32_t          stack[TCB_TASK_STACK_SIZE]; /**< Task stack area */
-} TCB_t;
+    // General task states during normal operation
+    TaskState_Ready,        ///< Indicates that a task is ready and could be selected by the scheduler.
+    TaskState_Running,      ///< Indicates that a task is currently running and using CPU resources.
+    TaskState_Blocked,      ///< Indicates that a task is blocked and still not ready to be selected by scheduler.
 
-#endif // RTOS_TCB_H
+    // TODO: For the future...
+    TaskState_Deleted,      ///< [FUTURE] Indicates that a task was deleted and will never run again.
+    TaskState_MAX_STATE,    ///< Used for validity checks
+} TCB_eTastStates_t;
 
-/** @} */ /* end of TCB group */
+/// Structure for the task control block (TCB)
+typedef struct
+{
+    uint8_t u8TaskId;             ///< Identification of a task
+    uint8_t u8TaskPrio;           ///< priority of the task
+    TCB_eTastStates_t eTaskState; ///< the tasks state
+
+    uint32_t au32TaskStack[TCB_TASK_STACK_SIZE];    ///< Tasks stack. We will push our registers R4-R11 on the stack because PendSV pushes the rest of the registers on the stack too.
+    uint32_t u32TaskSP;                             ///< To store the current stack pointer. As an alternative, we could use an index 'u8IdxSP' which points to the current cell on the stack. The address the corresponds to &au32TaskStack[u8IdxSP]
+} TCB_sctTCB_t;
+
+#endif /* DOS_INC_TCB_H_ */
+

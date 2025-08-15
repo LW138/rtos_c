@@ -25,7 +25,8 @@
 
 // === MQTT Konfiguration ===
 //#define MQTT_BROKER_IP        "192.168.178.10"
-#define MQTT_BROKER_IP        "192.168.189.3"
+//#define MQTT_BROKER_IP        "192.168.189.3"
+#define MQTT_BROKER_IP        "192.168.179.4"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
@@ -63,16 +64,12 @@ int mqtt_init(MQTTClient *client)
         return -1;
     }
 
-    SEGGER_SYSVIEW_PrintfHost("Connected to WiFi network '%s'.", WIFI_SSID);
+    SEGGER_SYSVIEW_PrintfHost("Connected to WiFi network");
 
     // IP-Adresse abfragen und ausgeben
     char ip[16];
     status = WIFI_GetIP_Address(ip, sizeof(ip));
-    if (status == WIFI_STATUS_OK)
-    {
-        SEGGER_SYSVIEW_PrintfHost("Obtained IP address: %s", ip);
-    }
-    else
+    if (status != WIFI_STATUS_OK)
     {
         SEGGER_SYSVIEW_PrintfHost("Failed to get IP address.");
     }
@@ -86,7 +83,7 @@ int mqtt_init(MQTTClient *client)
     // Netzwerkverbindung zum MQTT-Broker herstellen
     if (ConnectNetwork(&network, MQTT_BROKER_IP, MQTT_BROKER_PORT) == 0)
     {
-        SEGGER_SYSVIEW_PrintfHost("Connected to MQTT Broker at %s:%d.", MQTT_BROKER_IP, MQTT_BROKER_PORT);
+        SEGGER_SYSVIEW_PrintfHost("Connected to MQTT Broker");
 
         // MQTT Connect-Optionen setzen
         MQTTPacket_connectData options = MQTTPacket_connectData_initializer;
