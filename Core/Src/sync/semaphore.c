@@ -92,8 +92,9 @@ Semaphore_AccessStatus_t acquire_semaphore_blocking(Semaphore_t* sem, TCB_sctTCB
             previous->next = new_waiting_task;
         }
     }
+
     change_task_state(requesting_task, TaskState_Blocked, BLOCK_FOR_SEMAPHORE_WAITING);
-   // requesting_task->state = TaskState_Blocked;
+
 
     __enable_irq();
     return SEMAPHORE_WAITING;

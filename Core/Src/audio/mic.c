@@ -129,8 +129,6 @@ void mic_read()
             }
             take_semaphore(&mic_sem);
             scheduler_tick();
-        } else {
-            scheduler_tick();
         }
     }
 }
@@ -143,24 +141,17 @@ void audio_threshold_check() {
 
         if (status == SEMAPHORE_ACCESS_GRANTED)
         {
-            //SEGGER_SYSVIEW_PrintfHost("Audio Threshold");
             if (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
-                //SEGGER_SYSVIEW_PrintfHost("Consumer: empfangen %d\n", value);
                 if (value > threshold)
                 {
                     AUDIO_LOGF("Audio Threshold exceeded: %d\n", value);
                     release_semaphore(&send_sem);
                 } else
                 {
-                    AUDIO_LOGF("Audio Threshold not exceeded: %d\n", value);
+                //    AUDIO_LOGF("Audio Threshold not exceeded: %d\n", value);
                 }
-            } else {
-                //SEGGER_SYSVIEW_PrintfHost("Consumer: Keine Nachricht in der Queue\n");
             }
             take_semaphore(&audio_sem);
-            scheduler_tick();
-        } else
-        {
             scheduler_tick();
         }
 
@@ -182,9 +173,6 @@ void send_audio_peak()
                 mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
             }
             take_semaphore(&send_sem);
-            scheduler_tick();
-        } else
-        {
             scheduler_tick();
         }
 
