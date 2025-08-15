@@ -6,7 +6,7 @@
 #define WIFI_SSID         "EZSE_MQTT_PROJECTS"
 #define WIFI_PW           "esze2025"
 
-WIFI_Status_t WiFi_ConnectAndTest(void)
+WIFI_Status_t test_wifi_init(void)
 {
     WIFI_Status_t status;
 
@@ -60,7 +60,7 @@ WIFI_Status_t WiFi_ConnectAndTest(void)
 }
 
 
-WIFI_Status_t WiFi_TestConnection(void)
+WIFI_Status_t test_wifi_connection(void)
 {
     uint8_t thm_ip[4];
     int32_t ping_results[5];  // Array für 5 Ping-Ergebnisse

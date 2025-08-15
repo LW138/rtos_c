@@ -9,6 +9,7 @@
 #include "MQTTClient.h"
 #undef SUCCESS
 
+void wifi_init(void);
 int mqtt_init(MQTTClient *client);
 void mqtt_deinit(MQTTClient *client);
 int mqtt_publish(MQTTClient *client, const char *topicName, const char *payload);

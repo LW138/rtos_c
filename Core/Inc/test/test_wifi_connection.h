@@ -14,6 +14,6 @@
  * and tests the connection by obtaining the IP address.
  * @return WIFI_STATUS_OK if connection was successful, otherwise an error status.
  */
-WIFI_Status_t WiFi_ConnectAndTest(void);
-WIFI_Status_t WiFi_TestConnection(void);
+WIFI_Status_t test_wifi_init(void);
+WIFI_Status_t test_wifi_connection(void);
 #endif //RTOS_TEST_WIFI_CONNECTION_H
