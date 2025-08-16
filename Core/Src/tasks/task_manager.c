@@ -12,8 +12,8 @@ TCB_sctTCB_t idle_task;
 extern MQTTClient client; // MQTT client instance
 void idle(void *args){
     while (1) {
+        HAL_Delay(100); // Sleep for 100ms to reduce CPU usage
         // Idle task does nothing, just waits for context switch
-        mqtt_yield(&client, 100);
     }
 }
 
@@ -22,17 +22,17 @@ void init_tasks(void) {
     // Note: the higher the priority value, the lower the priority of the task
     SEGGER_SYSVIEW_PrintfHost("Initializing tasks");
     //create idle task
-    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
 
     // create the first task
-    task_create(&task_list[0], mic_read, 1, 3, NULL);
+    task_create(&task_list[0], mic_read, 1, 3, "Mic Reader", NULL);
     change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
-    task_create(&task_list[1], audio_threshold_check, 2, 2, NULL);
+    task_create(&task_list[1], audio_threshold_check, 2, 2, "Audio Tres Checker",NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING); // Set second task to ready state
 
-    task_create(&task_list[2], send_audio_peak, 3, 2, NULL);
+    task_create(&task_list[2], send_audio_peak, 3, 2, "MQTT Sender", NULL);
     change_task_state(&task_list[2], TaskState_Ready, NO_BLOCKING);
 
     SEGGER_SYSVIEW_PrintfHost("Tasks initialized successfully");
