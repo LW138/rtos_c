@@ -16,12 +16,19 @@
  * @def MAX_SOFT_TIMERS
  * @brief Maximum number of concurrent soft timers available for non-blocking delays.
  */
-#define MAX_SOFT_TIMERS 8
 
 #include <stdbool.h>
 #include <stdint.h>
 #include "tasks/tcb.h"
+#include "config/conf.h" // For ENABLE_LOGGING_IN_DELAY
 
+#define MAX_SOFT_TIMERS 8
+
+#if ENABLE_LOGGING_IN_DELAY
+#define DELAY_LOGF(fmt, ...) SEGGER_SYSVIEW_PrintfHost("[DELAY]: " fmt, ##__VA_ARGS__)
+#else
+#define DELAY_LOGF(fmt, ...) do {} while (0)
+#endif
 /**
  * @brief Soft timer entry used by the non-blocking delay mechanism.
  *
@@ -31,7 +38,9 @@
 typedef struct {
     bool active;                 /**< True if this timer slot is in use. */
     uint32_t ticks_remaining;    /**< Remaining ticks (typically milliseconds) until expiry. */
-    TCB_sctTCB_t* task;                 /**< Task to wake when the timer expires. */
+    TCB_sctTCB_t* task;         /**< Task to wake when the timer expires. */
+    uint32_t start_ms;          /**< Start time in milliseconds (SysTick time base). */
+    uint32_t req_ms;            /**< Requested duration in milliseconds for this timer. */
 } SoftTimer_t;
 
 /**

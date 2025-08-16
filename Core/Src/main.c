@@ -35,6 +35,7 @@
 #include "test/test_semaphore.h"
 #include "test/test_wifi_connection.h"
 #include "test/test_mqtt.h"
+#include "test/test_delay.h"
 
 extern MessageQueue_t message_queue;
 extern Mutex_t shared_mutex;
@@ -72,7 +73,8 @@ enum {
     SEMAPHORE_TEST,
     MUTEX_TEST,
     WIFI_CONNECTION_TEST,
-    MQTT_TEST
+    MQTT_TEST,
+    DELAY_TEST
 };
 
 
@@ -215,6 +217,10 @@ static void start_system(void) {
             break;
         case MQTT_TEST:
             init_mqtt_test();
+            break;
+        case DELAY_TEST:
+            init_delay_test();
+            init_sched();
             break;
         case NORMAL_MODE:
             init_tasks();

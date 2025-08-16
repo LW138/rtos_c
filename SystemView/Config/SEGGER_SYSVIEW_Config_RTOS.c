@@ -26,6 +26,8 @@ static void _EnableDWT(void) {
 
 
 void SYSVIEW_X_GetSysDesc(void) {
+    SEGGER_SYSVIEW_SendSysDesc("N=RTOS,O=None,D=STM32L4");
+
     SEGGER_SYSVIEW_NameMarker(SCHED_INIT,           "Init Scheduler");
     SEGGER_SYSVIEW_NameMarker(SCHED_TICK,           "Scheduler Tick");
     SEGGER_SYSVIEW_NameMarker(SCHED_TASK_SELECTION, "Task Selection");
@@ -33,7 +35,6 @@ void SYSVIEW_X_GetSysDesc(void) {
     SEGGER_SYSVIEW_NameMarker(MUTEX_LOCKED_MARKER , "Mutex locked");
     SEGGER_SYSVIEW_NameMarker(MUTEX_UNLOCKED_MARKER , "Mutex unlocked");
 
-    SEGGER_SYSVIEW_SendSysDesc("M#1=Init_Phase");
 }
 
 void SEGGER_SYSVIEW_Conf(void) {

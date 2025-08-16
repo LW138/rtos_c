@@ -15,7 +15,7 @@
 #include "SEGGER_SYSVIEW.h"
 
 
-void task_create(TCB_sctTCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, void* args) {
+void task_create(TCB_sctTCB_t* task, void (*task_func)(void*), uint8_t task_id, uint8_t priority, char* task_name, void* args) {
     // create a new task control block
     //TCB_sctTCB_t* task = (TCB_sctTCB_t*)malloc(sizeof(TCB_sctTCB_t));
     memset(task, 0, sizeof(TCB_sctTCB_t)); // initialize the task control block to zero
@@ -29,13 +29,13 @@ void task_create(TCB_sctTCB_t* task, void (*task_func)(void*), uint8_t task_id, 
     init_stack(task, task_func, NULL);
 
     // log the creation of the task to SEGGER SystemView
-    char task_name[20];
     if (task_id != IDLE_TASK_ID){
-        snprintf(task_name, sizeof(task_name), "Task %d", task->u8TaskId);
+        char task_name_with_id[64];
+        snprintf(task_name_with_id, sizeof(task_name_with_id), "%s (ID: %d)", task_name, task_id);
         SEGGER_SYSVIEW_OnTaskCreate(task_id);
         SEGGER_SYSVIEW_TASKINFO Info = {
                 .TaskID     = task_id,
-                .sName      = task_name,
+                .sName      = task_name_with_id,
                 .Prio       = task->u8TaskPrio,
                 .StackBase  = task->u32TaskSP,   // or wherever your stack starts
         };

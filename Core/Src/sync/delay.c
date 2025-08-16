@@ -6,20 +6,34 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-
 #include "scheduling/sched.h"
-#include "SEGGER_SYSVIEW_Conf.h"
 #include "stm32l4xx_hal.h"
 #include "tasks/task.h"
-
+#include "SEGGER_SYSVIEW.h"
 
 SoftTimer_t soft_timers[MAX_SOFT_TIMERS] = {0};
 
 
 void delay_blocking(uint32_t ms) {
-    uint32_t start = HAL_GetTick();
-    while ((HAL_GetTick() - start) < ms) {
+    DELAY_LOGF("Delay Blocking Start: req=%u ms", (unsigned)ms);
+
+    // Zeitstempel vor dem Blockieren erfassen
+    unsigned long t0 = SEGGER_SYSVIEW_GET_TIMESTAMP();
+
+    uint32_t ticks = HAL_GetTick();
+    while ((HAL_GetTick() - ticks) < ms) {
         // Busy wait
+    }
+
+    // Zeitstempel nach dem Blockieren erfassen und verstrichene Zeit berechnen
+    unsigned long t1 = SEGGER_SYSVIEW_GET_TIMESTAMP();
+    unsigned long delta = (unsigned long)(t1 - t0); // wrap-safe in unsigned
+
+    if (SEGGER_SYSVIEW_TIMESTAMP_FREQ) { // Schutz vor Division durch 0 (SystemCoreClock)
+        uint32_t elapsed_ms = (uint32_t)(((uint64_t)delta * 1000ULL) / (uint64_t)SEGGER_SYSVIEW_TIMESTAMP_FREQ);
+        uint32_t drift = elapsed_ms - ms;
+        DELAY_LOGF("Delay Blocking End: elapsed=%u ms (req=%u, drift=%d ms)",
+                   (unsigned)elapsed_ms, (unsigned)ms, (int)drift);
     }
 }
 
@@ -27,10 +41,22 @@ void delay_non_blocking(TCB_sctTCB_t* task, uint32_t ms) {
     for (int i = 0; i < MAX_SOFT_TIMERS; i++) {
         if (!soft_timers[i].active) {
             soft_timers[i].active = true;
-            soft_timers[i].ticks_remaining = ms;
+            soft_timers[i].ticks_remaining = ms;   // Achtung: Einheit vs. Scheduler-Tick prüfen
             soft_timers[i].task = task;
+            soft_timers[i].start_ms = HAL_GetTick();
+            soft_timers[i].req_ms = ms;
+
+            DELAY_LOGF("Delay Non-Blocking Start: task=%u, req=%u ms, start=%u ms",
+                       get_current_task()->u8TaskId,
+                       (unsigned)ms,
+                       (unsigned)soft_timers[i].start_ms);
             change_task_state(task, TaskState_Blocked, BLOCK_FOR_DELAY);
             scheduler_tick();
+            uint32_t elapsed = HAL_GetTick() - soft_timers[i].start_ms;
+            DELAY_LOGF("Delay Non-Blocking End: task=%u elapsed=%u ms (req=%u)",
+                       soft_timers[i].task->u8TaskId,
+                       (unsigned)elapsed,
+                       (unsigned)soft_timers[i].req_ms);
             return;
         }
     }
@@ -44,9 +70,9 @@ bool delay_tick(void) {
                 soft_timers[i].ticks_remaining--;
             }
             if (soft_timers[i].ticks_remaining == 0) {
-                // Wake the associated task
                 soft_timers[i].active = false;
                 if (soft_timers[i].task) {
+
                     change_task_state(soft_timers[i].task, TaskState_Ready, NO_BLOCKING);
                 }
                 soft_timers[i].task = NULL;
