@@ -43,8 +43,12 @@ extern uint8_t message_queue_buffer[10 * sizeof(uint32_t)];
 
 MessageQueue_t audio_queue;
 uint8_t audio_queue_buffer[10 * sizeof(uint32_t)];
-MessageQueue_t send_queue;
+MessageQueue_t send_peak_queue;
 uint8_t send_queue_buffer[10 * sizeof(uint32_t)];
+MessageQueue_t send_threshold_queue;
+uint8_t send_threshold_queue_buffer[10 * sizeof(uint32_t)];
+MessageQueue_t send_status_queue;
+uint8_t send_status_queue_buffer[10 * sizeof(uint32_t)];
 
 QSPI_HandleTypeDef hqspi;
 MQTTClient client;
@@ -147,14 +151,16 @@ static void init_os_and_audio(void)
 {
     init_mic_semaphore();
     init_audio_semaphore();
-    init_send_semaphore();
 
     init_audio();
     init_pendsv();
     init_sys_tick_timer();
 
     create_message_queue(&audio_queue, "AudioQueue", audio_queue_buffer, 10, sizeof(uint32_t));
-    create_message_queue(&send_queue,  "SendQueue",  send_queue_buffer,  10, sizeof(uint32_t));
+    create_message_queue(&send_peak_queue,  "SendPeakQueue",  send_queue_buffer,  10, sizeof(uint32_t));
+    create_message_queue(&send_threshold_queue,  "SendThresholdQueue",  send_queue_buffer,  10, sizeof(uint32_t));
+    create_message_queue(&send_status_queue,  "SendStatusQueue",  send_queue_buffer,  10, sizeof(uint32_t));
+
 }
 
 

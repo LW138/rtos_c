@@ -32,7 +32,7 @@ int create_message_queue(MessageQueue_t *queue, const char *name, void *buffer, 
 
 
 int send_to_message_queue(MessageQueue_t *queue, const void *data, size_t size){
-       if (size != queue->item_size) {
+    if (size != queue->item_size) {
         return -2;  // size mismatch
     }
     if (queue->count == queue->length) {

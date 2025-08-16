@@ -13,7 +13,8 @@ extern MQTTClient client; // MQTT client instance
 void idle(void *args){
     while (1) {
         // Idle task does nothing, just waits for context switch
-        mqtt_yield(&client, 100);
+        HAL_Delay(500);
+        //mqtt_yield(&client, 100);
     }
 }
 
@@ -32,7 +33,7 @@ void init_tasks(void) {
     task_create(&task_list[1], audio_threshold_check, 2, 2, NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING); // Set second task to ready state
 
-    task_create(&task_list[2], send_audio_peak, 3, 2, NULL);
+    task_create(&task_list[2], mqtt_task, 3, 4, NULL);
     change_task_state(&task_list[2], TaskState_Ready, NO_BLOCKING);
 
     SEGGER_SYSVIEW_PrintfHost("Tasks initialized successfully");
