@@ -16,7 +16,9 @@
 // DFSDM handles for microphone
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
 extern MessageQueue_t audio_queue;
-extern MessageQueue_t send_queue;
+extern MessageQueue_t send_peak_queue;
+extern MessageQueue_t send_threshold_queue;
+extern MessageQueue_t send_status_queue;
 extern MQTTClient client;
 
 #define DFSDM_FRAME 256
@@ -28,7 +30,6 @@ int threshold = 750;
 
 Semaphore_t mic_sem;
 Semaphore_t audio_sem;
-Semaphore_t send_sem;
 
 static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
 {
@@ -85,7 +86,12 @@ void HAL_DFSDM_FilterRegConvCpltCallback(DFSDM_Filter_HandleTypeDef *h)
     //     pcm_buf[DFSDM_FRAME/2 + i] = s;
     // }
     // calc_rms_and_print(&pcm_buf[DFSDM_FRAME/2], DFSDM_FRAME/2);
-    release_semaphore(&mic_sem);
+    if (release_semaphore(&mic_sem) == SEMAPHORE_ACCESS_GRANTED) {
+        //AUDIO_LOGF("DFSM Buffer is full, start processing!");
+    } else {
+        send_status_to_mqtt("DFSM Buffer is full, but semaphore release failed!");
+        AUDIO_LOGF("DFSM Buffer is full, but semaphore release failed!");
+    }
 }
 
 void init_mic_semaphore(void) {
@@ -98,10 +104,6 @@ void init_audio_semaphore(void) {
     take_semaphore(&audio_sem);
 }
 
-void init_send_semaphore(void) {
-    create_semaphore(&send_sem);
-    take_semaphore(&send_sem);
-}
 
 void mic_read()
 {
@@ -120,9 +122,9 @@ void mic_read()
             rms = calc_rms_and_print(&pcm_buf[0], DFSDM_FRAME);
 
             if (send_to_message_queue(&audio_queue, &rms, sizeof(rms)) == 0) {
-                //SEGGER_SYSVIEW_PrintfHost("Producer gesendet");
                 release_semaphore(&audio_sem);
             } else {
+                send_status_to_mqtt("Producer Queue full, could not sent\n");
                 AUDIO_LOGF("Producer Queue full, could not sent\n");
                 release_semaphore(&audio_sem);
             }
@@ -143,11 +145,10 @@ void audio_threshold_check() {
             if (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
                 if (value > threshold)
                 {
-                    if (send_to_message_queue(&send_queue, &value, sizeof(value)) == 0) {
-                        release_semaphore(&send_sem);
+                    if (send_to_message_queue(&send_peak_queue, &value, sizeof(value)) == 0) {
                     } else {
-                        AUDIO_LOGF("Send Queue full, could not sent\n");
-                        release_semaphore(&send_sem);
+                        send_status_to_mqtt("Send Peak Queue full, could not sent\n");
+                        AUDIO_LOGF("Send Peak Queue full, could not sent\n");
                     }
                     AUDIO_LOGF("Audio Threshold exceeded: %d\n", value);
                 } else
@@ -160,31 +161,6 @@ void audio_threshold_check() {
         }
 
     }
-}
-
-void send_audio_peak()
-{
-    uint32_t value = 0;
-    while (1)
-    {
-        Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&send_sem, current_task);
-
-        if (status == SEMAPHORE_ACCESS_GRANTED)
-        {
-            if (receive_from_message_queue(&send_queue, &value, sizeof(value)) == 0) {
-                char msg[12];
-                int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
-                mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
-            } else {
-                AUDIO_LOGF("Send Queue empty, could not sent\n");
-            }
-            take_semaphore(&send_sem);
-            scheduler_tick();
-        }
-
-    }
-
-
 }
 
 int convertToInt(const char *input, int *outValue) {
@@ -254,10 +230,19 @@ void change_audio_threshold(MessageData* data) {
 }
 
 void send_threshold_to_mqtt(MessageData* data) {
-    char msg[12];
-    int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)threshold);
-
-    mqtt_publish(&client, "/ezse/sensor/mp34dt01/get/treshold", msg);
+    uint32_t value = threshold;
+    if (send_to_message_queue(&send_threshold_queue, &value, sizeof(value)) == 0) {
+    } else {
+        send_status_to_mqtt("Send Threshold Queue full, could not sent\n");
+        AUDIO_LOGF("Send Threshold Queue full, could not sent\n");
+    }
+    AUDIO_LOGF("Audio Threshold send.");
 }
 
-
+void send_status_to_mqtt(const char *input) {
+    if (send_to_message_queue(&send_status_queue, &input, sizeof(input)) == 0) {
+    } else {
+        AUDIO_LOGF("Send Status Queue full, could not sent\n");
+    }
+    AUDIO_LOGF("Audio Status send.");
+}

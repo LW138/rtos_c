@@ -15,5 +15,6 @@ void mqtt_deinit(MQTTClient *client);
 int mqtt_publish(MQTTClient *client, const char *topicName, const char *payload);
 int mqtt_subscribe(MQTTClient *client, const char *topicName, messageHandler message_handler);
 void mqtt_yield(MQTTClient *client, int timeout_ms);
+void mqtt_task();
 
 #endif //RTOS_MQTT_H

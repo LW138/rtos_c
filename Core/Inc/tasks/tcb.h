@@ -11,7 +11,7 @@
 #include <stdint.h>
 
 /// Stack size of a single task
-#define TCB_TASK_STACK_SIZE                 ( 256u )    ///< TODO: Must be adapted if a task requires a lot of stack!
+#define TCB_TASK_STACK_SIZE                 ( 512u )    ///< TODO: Must be adapted if a task requires a lot of stack!
 
 /// Enum for task states
 typedef enum

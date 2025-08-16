@@ -15,8 +15,13 @@
 
 #define SUCCESS MQTTCLIENT_SUCCESS
 #include "MQTTClient.h"
+#include "ipc/message_queue.h"
 #undef SUCCESS
 
+extern MQTTClient client; // MQTT client instance
+extern MessageQueue_t send_peak_queue; // Message queue for sending data
+extern MessageQueue_t send_threshold_queue; // Message queue for sending threshold data
+extern MessageQueue_t send_status_queue; // Message queue for sending status updates
 
 // === WiFi Konfiguration ===
 #define WIFI_SSID         "EZSE_MQTT_PROJECTS"
@@ -29,10 +34,10 @@
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
-#define MQTT_BROKER_CLIENT_ID "MP34DT01"   // Dein Sensorname
+#define MQTT_BROKER_CLIENT_ID "MP34DT01"   // Sensorname
 #define MQTT_KEEP_ALIVE       60           // Sekunden
 
-static unsigned char sendbuf[512], readbuf[512];
+static unsigned char sendbuf[256], readbuf[256];
 Network network;
 
 void wifi_init(){
@@ -128,7 +133,7 @@ void mqtt_deinit(MQTTClient *client)
 int mqtt_publish(MQTTClient *client, const char *topicName, const char *payload)
 {
     MQTTMessage message;
-    message.qos = 2;
+    message.qos = 1;
     message.retained = 0;
     message.payload = (void *)payload;
     message.payloadlen = strlen(payload);
@@ -157,10 +162,43 @@ int mqtt_subscribe(MQTTClient *client, const char *topicName, messageHandler mes
 
 void mqtt_yield(MQTTClient *client, int timeout_ms)
 {
-    // MQTT Client auf eingehende Nachrichten prüfen
     int rc = MQTTYield(client, timeout_ms);
     if (rc != SUCCESS)
     {
         SEGGER_SYSVIEW_PrintfHost("MQTT Yield failed with code: %d", rc);
+    }
+}
+
+void mqtt_task()
+{
+    uint32_t value = 0;
+    const char *input;
+    while (1) {
+        if (MQTTIsConnected(&client)) {
+            while (receive_from_message_queue(&send_peak_queue, &value, sizeof(value)) == 0) {
+                char msg[12];
+                int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
+                mqtt_publish(&client, "/ezse/sensor/mp34dt01/peakdetected", msg);
+            }
+
+            while (receive_from_message_queue(&send_threshold_queue, &value, sizeof(value)) == 0) {
+                char msg[12];
+                int n = snprintf(msg, sizeof(msg), "%lu", (unsigned long)value);
+                mqtt_publish(&client, "/ezse/sensor/mp34dt01/treshold", msg);
+            }
+
+            while (receive_from_message_queue(&send_status_queue, &input, sizeof(input)) == 0) {
+                mqtt_publish(&client, "/ezse/sensor/mp34dt01/status", input);
+            }
+
+
+            mqtt_yield(&client, 1000);
+        } else {
+            SEGGER_SYSVIEW_PrintfHost("MQTT Client not connected, attempting to reconnect...");
+            if (mqtt_init(&client) != 1) {
+                SEGGER_SYSVIEW_PrintfHost("Reconnection failed, retrying in 5 seconds...");
+                HAL_Delay(5000);
+            }
+        }
     }
 }
