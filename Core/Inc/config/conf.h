@@ -40,5 +40,6 @@
 #define ENABLE_LOGGING_IN_SEMAPHORE        0 /**< Logging for semaphore operations. */
 #define ENABLE_LOGGING_IN_AUDIO_PROCESSING 0 /**< Logging for audio pipeline. */
 #define ENABLE_LOGGING_IN_SCHEDULING       1 /**< Logging for scheduler core. */
+#define ENABLE_LOGGING_IN_DELAY            1
 
 #endif // RTOS_CONF_H

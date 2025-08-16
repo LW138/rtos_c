@@ -37,6 +37,7 @@ void task_create(TCB_sctTCB_t* task,
                  void (*task_func)(void*),
                  uint8_t task_id,
                  uint8_t priority,
+                 char* task_name,
                  void* args);
 
 /**
