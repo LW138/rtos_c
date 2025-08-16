@@ -28,14 +28,14 @@ void init_message_queue_test(void) {
     }
 
     // create idle task
-    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
 
     // create receiver task
-    task_create(&task_list[0],  message_queue_receiver_test, 1, 3, NULL);
+    task_create(&task_list[0],  message_queue_receiver_test, 1, 3, "MQ Receiver", NULL);
     change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING);
 
     // create sender task
-    task_create(&task_list[1], message_queue_sender_test, 2, 3, NULL);
+    task_create(&task_list[1], message_queue_sender_test, 2, 3, "MQ Sender", NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING);
 }
 

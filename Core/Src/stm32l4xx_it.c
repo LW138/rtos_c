@@ -160,7 +160,7 @@ void UsageFault_Handler(void)
   while (1)
   {
       SEGGER_SYSVIEW_PrintfHost("Usage Fault occurred!");
-        HAL_Delay(500);
+      HAL_Delay(500);
   }
 
     #if ENABLE_LOGGING_IN_ISR
@@ -287,6 +287,8 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
+    // no instrumentation in SysTick handler, as it is called very frequently
+
     HAL_IncTick();
 
     MilliTimer++; // Increment the millisecond timer
@@ -302,6 +304,7 @@ void SysTick_Handler(void)
       ms_ticks = 0;
       scheduler_tick();
     }
+
 
 }
 

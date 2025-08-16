@@ -30,16 +30,16 @@ void init_scheduling_test(uint8_t prio1, uint8_t prio2, uint8_t prio3) {
     // Note: the higher the priority value, the lower the priority of the task
     SEGGER_SYSVIEW_PrintfHost("Initializing Scheduling Test Tasks");
     // create idle task
-    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
 
     // create three worker tasks with user-provided priorities
-    task_create(&task_list[0],  task1, 1, prio1, NULL);
+    task_create(&task_list[0],  task1, 1, prio1, "Prio 1 Task", NULL);
     change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING);
 
-    task_create(&task_list[1], task2, 2, prio2, NULL);
+    task_create(&task_list[1], task2, 2, prio2, "Prio 2 Task",NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING);
 
-    task_create(&task_list[2], task3, 3, prio3, NULL);
+    task_create(&task_list[2], task3, 3, prio3, "Prio 3 Task",NULL);
     change_task_state(&task_list[2], TaskState_Ready, NO_BLOCKING);
 }
 
@@ -48,9 +48,9 @@ void init_idle_scheduling_test(void) {
     SEGGER_SYSVIEW_PrintfHost("Initializing Idle Scheduling Test Tasks");
 
     // create idle task
-    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
 
-    task_create(&task_list[1], task_that_will_be_blocked, 1, 3, NULL);
+    task_create(&task_list[1], task_that_will_be_blocked, 1, 3, "Task", NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING);
 }
 

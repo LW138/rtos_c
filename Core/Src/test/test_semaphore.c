@@ -29,15 +29,15 @@ void init_semaphore_test(void) {
     SEGGER_SYSVIEW_PrintfHost("Initializing Semaphore Test Tasks");
 
     //create idle task
-    task_create(&idle_task, idle, IDLE_TASK_ID, 15, NULL);
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
 
 
     // create the first task
-    task_create(&task_list[0],  semaphore_test1, 1, 3, NULL);
+    task_create(&task_list[0],  semaphore_test1, 1, 3, "Task 1", NULL);
     change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING); // Set first task to ready state
 
     // create the second task
-    task_create(&task_list[1], semaphore_test2, 2, 3, NULL);
+    task_create(&task_list[1], semaphore_test2, 2, 3, "Task 2", NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING); // Set second task to ready state
 }
 
