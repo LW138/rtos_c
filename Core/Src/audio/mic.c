@@ -1,3 +1,12 @@
+/**
+* @file    mic.c
+ * @brief   Microphone reading and audio processing functions
+ * @ingroup Audio
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
+
 #include "audio/mic.h"
 #include <stdlib.h>
 #include <string.h>
@@ -15,57 +24,67 @@
 
 // DFSDM handles for microphone
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
+// all message queues used in the audio processing
 extern MessageQueue_t audio_queue;
 extern MessageQueue_t send_peak_queue;
 extern MessageQueue_t send_threshold_queue;
 extern MessageQueue_t send_status_queue;
+// MQTT client instance
 extern MQTTClient client;
 
 #define DFSDM_FRAME 256
 
-extern int32_t dfsdm_buf[DFSDM_FRAME];  // DMA Ziel (24-bit in 32-bit)
+// Buffer for raw microphone data (24-bit samples from DFSDM)
+extern int32_t dfsdm_buf[DFSDM_FRAME];
+// Buffer for processed PCM data (16-bit samples)
 static int16_t pcm_buf[DFSDM_FRAME];
 
+// Audio threshold for peak detection
 int threshold = 750;
 
+// Semaphores for synchronizing microphone and audio processing tasks
 Semaphore_t mic_sem;
 Semaphore_t audio_sem;
 
+// Calculates the smoothed root mean square (RMS) value of an audio buffer
 static uint32_t calc_rms_and_print(const int16_t *buf, size_t n)
 {
     uint32_t rms_smooth = 0;
     uint64_t acc = 0;
+    // Accumulate sum of squares
     for (size_t i = 0; i < n; i++) {
         int32_t s = buf[i];
         acc += (uint64_t)(s * s);
     }
     uint32_t mean = (uint32_t)(acc / n);
 
-    // Integer sqrt
+    // Calculate integer square root
     uint32_t x = mean, r = 0;
     for (int i = 15; i >= 0; i--) {
         uint32_t t = (r << (i + 1)) + (1u << (2 * i));
         if (x >= t) { x -= t; r |= 1u << i; }
     }
 
-    // Glätten (alpha = 0.9)
+    // Apply smoothing (alpha = 0.9)
     rms_smooth = (rms_smooth * 9 + r) / 10;
 
     AUDIO_LOGF("RMS: %u calculated from Mic Input Buffer", (unsigned long)rms_smooth);
     return rms_smooth;
 }
 
+// Scales a 24-bit signed integer to 16-bit and saturates the result
 int16_t sat16_shift(int32_t x) {
-    x >>= 8; // skaliert 24-Bit auf 16-Bit
+    x >>= 8; // Scale down to 16-bit
     if (x >  32767) x =  32767;
     if (x < -32768) x = -32768;
     return (int16_t)x;
 }
 
+// Applies a simple high-pass filter to the input sample
 int16_t highpass(int16_t x) {
     static int32_t y1 = 0;
     static int16_t x1 = 0;
-    const int32_t a = 32700; // ~0.998 in Q15
+    const int32_t a = 32700; // ~0.998 in Q15 format
     int32_t y = y1 + (int32_t)x - (int32_t)x1;
     y = (a * y) >> 15;
     x1 = x;

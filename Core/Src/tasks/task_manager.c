@@ -1,3 +1,12 @@
+/**
+* @file    task_manager.c
+ * @brief   Task manager implementation for RTOS
+ * @ingroup TaskManager
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
+
 #include "tasks/task_manager.h"
 #include "main.h"
 #include "tasks/task.h"
@@ -8,8 +17,8 @@
 TCB_sctTCB_t task_list[NUMBER_OF_TASKS];
 TCB_sctTCB_t idle_task;
 
-
 extern MQTTClient client; // MQTT client instance
+
 void idle(void *args){
     while (1) {
         HAL_Delay(100); // Sleep for 100ms to reduce CPU usage

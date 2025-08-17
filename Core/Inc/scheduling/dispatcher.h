@@ -40,20 +40,20 @@ extern bool first_switch;
 void context_switch(void);
 
 /**
- * @brief  Trigger the PendSV interrupt.
- *
- * Logs task activation information and sets the PendSV
- * pending bit to initiate the context switch sequence.
- */
-void trigger_pendsv(void);
-
-/**
  * @brief  Initialize PendSV interrupt priority.
  *
  * Configures PendSV to the lowest possible priority so that
  * it only runs when no other exceptions are active.
  */
 void init_pendsv(void);
+
+/**
+ * @brief  Trigger the PendSV interrupt.
+ *
+ * Logs task activation information and sets the PendSV
+ * pending bit to initiate the context switch sequence.
+ */
+void trigger_pendsv(void);
 
 
 #endif // RTOS_DISPATCHER_H

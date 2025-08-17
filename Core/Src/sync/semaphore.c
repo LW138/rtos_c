@@ -1,3 +1,12 @@
+/**
+* @file    semaphore.c
+ * @brief   Binary semaphore implementation for RTOS
+ * @ingroup Semaphore
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
+
 #include "sync/semaphore.h"
 #include <stdlib.h>
 #include <stdio.h>

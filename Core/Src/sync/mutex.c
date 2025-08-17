@@ -1,6 +1,11 @@
-//
-// Created by luca on 26.05.25.
-//
+/**
+* @file    mutex.c
+ * @brief   Mutex implementation for RTOS
+ * @ingroup Mutex
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
 
 
 #include "sync/mutex.h"

@@ -1,8 +1,9 @@
 /**
- * @file    scheduling.c
- * @brief   implementation of the RTOS scheduler
- * @ingroup Scheduler
- * @date    2025-08-02
+ * @file    message_queue.c
+ * @brief   Implementation of message queue functions
+ * @ingroup MessageQueue
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
  *
 */
 

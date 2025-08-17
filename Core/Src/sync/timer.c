@@ -1,6 +1,11 @@
-//
-// Created by luca on 23.05.25.
-//
+/**
+* @file    timer.c
+ * @brief   System Tick Timer configuration for RTOS
+ * @ingroup Timer
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
 
 
 #include "sync/timer.h"
