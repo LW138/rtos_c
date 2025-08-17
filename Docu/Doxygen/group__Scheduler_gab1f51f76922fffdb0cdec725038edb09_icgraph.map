@@ -1,0 +1,30 @@
+<map id="get_current_task" name="get_current_task">
+<area shape="rect" id="Node000001" title="return pointer to the current task control block (TCB) that is selected to be executed." alt="" coords="622,160,741,186"/>
+<area shape="rect" id="Node000002" href="$delay_8c.html#aa1d0482496ce2b7c87934b4c574ac875" title="Non&#45;blocking delay for a task using a soft timer." alt="" coords="439,72,574,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="641,155,573,119,535,101,538,96,576,114,644,150"/>
+<area shape="rect" id="Node000003" href="$test__scheduling_8c.html#a1699a791add7460183393d9c1b669e92" title="Task that deliberately blocks to demonstrate idle scheduling." alt="" coords="217,29,391,55"/>
+<area shape="poly" id="edge17_Node000001_Node000003" title=" " alt="" coords="662,149,626,102,601,79,573,62,529,46,482,37,435,34,392,35,392,29,435,29,483,32,530,41,575,57,604,75,630,98,667,145"/>
+<area shape="rect" id="Node000005" href="$test__delay_8c.html#afbf1858f1a4375312c4a5936e5268a90" title="Task that exercises the non&#45;blocking delay using soft timers." alt="" coords="241,116,367,142"/>
+<area shape="poly" id="edge18_Node000001_Node000005" title=" " alt="" coords="606,167,367,139,368,133,607,162"/>
+<area shape="rect" id="Node000007" href="$test__mutex_8c.html#a71595c58023ca104de994a866ed90cc8" title="Test task 1 exercising mutex lock/unlock and critical section." alt="" coords="460,197,553,223"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="608,191,554,203,553,198,606,186"/>
+<area shape="rect" id="Node000009" href="$test__mutex_8c.html#a209e2615adec516e4786ca0681f3949f" title="Test task 2 exercising mutex lock/unlock and critical section." alt="" coords="460,271,553,296"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="648,197,530,272,527,268,645,192"/>
+<area shape="rect" id="Node000010" href="$test__mutex_8c.html#aaa622a8455a723d36e87f27cce6b80c3" title="Test task 3 exercising mutex lock/unlock and critical section." alt="" coords="460,344,553,370"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="665,200,627,253,576,311,531,346,528,341,573,307,623,250,661,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="427,71,368,58,369,53,428,66"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="430,104,367,118,366,113,429,99"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="339,17,327,10,304,8,282,10,271,15,269,20,274,27,270,31,263,21,267,11,281,5,304,3,329,5,341,12"/>
+<area shape="rect" id="Node000004" href="$test__scheduling_8c.html#afe02285b6f7bac1e3f9b38c5f4400c6b" title="Initializes the idle scheduling test (idle + two demo tasks)." alt="" coords="5,29,169,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="201,45,169,45,169,40,201,40"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="339,104,327,97,304,95,282,97,271,101,269,107,274,114,270,117,263,107,267,98,281,91,304,89,329,92,341,99"/>
+<area shape="rect" id="Node000006" href="$test__delay_8c.html#af5ed2839728130624000483452d5a6a1" title="Initializes the delay test (idle + blocking/non&#45;blocking tasks)." alt="" coords="34,116,140,142"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="226,132,140,132,140,126,226,126"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="536,184,526,178,507,176,488,178,479,183,477,188,482,196,477,198,471,189,475,179,487,173,507,171,528,173,539,180"/>
+<area shape="rect" id="Node000008" href="$test__mutex_8c.html#af27f71688c5e090b059f1188105547ac" title="Initializes the mutex test: creates shared mutex and test tasks." alt="" coords="249,271,359,296"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="455,231,440,237,342,273,341,268,438,232,453,226"/>
+<area shape="poly" id="edge12_Node000009_Node000008" title=" " alt="" coords="444,286,359,286,359,281,444,281"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="536,258,526,252,507,249,488,251,479,256,477,261,482,269,477,272,471,262,475,252,487,246,507,244,528,247,539,253"/>
+<area shape="poly" id="edge15_Node000010_Node000008" title=" " alt="" coords="453,341,341,299,343,294,455,336"/>
+<area shape="poly" id="edge16_Node000010_Node000010" title=" " alt="" coords="536,331,526,325,507,323,488,325,479,329,477,335,482,342,477,345,471,335,475,326,487,320,507,317,528,320,539,327"/>
+</map>

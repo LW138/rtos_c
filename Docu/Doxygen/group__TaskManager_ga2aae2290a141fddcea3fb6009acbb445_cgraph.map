@@ -1,0 +1,71 @@
+<map id="init_tasks" name="init_tasks">
+<area shape="rect" id="Node000001" title="Initialize all tasks and configure their initial state." alt="" coords="5,495,83,520"/>
+<area shape="rect" id="Node000002" href="$mic_8c.html#ae99d2f410d83b56268fb3d2489866a4e" title="Checks if the audio threshold has been exceeded." alt="" coords="131,440,285,466"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,492,151,469,153,474,84,497"/>
+<area shape="rect" id="Node000004" href="$group__Task.html#gab852d7293114a826169f4d5b61c172ed" title="Change the execution state of a task." alt="" coords="589,88,721,114"/>
+<area shape="poly" id="edge14_Node000001_Node000004" title=" " alt="" coords="44,494,52,447,67,379,92,300,128,225,171,154,210,102,233,80,260,60,332,24,383,7,426,3,470,10,523,24,580,47,626,76,623,81,577,52,521,29,469,15,426,9,385,12,334,29,263,65,237,84,214,105,176,157,133,227,97,302,72,380,57,448,50,495"/>
+<area shape="rect" id="Node000013" href="$group__TaskManager.html#ga0c5d3cb65c76ef90bcca77de8126c293" title="The idle task function that runs when no other tasks are ready." alt="" coords="187,627,228,652"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="55,519,85,565,107,591,132,613,152,624,173,631,172,636,150,629,129,618,103,595,80,569,50,522"/>
+<area shape="rect" id="Node000014" href="$mic_8c.html#a428fc5508af6c2cecb10aeb20a7e2904" title="Reads and processes microphone data (DFSDM, DMA, PCM)." alt="" coords="171,239,245,264"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="52,493,188,276,192,279,56,495"/>
+<area shape="rect" id="Node000018" href="$mqtt_8c.html#a161bca6629368a46242fec07a965966a" title=" " alt="" coords="168,577,248,603"/>
+<area shape="poly" id="edge26_Node000001_Node000018" title=" " alt="" coords="73,518,168,567,165,572,70,523"/>
+<area shape="rect" id="Node000029" href="$group__Task.html#gaa97c1d2b3df124d794202840d6b6c6b6" title="Create and initialize a new task control block." alt="" coords="163,700,252,726"/>
+<area shape="poly" id="edge38_Node000001_Node000029" title=" " alt="" coords="52,520,81,585,104,626,133,663,167,690,163,694,129,667,99,629,76,588,47,522"/>
+<area shape="rect" id="Node000003" href="$group__Semaphore.html#ga58e44d84fc04d3a63b9e4e90164d70f7" title="Attempts to acquire a semaphore, blocking until available." alt="" coords="333,239,522,264"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,438,267,387,331,325,395,272,398,276,335,329,271,391,223,441"/>
+<area shape="rect" id="Node000005" href="$group__Scheduler.html#ga0e191c376c22b3d5ca4918ffe1797094" title="used to trigger the scheduler tick to select the next task." alt="" coords="788,188,893,214"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="286,463,386,471,445,470,507,466,569,455,630,438,687,412,738,376,770,341,795,301,815,261,828,227,833,229,820,263,800,304,774,344,741,380,689,416,632,443,570,461,507,471,445,476,386,476,285,468"/>
+<area shape="rect" id="Node000009" href="$group__MessageQueue.html#ga0cb9d731aca713ce837d44cf24547f9c" title="Receives an item from the queue (non&#45;blocking)." alt="" coords="350,540,506,581"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="232,464,334,520,360,532,358,536,332,524,230,468"/>
+<area shape="rect" id="Node000010" href="$mic_8c.html#a71d74e59d3266fc75fa3e5ac679f5be2" title="Sends the current audio status to MQTT." alt="" coords="356,340,499,366"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="226,437,272,406,332,374,348,368,350,373,334,379,275,410,229,442"/>
+<area shape="rect" id="Node000011" href="$group__MessageQueue.html#ga21d5e69b59025d651d3dc712067edac9" title="Sends an item into the queue (non&#45;blocking)." alt="" coords="570,340,740,366"/>
+<area shape="poly" id="edge12_Node000002_Node000011" title=" " alt="" coords="285,453,399,448,461,439,521,425,576,401,622,373,625,377,579,406,523,430,462,445,399,453,286,458"/>
+<area shape="rect" id="Node000012" href="$group__Semaphore.html#ga3e71ad92724782fe4e553b53ec4e4f54" title="take a semaphore, setting its status to taken." alt="" coords="369,389,486,415"/>
+<area shape="poly" id="edge13_Node000002_Node000012" title=" " alt="" coords="266,437,353,416,355,422,267,442"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="447,236,620,120,623,125,450,240"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="682,112,803,178,800,182,680,117"/>
+<area shape="rect" id="Node000006" href="$group__Dispatcher.html#ga017dc188a5879551ed75a9e684a86039" title="Perform a context switch to the next task." alt="" coords="978,164,1087,190"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="893,192,963,183,963,188,894,197"/>
+<area shape="rect" id="Node000008" href="$group__Scheduler.html#gacf4c2a45e576597fa499d80a53a86278" title="selects the next task to run based on the priority of the tasks and round robin approach." alt="" coords="941,213,1124,239"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="894,205,926,209,925,215,893,210"/>
+<area shape="rect" id="Node000007" href="$group__Dispatcher.html#ga990538931901e324d6e44e5f2715bf67" title="Trigger the PendSV interrupt." alt="" coords="1172,164,1279,190"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1088,174,1157,174,1157,179,1088,179"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="499,350,555,350,555,355,499,355"/>
+<area shape="poly" id="edge17_Node000014_Node000003" title=" " alt="" coords="246,249,317,249,317,254,246,254"/>
+<area shape="poly" id="edge22_Node000014_Node000005" title=" " alt="" coords="245,240,333,223,454,211,575,204,772,198,772,204,575,209,454,217,333,229,246,245"/>
+<area shape="poly" id="edge23_Node000014_Node000010" title=" " alt="" coords="232,263,278,290,334,318,369,332,367,337,332,323,276,294,229,267"/>
+<area shape="poly" id="edge24_Node000014_Node000011" title=" " alt="" coords="246,257,580,333,579,338,245,262"/>
+<area shape="poly" id="edge25_Node000014_Node000012" title=" " alt="" coords="220,263,265,318,298,349,334,376,355,385,353,390,332,380,294,353,261,322,216,266"/>
+<area shape="rect" id="Node000015" href="$mic_8c.html#a6deb82a093694f831a208280096ac508" title="Simple highpass filtering of an audio sample." alt="" coords="391,137,464,163"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="229,236,276,208,332,180,375,163,377,168,334,184,278,213,232,240"/>
+<area shape="rect" id="Node000016" href="$group__Semaphore.html#ga079d254ce725ef1a18cb2a22aafab187" title="Releases a semaphore, potentially waking a waiting task." alt="" coords="360,39,495,64"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="212,237,228,203,253,159,288,113,331,73,345,66,347,70,335,78,292,116,258,162,233,206,217,239"/>
+<area shape="rect" id="Node000017" href="$mic_8c.html#a90311911d29df84506573ff87c7c532f" title="Saturates a 32&#45;bit value and shifts it to 16 bits." alt="" coords="385,88,470,114"/>
+<area shape="poly" id="edge21_Node000014_Node000017" title=" " alt="" coords="216,236,261,181,294,149,332,122,369,107,371,112,334,127,298,153,265,185,220,240"/>
+<area shape="poly" id="edge20_Node000016_Node000004" title=" " alt="" coords="491,62,578,81,577,87,490,67"/>
+<area shape="poly" id="edge37_Node000018_Node000009" title=" " alt="" coords="248,582,334,571,334,576,248,587"/>
+<area shape="rect" id="Node000019" href="$mqtt_8c.html#a264709482337dac439174df7211f1dc5" title=" " alt="" coords="392,655,463,680"/>
+<area shape="poly" id="edge27_Node000018_Node000019" title=" " alt="" coords="249,598,286,612,310,627,334,641,378,655,376,660,332,646,308,631,284,616,247,603"/>
+<area shape="rect" id="Node000027" href="$mqtt_8c.html#a18b90ec3af475b381d3bb80579b08bbc" title=" " alt="" coords="380,704,475,730"/>
+<area shape="poly" id="edge35_Node000018_Node000027" title=" " alt="" coords="249,594,268,601,287,612,304,632,311,653,318,672,335,691,366,706,364,710,331,695,314,675,306,655,299,635,283,616,266,606,247,599"/>
+<area shape="rect" id="Node000028" href="$mqtt_8c.html#afa77fc0d3efc24985c672734de07e61e" title=" " alt="" coords="387,605,468,631"/>
+<area shape="poly" id="edge36_Node000018_Node000028" title=" " alt="" coords="248,592,372,608,371,614,248,598"/>
+<area shape="rect" id="Node000020" href="$network_8c.html#a00856a3631e1d508cddbba13af5ab6ae" title=" " alt="" coords="595,655,715,680"/>
+<area shape="poly" id="edge28_Node000019_Node000020" title=" " alt="" coords="464,665,580,665,580,670,464,670"/>
+<area shape="rect" id="Node000022" href="$network_8c.html#a67563c718b57c18ecfdbffbfe64d4ff8" title=" " alt="" coords="606,716,704,742"/>
+<area shape="poly" id="edge30_Node000019_Node000022" title=" " alt="" coords="464,673,523,689,594,709,593,714,522,694,463,679"/>
+<area shape="rect" id="Node000026" href="$mqtt_8c.html#af67410a15ecc24ecef0e5abce0c5b30c" title=" " alt="" coords="622,605,688,631"/>
+<area shape="poly" id="edge34_Node000019_Node000026" title=" " alt="" coords="463,657,607,626,608,631,464,662"/>
+<area shape="rect" id="Node000021" href="$network_8c.html#a039a9ae1f7d37ef2b9864c1318ed9035" title=" " alt="" coords="793,641,888,667"/>
+<area shape="poly" id="edge29_Node000020_Node000021" title=" " alt="" coords="715,660,777,656,778,661,715,666"/>
+<area shape="rect" id="Node000023" href="$network_8c.html#adbbc58b831b14a6959f8bcca9abec7d8" title=" " alt="" coords="798,740,882,766"/>
+<area shape="poly" id="edge31_Node000022_Node000023" title=" " alt="" coords="705,732,783,743,782,748,704,738"/>
+<area shape="rect" id="Node000024" href="$network_8c.html#a29cccbdaa8e1b0c543bc38e55b7575b4" title=" " alt="" coords="817,789,864,815"/>
+<area shape="poly" id="edge32_Node000022_Node000024" title=" " alt="" coords="691,740,804,785,802,790,689,745"/>
+<area shape="rect" id="Node000025" href="$network_8c.html#a94dc0085b9b71f7dc0c3f4acc33a44c8" title=" " alt="" coords="816,691,865,716"/>
+<area shape="poly" id="edge33_Node000022_Node000025" title=" " alt="" coords="704,719,800,706,800,711,705,725"/>
+<area shape="rect" id="Node000030" href="$group__Task.html#ga8d809488a1570d0416cf156a1bc53f50" title="Initialize the stack for a new task." alt="" coords="389,753,466,779"/>
+<area shape="poly" id="edge39_Node000029_Node000030" title=" " alt="" coords="254,721,375,751,373,756,252,726"/>
+</map>

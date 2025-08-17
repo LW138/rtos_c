@@ -1,0 +1,5 @@
+<map id="send_status_to_mqtt" name="send_status_to_mqtt">
+<area shape="rect" id="Node000001" title="Sends the current audio status to MQTT." alt="" coords="5,5,149,31"/>
+<area shape="rect" id="Node000002" href="$group__MessageQueue.html#ga21d5e69b59025d651d3dc712067edac9" title="Sends an item into the queue (non&#45;blocking)." alt="" coords="197,5,366,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,16,181,16,181,21,149,21"/>
+</map>

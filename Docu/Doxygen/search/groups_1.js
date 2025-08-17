@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['cmsis_545',['CMSIS',['../group__CMSIS.html',1,'']]]
+  ['binary_20semaphores_0',['Binary Semaphores',['../group__Semaphore.html',1,'']]]
 ];

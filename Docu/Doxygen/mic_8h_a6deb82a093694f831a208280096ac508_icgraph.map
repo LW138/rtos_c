@@ -1,0 +1,7 @@
+<map id="highpass" name="highpass">
+<area shape="rect" id="Node000001" title="Simple highpass filtering of an audio sample." alt="" coords="253,5,326,31"/>
+<area shape="rect" id="Node000002" href="$mic_8c.html#a428fc5508af6c2cecb10aeb20a7e2904" title="Reads and processes microphone data (DFSDM, DMA, PCM)." alt="" coords="131,5,205,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,21,205,21,205,16,237,16"/>
+<area shape="rect" id="Node000003" href="$group__TaskManager.html#ga2aae2290a141fddcea3fb6009acbb445" title="Initialize all tasks and configure their initial state." alt="" coords="5,5,83,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,21,83,21,83,16,115,16"/>
+</map>

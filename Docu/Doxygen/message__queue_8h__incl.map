@@ -1,7 +1,12 @@
 <map id="Core/Inc/ipc/message_queue.h" name="Core/Inc/ipc/message_queue.h">
-<area shape="rect" id="node1" title="FIFO&#45;Message&#45;Queue&#45;Interface for RTOS Tasks." alt="" coords="32,5,193,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="40,169,110,196"/>
-<area shape="rect" id="node3" title=" " alt="" coords="22,95,96,121"/>
-<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="120,95,214,121"/>
-<area shape="rect" id="node5" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="238,95,342,121"/>
+<area shape="rect" id="Node000001" title="FIFO&#45;Message&#45;Queue&#45;Interface for RTOS Tasks." alt="" coords="32,5,181,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="39,168,103,193"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,49,34,69,12,95,9,111,14,127,26,143,41,156,38,160,22,146,10,130,3,112,7,93,30,65,59,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="22,94,90,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="96,48,74,82,70,79,92,45"/>
+<area shape="rect" id="Node000004" href="$tcb_8h_source.html" title=" " alt="" coords="114,94,201,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="121,45,144,79,139,82,117,48"/>
+<area shape="rect" id="Node000005" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="225,94,322,120"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="149,44,235,85,233,89,147,49"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="144,122,99,160,95,156,141,118"/>
 </map>

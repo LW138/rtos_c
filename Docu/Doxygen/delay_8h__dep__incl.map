@@ -1,10 +1,20 @@
 <map id="Core/Inc/sync/delay.h" name="Core/Inc/sync/delay.h">
-<area shape="rect" id="node1" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="399,5,558,32"/>
-<area shape="rect" id="node2" href="$test__delay_8h.html" title="Blocking and non&#45;blocking delay test tasks and initializer." alt="" coords="5,80,139,121"/>
-<area shape="rect" id="node4" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="163,80,309,121"/>
-<area shape="rect" id="node5" href="$test__scheduling_8h.html" title="Scheduling test definitions and task prototypes." alt="" coords="333,80,467,121"/>
-<area shape="rect" id="node6" href="$test__semaphore_8h.html" title="Semaphore test definitions and task prototypes." alt="" coords="491,80,624,121"/>
-<area shape="rect" id="node7" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="648,87,824,114"/>
-<area shape="rect" id="node8" href="$delay_8c.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="849,87,1007,114"/>
-<area shape="rect" id="node3" href="$main_8c.html" title=": Main program body" alt="" coords="255,169,379,196"/>
+<area shape="rect" id="Node000001" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="373,5,521,31"/>
+<area shape="rect" id="Node000002" href="$test__delay_8h.html" title="Blocking and non&#45;blocking delay test tasks and initializer." alt="" coords="5,79,129,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="365,37,142,82,130,84,129,79,141,76,364,32"/>
+<area shape="rect" id="Node000004" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="153,79,288,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="399,39,278,81,276,76,397,34"/>
+<area shape="rect" id="Node000005" href="$test__scheduling_8h.html" title="Scheduling test definitions and task prototypes." alt="" coords="312,79,435,120"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="428,44,394,80,390,77,424,41"/>
+<area shape="rect" id="Node000006" href="$test__semaphore_8h.html" title="Semaphore test definitions and task prototypes." alt="" coords="460,79,583,120"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="471,41,505,77,501,80,467,44"/>
+<area shape="rect" id="Node000007" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="607,86,770,112"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="499,34,652,83,650,88,497,39"/>
+<area shape="rect" id="Node000008" href="$delay_8c.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="794,86,943,112"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="536,32,782,76,815,83,814,89,781,82,535,37"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title=": Main program body" alt="" coords="238,168,354,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,123,262,164,260,170,137,128"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="252,129,287,165,283,169,248,133"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="346,133,310,169,306,165,342,129"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="452,128,332,170,330,165,450,123"/>
 </map>

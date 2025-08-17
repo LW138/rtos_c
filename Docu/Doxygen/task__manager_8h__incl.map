@@ -1,6 +1,10 @@
 <map id="Core/Inc/tasks/task_manager.h" name="Core/Inc/tasks/task_manager.h">
-<area shape="rect" id="node1" title="Task manager interface for RTOS." alt="" coords="5,5,152,47"/>
-<area shape="rect" id="node2" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="28,95,129,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="43,244,114,271"/>
-<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="85,169,139,196"/>
+<area shape="rect" id="Node000001" title="Task manager interface for RTOS." alt="" coords="5,5,142,46"/>
+<area shape="rect" id="Node000002" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="27,94,120,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,46,76,78,71,78,71,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="41,241,106,267"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,120,71,193,73,226,68,226,66,193,69,120"/>
+<area shape="rect" id="Node000004" href="$tcb_8h_source.html" title=" " alt="" coords="80,168,131,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="81,119,96,152,91,154,76,121"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="103,195,88,228,83,226,98,192"/>
 </map>

@@ -1,6 +1,9 @@
 <map id="Core/Src/sync/timer.c" name="Core/Src/sync/timer.c">
-<area shape="rect" id="node1" title="System Tick Timer configuration for RTOS." alt="" coords="104,5,263,32"/>
-<area shape="rect" id="node2" href="$timer_8h.html" title="System Tick Timer configuration for RTOS." alt="" coords="5,80,108,107"/>
-<area shape="rect" id="node3" title=" " alt="" coords="132,80,235,107"/>
-<area shape="rect" id="node4" title=" " alt="" coords="259,80,409,107"/>
+<area shape="rect" id="Node000001" title="System Tick Timer configuration for RTOS." alt="" coords="93,5,242,31"/>
+<area shape="rect" id="Node000002" href="$timer_8h.html" title="System Tick Timer configuration for RTOS." alt="" coords="5,79,98,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,34,85,73,82,68,146,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,79,214,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,31,170,63,165,63,165,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="237,79,394,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,29,278,69,275,74,191,34"/>
 </map>

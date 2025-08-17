@@ -1,15 +1,33 @@
 <map id="Core/Inc/tasks/task_manager.h" name="Core/Inc/tasks/task_manager.h">
-<area shape="rect" id="node1" title="Task manager interface for RTOS." alt="" coords="564,5,711,47"/>
-<area shape="rect" id="node2" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="475,102,599,129"/>
-<area shape="rect" id="node6" href="$test__semaphore_8h.html" title="Semaphore test definitions and task prototypes." alt="" coords="27,184,160,225"/>
-<area shape="rect" id="node9" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="936,184,1083,225"/>
-<area shape="rect" id="node10" href="$test__delay_8h.html" title="Blocking and non&#45;blocking delay test tasks and initializer." alt="" coords="79,95,212,136"/>
-<area shape="rect" id="node11" href="$dispatcher_8c.html" title="Implementation of PendSV&#45;driven dispatcher routines." alt="" coords="675,95,826,136"/>
-<area shape="rect" id="node12" href="$sched_8c.html" title="implementation of the RTOS scheduler" alt="" coords="850,95,1001,136"/>
-<area shape="rect" id="node13" href="$task_8c.html" title="Task management functions for RTOS." alt="" coords="1025,102,1183,129"/>
-<area shape="rect" id="node3" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="557,184,704,225"/>
-<area shape="rect" id="node4" href="$main_8c.html" title=": Main program body" alt="" coords="569,273,693,300"/>
-<area shape="rect" id="node5" href="$test__scheduling_8h.html" title="Scheduling test definitions and task prototypes." alt="" coords="779,184,912,225"/>
-<area shape="rect" id="node7" href="$stm32l4xx__hal__msp_8c.html" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="184,184,333,225"/>
-<area shape="rect" id="node8" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="357,191,533,218"/>
+<area shape="rect" id="Node000001" title="Task manager interface for RTOS." alt="" coords="527,5,664,46"/>
+<area shape="rect" id="Node000002" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="444,102,558,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="565,59,516,103,512,99,561,55"/>
+<area shape="rect" id="Node000006" href="$test__semaphore_8h.html" title="Semaphore test definitions and task prototypes." alt="" coords="26,183,149,223"/>
+<area shape="poly" id="edge14_Node000001_Node000006" title=" " alt="" coords="525,54,145,185,143,180,523,49"/>
+<area shape="rect" id="Node000009" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="876,183,1014,223"/>
+<area shape="poly" id="edge18_Node000001_Node000009" title=" " alt="" coords="597,61,603,99,611,117,623,133,651,155,678,169,704,175,732,176,791,173,826,174,864,180,876,183,875,188,863,185,825,180,791,179,732,181,704,180,676,174,648,160,619,137,606,120,598,101,592,62"/>
+<area shape="rect" id="Node000010" href="$test__delay_8h.html" title="Blocking and non&#45;blocking delay test tasks and initializer." alt="" coords="71,94,195,135"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="513,45,195,104,194,99,512,40"/>
+<area shape="rect" id="Node000011" href="$dispatcher_8c.html" title="Implementation of PendSV&#45;driven dispatcher routines." alt="" coords="633,94,772,135"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="633,54,680,91,676,96,630,58"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html" title="implementation of the RTOS scheduler" alt="" coords="797,94,936,135"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="673,49,805,91,804,96,671,54"/>
+<area shape="rect" id="Node000013" href="$task_8c.html" title="Task management functions for RTOS." alt="" coords="960,102,1109,127"/>
+<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="679,39,948,91,981,98,980,104,947,97,678,45"/>
+<area shape="rect" id="Node000003" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="520,183,655,223"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="525,136,570,181,566,184,522,140"/>
+<area shape="rect" id="Node000004" href="$main_8c.html" title=": Main program body" alt="" coords="529,271,646,297"/>
+<area shape="poly" id="edge8_Node000002_Node000004" title=" " alt="" coords="561,130,625,153,652,167,668,181,676,203,669,224,658,240,645,253,616,273,613,268,641,249,654,237,664,222,670,203,664,184,649,171,623,158,559,135"/>
+<area shape="rect" id="Node000005" href="$test__scheduling_8h.html" title="Scheduling test definitions and task prototypes." alt="" coords="729,183,852,223"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="557,130,729,181,728,186,555,135"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="429,131,161,185,150,188,149,183,160,180,428,126"/>
+<area shape="rect" id="Node000007" href="$stm32l4xx__hal__msp_8c.html" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="174,183,311,223"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="451,135,302,185,300,180,449,130"/>
+<area shape="rect" id="Node000008" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="334,190,497,216"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="481,140,429,192,425,188,477,136"/>
+<area shape="poly" id="edge11_Node000002_Node000009" title=" " alt="" coords="562,129,577,132,721,156,864,180,876,182,875,188,863,185,720,162,576,137,561,134"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="590,239,590,271,585,271,585,239"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="726,232,620,273,618,268,724,227"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="165,221,369,254,529,274,529,279,368,260,164,227"/>
+<area shape="poly" id="edge13_Node000010_Node000004" title=" " alt="" coords="72,144,42,161,19,181,8,201,10,211,16,221,41,234,90,245,232,262,395,273,529,278,529,284,394,278,232,267,89,250,39,239,12,225,5,213,3,200,15,177,39,157,69,139"/>
 </map>

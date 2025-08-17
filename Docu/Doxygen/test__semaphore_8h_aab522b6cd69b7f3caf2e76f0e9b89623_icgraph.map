@@ -1,0 +1,6 @@
+<map id="semaphore_test2" name="semaphore_test2">
+<area shape="rect" id="Node000001" title="Semaphore test task 2: acquires semaphore and performs work." alt="" coords="192,29,313,55"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="283,16,272,10,252,8,234,10,224,15,222,20,227,28,222,30,216,21,220,11,232,5,252,3,274,5,285,12"/>
+<area shape="rect" id="Node000002" href="$test__semaphore_8c.html#a8e1c955a47bcc3833c5a4424c77b02f2" title="Initializes the semaphore test (idle + two test tasks)." alt="" coords="5,29,144,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,45,144,45,144,40,176,40"/>
+</map>
