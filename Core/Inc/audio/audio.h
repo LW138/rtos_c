@@ -1,8 +1,11 @@
 /**
- * @file audio.h
- * @brief Initialization and definitions for the audio subsystem (DFSDM, DMA, Filter, Channel).
+* @file    audio.h
+ * @brief   DFSDM audio processing interface for RTOS
+ * @details This header file provides the interface for initializing and managing
+ *          audio processing using the DFSDM peripheral in an RTOS environment.
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
  *
- * Provides functions and handles to configure and initialize the audio hardware.
  */
 
 #ifndef RTOS_AUDIO_H

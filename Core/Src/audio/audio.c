@@ -1,3 +1,12 @@
+/**
+* @file    audio.c
+ * @brief   DFSDM audio input initialization and configuration
+ * @ingroup Audio
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
+
 #include "audio/audio.h"
 #include "SEGGER_SYSVIEW.h"
 
@@ -45,8 +54,8 @@ static int MX_DFSDM1_Init(void) {
 }
 
 // DMA buffer for DFSDM filter conversions
-
 int32_t dfsdm_buf[DFSDM_FRAME]; // adjust size as needed
+
 int init_audio(void) {
     // Initialize the DFSDM1 peripheral
 

@@ -1,6 +1,11 @@
-//
-// Created by luca on 05.05.25.
-//
+/**
+* @file    task.c
+ * @brief   Task management functions for RTOS
+ * @ingroup Task
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
 
 // system includes
 #include <stdint.h>

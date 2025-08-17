@@ -1,5 +1,5 @@
 /**
- * @file    scheduling.h
+ * @file    sched.h
  * @brief   scheduler of the RTOS
  * @author  Wagner Luca, Rotter Niklas
  * @date    2025-08-02
@@ -38,6 +38,12 @@ extern int8_t   current_task_index;  /**< Index of current task in task list */
 extern TCB_sctTCB_t*   next_task;           /**< pointer to the next task */
 
 /**
+ * @brief   return pointer to the current task control block (TCB) that is selected to be executed.
+ * @return  pointer to the current task control block (TCB)
+ */
+TCB_sctTCB_t* get_current_task(void);
+
+/**
  * @brief   initialize the scheduler.
  */
 void init_sched(void);
@@ -52,12 +58,6 @@ void scheduler_tick(void);
  * @brief   selects the next task to run based on the priority of the tasks and round robin approach.
  */
 void scheduler_select_next_task(void);
-
-/**
- * @brief   return pointer to the current task control block (TCB) that is selected to be executed.
- * @return  pointer to the current task control block (TCB)
- */
-TCB_sctTCB_t* get_current_task(void);
 
 #endif // RTOS_SCHED_H
 

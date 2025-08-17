@@ -1,12 +1,13 @@
 /**
- * @file    dispatcher.c
- * @ingroup Dispatcher
+* @file    dispatcher.c
  * @brief   Implementation of PendSV-driven dispatcher routines
- * @date    2025-08-02
+ * @ingroup Dispatcher
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
  *
  * Defines context switch, PendSV initialization,
  * and PendSV trigger behavior with debug tracing.
- */
+*/
 
 #include "scheduling/dispatcher.h"
 #include "stm32l475xx.h"

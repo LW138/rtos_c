@@ -1,8 +1,0 @@
-Müssen wir auch Konzepte wie Priority Inheritance oder Deadlock Erkennung implementieren?
-
-Reicht es, wenn im Mutex gespeichert ist wem der Mutex gehört oder muss das im Task Control Block (TCB) gespeichert werden?
-
-haben tasks alle immer gleich große zeitscheiben oder ist das trotz round robin dynamisch?
-
-
- Ohne einen echten Task-Context zeigt SystemView alles als Idle. Ist das am Anfang des Logs okay auch wenn es eigentlich ja nicht idle ist sondern init / startupt etc.?

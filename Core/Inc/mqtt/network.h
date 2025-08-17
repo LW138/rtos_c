@@ -1,6 +1,14 @@
-//
-// Created by Niklas Rotter on 13.08.25.
-//
+/**
+* @file    network.h
+ * @brief   Network interface for MQTT communication in RTOS
+ * @details This module provides an interface for network operations such as reading,
+ *          writing, and disconnecting from a network socket.
+ *          It also includes timer functionality for managing timeouts.
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-02
+ *
+
+ */
 
 #ifndef RTOS_NETWORK_H
 #define RTOS_NETWORK_H
@@ -16,6 +24,14 @@ struct Timer {
     unsigned long systick_period; ///< System tick period
     unsigned long end_time;       ///< End time of the timer
 };
+
+/**
+ * Converts an IPv4 address string to a 4-byte array.
+ * @param ip_str Pointer to the string containing the IPv4 address
+ * @param ip Pointer to a 4-byte array to store the converted IP address
+ * @return 0 on success, -1 if the format is invalid, -2 if any octet is out of range
+ */
+int string_to_ip4(const char *ip_str, uint8_t ip[4]);
 
 /**
  * Initializes a timer object.

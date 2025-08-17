@@ -1,6 +1,11 @@
-//
-// Created by Niklas Rotter on 13.08.25.
-//
+/**
+ * @file    mqtt.c
+ * @brief   MQTT client implementation for RTOS
+ * @ingroup MQTT
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
 
 #include "../../Inc/mqtt/mqtt.h"
 #include "SEGGER_SYSVIEW.h"

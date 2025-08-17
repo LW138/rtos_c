@@ -1,3 +1,12 @@
+/**
+* @file    network.c
+ * @brief   Network interface for MQTT communication in RTOS
+ * @ingroup Network
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+*/
+
 #include "mqtt/network.h"
 #include "wifi.h"
 #include "SEGGER_SYSVIEW.h"

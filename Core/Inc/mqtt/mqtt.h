@@ -1,6 +1,13 @@
-//
-// Created by Niklas Rotter on 13.08.25.
-//
+/**
+* @file    mqtt.h
+ * @brief   MQTT client interface for RTOS
+ * @details   This module provides an interface for MQTT client operations
+ *             including initialization, publishing, subscribing, and handling messages.
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+ *
+ */
 
 #ifndef RTOS_MQTT_H
 #define RTOS_MQTT_H

@@ -1,9 +1,9 @@
 /**
- * @file    scheduling.c
+* @file    sched.c
  * @brief   implementation of the RTOS scheduler
  * @ingroup Scheduler
- * @date    2025-08-02
- *
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
  *
  * 1. Sched_init: initialize -> then scheduler tick
  * 2. Set up timer -> every 1 second
@@ -11,8 +11,7 @@
  * 4. ISR calls scheduler_tick
  * 5. scheduler_tick calls scheduler_select_next_task to select the next task -> next_task is updated
  * 6. context_switch() is called
- *
- */
+*/
 
 #include "scheduling/sched.h"
 #include "tasks/task.h"

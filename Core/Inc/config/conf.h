@@ -1,9 +1,13 @@
-// c
 /**
- * @file conf.h
- * @brief Global RTOS configuration and logging switches.
- * @details Defines scheduling timing, trace markers, blocking reasons, and feature logging toggles used across Core.
+* @file    conf.h
+ * @brief   Global RTOS configuration and logging switches.
+ * @details Defines scheduling timing, trace markers, blocking reasons, and feature logging toggles used
+ * @author  Wagner Luca, Rotter Niklas
+ * @date    2025-08-17
+ *
+ * This file contains configuration settings for the RTOS scheduler, trace markers for logging,
  */
+
 
 #ifndef RTOS_CONF_H
 #define RTOS_CONF_H

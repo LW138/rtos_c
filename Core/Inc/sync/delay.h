@@ -12,16 +12,16 @@
 #ifndef DELAY_H
 #define DELAY_H
 
-/**
- * @def MAX_SOFT_TIMERS
- * @brief Maximum number of concurrent soft timers available for non-blocking delays.
- */
-
 #include <stdbool.h>
 #include <stdint.h>
 #include "tasks/tcb.h"
 #include "config/conf.h" // For ENABLE_LOGGING_IN_DELAY
 
+
+/**
+ * @def MAX_SOFT_TIMERS
+ * @brief Maximum number of concurrent soft timers available for non-blocking delays.
+ */
 #define MAX_SOFT_TIMERS 8
 
 #if ENABLE_LOGGING_IN_DELAY
@@ -29,6 +29,7 @@
 #else
 #define DELAY_LOGF(fmt, ...) do {} while (0)
 #endif
+
 /**
  * @brief Soft timer entry used by the non-blocking delay mechanism.
  *

@@ -40,15 +40,6 @@ extern TCB_sctTCB_t idle_task;
 extern TCB_sctTCB_t task_list[NUMBER_OF_TASKS];
 
 /**
- * @brief   Initialize all tasks and configure their initial state.
- *
- * Sets up the idle task and user tasks, assigns task IDs,
- * priorities, entry functions, and initial stack pointers.
- */
-void init_tasks(void);
-
-
-/**
  * @brief   The idle task function that runs when no other tasks are ready.
  *
  * This function is a simple loop that does nothing but wait for
@@ -57,6 +48,14 @@ void init_tasks(void);
  * @param args  Pointer to any arguments (not used in idle task).
  */
 void idle(void *args);
+
+/**
+ * @brief   Initialize all tasks and configure their initial state.
+ *
+ * Sets up the idle task and user tasks, assigns task IDs,
+ * priorities, entry functions, and initial stack pointers.
+ */
+void init_tasks(void);
 
 #endif // TASK_MANAGER_H
 
