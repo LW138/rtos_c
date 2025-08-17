@@ -1,0 +1,7 @@
+<map id="Core/Inc/scheduling/dispatcher.h" name="Core/Inc/scheduling/dispatcher.h">
+<area shape="rect" id="node1" title="PendSV&#45;based context switching interface for RTOS." alt="" coords="39,5,188,47"/>
+<area shape="rect" id="node2" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="5,95,107,121"/>
+<area shape="rect" id="node5" title=" " alt="" coords="131,95,213,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="21,244,91,271"/>
+<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="62,169,117,196"/>
+</map>

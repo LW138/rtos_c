@@ -1,0 +1,28 @@
+<map id="Core/Inc/config/conf.h" name="Core/Inc/config/conf.h">
+<area shape="rect" id="node1" title="Global RTOS configuration and logging switches." alt="" coords="1277,5,1438,32"/>
+<area shape="rect" id="node2" href="$mic_8h.html" title="Configuration and definitions for the microphone subsystem." alt="" coords="555,87,709,114"/>
+<area shape="rect" id="node6" href="$message__queue_8h.html" title="FIFO&#45;Message&#45;Queue&#45;Interface for RTOS Tasks." alt="" coords="327,80,489,121"/>
+<area shape="rect" id="node10" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="1600,80,1749,121"/>
+<area shape="rect" id="node15" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="1964,266,2140,293"/>
+<area shape="rect" id="node22" href="$delay_8h.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="1278,177,1437,203"/>
+<area shape="rect" id="node23" href="$mutex_8h.html" title="Mutex module of the RTOS." alt="" coords="2327,87,2494,114"/>
+<area shape="rect" id="node25" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="897,87,1095,114"/>
+<area shape="rect" id="node3" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="576,177,731,203"/>
+<area shape="rect" id="node4" href="$main_8c.html" title=": Main program body" alt="" coords="1035,348,1159,375"/>
+<area shape="rect" id="node5" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="529,259,676,300"/>
+<area shape="rect" id="node7" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="856,259,1003,300"/>
+<area shape="rect" id="node8" href="$message__queue_8c.html" title="Implementation of message queue functions." alt="" coords="187,169,349,211"/>
+<area shape="rect" id="node9" href="$mqtt_8c.html" title="MQTT client implementation for RTOS." alt="" coords="5,177,163,203"/>
+<area shape="rect" id="node11" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="1027,177,1151,203"/>
+<area shape="rect" id="node12" href="$test__scheduling_8h.html" title="Scheduling test definitions and task prototypes." alt="" coords="1357,259,1491,300"/>
+<area shape="rect" id="node13" href="$test__semaphore_8h.html" title="Semaphore test definitions and task prototypes." alt="" coords="1200,259,1333,300"/>
+<area shape="rect" id="node16" href="$test__delay_8h.html" title="Blocking and non&#45;blocking delay test tasks and initializer." alt="" coords="1515,259,1648,300"/>
+<area shape="rect" id="node17" href="$test__mutex_8h.html" title="Mutex test definitions: shared state and test task prototypes." alt="" coords="2248,169,2381,211"/>
+<area shape="rect" id="node18" href="$dispatcher_8c.html" title="Implementation of PendSV&#45;driven dispatcher routines." alt="" coords="1513,169,1663,211"/>
+<area shape="rect" id="node19" href="$sched_8c.html" title="implementation of the RTOS scheduler" alt="" coords="1687,169,1838,211"/>
+<area shape="rect" id="node20" href="$delay_8c.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="1727,266,1886,293"/>
+<area shape="rect" id="node21" href="$task_8c.html" title="Task management functions for RTOS." alt="" coords="1862,177,2021,203"/>
+<area shape="rect" id="node14" href="$stm32l4xx__hal__msp_8c.html" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="1027,259,1176,300"/>
+<area shape="rect" id="node24" href="$mutex_8c.html" title="Mutex implementation for RTOS." alt="" coords="2406,177,2573,203"/>
+<area shape="rect" id="node26" href="$semaphore_8c.html" title="Binary semaphore implementation for RTOS." alt="" coords="805,177,1003,203"/>
+</map>

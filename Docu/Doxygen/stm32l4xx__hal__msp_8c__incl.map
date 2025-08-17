@@ -1,0 +1,12 @@
+<map id="Core/Src/stm32l4xx_hal_msp.c" name="Core/Src/stm32l4xx_hal_msp.c">
+<area shape="rect" id="node1" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="288,5,437,47"/>
+<area shape="rect" id="node2" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="329,95,396,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="5,169,136,196"/>
+<area shape="rect" id="node4" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="375,244,476,271"/>
+<area shape="rect" id="node7" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="160,169,325,196"/>
+<area shape="rect" id="node8" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="400,169,547,196"/>
+<area shape="rect" id="node10" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="571,169,712,196"/>
+<area shape="rect" id="node5" title=" " alt="" coords="455,393,526,420"/>
+<area shape="rect" id="node6" href="$tcb_8h_source.html" title=" " alt="" coords="398,319,453,345"/>
+<area shape="rect" id="node9" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="500,244,604,271"/>
+</map>

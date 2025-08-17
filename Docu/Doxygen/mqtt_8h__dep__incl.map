@@ -1,0 +1,7 @@
+<map id="Core/Inc/mqtt/mqtt.h" name="Core/Inc/mqtt/mqtt.h">
+<area shape="rect" id="node1" title="MQTT client interface for RTOS." alt="" coords="251,5,408,32"/>
+<area shape="rect" id="node2" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="5,87,160,114"/>
+<area shape="rect" id="node3" href="$main_8c.html" title=": Main program body" alt="" coords="185,87,309,114"/>
+<area shape="rect" id="node4" href="$mqtt_8c.html" title="MQTT client implementation for RTOS." alt="" coords="333,87,491,114"/>
+<area shape="rect" id="node5" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="515,80,661,121"/>
+</map>

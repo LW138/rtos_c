@@ -1,0 +1,12 @@
+<map id="Core/Src/sync/delay.c" name="Core/Src/sync/delay.c">
+<area shape="rect" id="node1" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="218,5,377,32"/>
+<area shape="rect" id="node2" href="$delay_8h.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="97,80,199,107"/>
+<area shape="rect" id="node3" title=" " alt="" coords="21,155,104,181"/>
+<area shape="rect" id="node4" title=" " alt="" coords="147,304,218,331"/>
+<area shape="rect" id="node7" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="224,80,371,107"/>
+<area shape="rect" id="node8" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="357,155,459,181"/>
+<area shape="rect" id="node9" title=" " alt="" coords="445,80,576,107"/>
+<area shape="rect" id="node10" title=" " alt="" coords="601,80,751,107"/>
+<area shape="rect" id="node5" href="$tcb_8h_source.html" title=" " alt="" coords="179,229,272,256"/>
+<area shape="rect" id="node6" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="229,155,333,181"/>
+</map>

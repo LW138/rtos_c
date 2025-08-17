@@ -1,0 +1,11 @@
+<map id="Core/Inc/main.h" name="Core/Inc/main.h">
+<area shape="rect" id="node1" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="301,5,425,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,80,136,107"/>
+<area shape="rect" id="node3" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="375,155,476,181"/>
+<area shape="rect" id="node6" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="160,80,325,107"/>
+<area shape="rect" id="node7" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="400,80,547,107"/>
+<area shape="rect" id="node9" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="571,80,712,107"/>
+<area shape="rect" id="node4" title=" " alt="" coords="455,304,526,331"/>
+<area shape="rect" id="node5" href="$tcb_8h_source.html" title=" " alt="" coords="398,229,453,256"/>
+<area shape="rect" id="node8" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="500,155,604,181"/>
+</map>

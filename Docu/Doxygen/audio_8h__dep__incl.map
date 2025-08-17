@@ -1,0 +1,6 @@
+<map id="Core/Inc/audio/audio.h" name="Core/Inc/audio/audio.h">
+<area shape="rect" id="node1" title="DFSDM audio processing interface for RTOS." alt="" coords="191,5,357,32"/>
+<area shape="rect" id="node2" href="$audio_8c.html" title="DFSDM audio input initialization and configuration." alt="" coords="5,80,172,107"/>
+<area shape="rect" id="node3" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="197,80,351,107"/>
+<area shape="rect" id="node4" href="$main_8c.html" title=": Main program body" alt="" coords="376,80,500,107"/>
+</map>

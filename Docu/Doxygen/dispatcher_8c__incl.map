@@ -1,0 +1,14 @@
+<map id="Core/Src/scheduling/dispatcher.c" name="Core/Src/scheduling/dispatcher.c">
+<area shape="rect" id="node1" title="Implementation of PendSV&#45;driven dispatcher routines." alt="" coords="342,5,493,47"/>
+<area shape="rect" id="node2" href="$dispatcher_8h.html" title="PendSV&#45;based context switching interface for RTOS." alt="" coords="28,95,202,121"/>
+<area shape="rect" id="node5" href="$tcb_8h_source.html" title=" " alt="" coords="310,244,365,271"/>
+<area shape="rect" id="node7" title=" " alt="" coords="226,95,345,121"/>
+<area shape="rect" id="node8" title=" " alt="" coords="369,95,466,121"/>
+<area shape="rect" id="node9" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="680,95,827,121"/>
+<area shape="rect" id="node11" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="491,95,656,121"/>
+<area shape="rect" id="node12" title=" " alt="" coords="852,95,1002,121"/>
+<area shape="rect" id="node3" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="352,169,454,196"/>
+<area shape="rect" id="node6" title=" " alt="" coords="74,169,156,196"/>
+<area shape="rect" id="node4" title=" " alt="" coords="334,319,405,345"/>
+<area shape="rect" id="node10" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="702,169,806,196"/>
+</map>

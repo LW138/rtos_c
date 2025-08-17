@@ -1,0 +1,4 @@
+<map id="SoftTimer_t" name="SoftTimer_t">
+<area shape="rect" id="node1" title="Soft timer entry used by the non&#45;blocking delay mechanism." alt="" coords="12,95,109,121"/>
+<area shape="rect" id="node2" href="$structTCB__sctTCB__t.html" title="Structure for the task control block (TCB)" alt="" coords="5,5,116,32"/>
+</map>

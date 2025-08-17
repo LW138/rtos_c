@@ -1,7 +1,7 @@
 #THIS FILE IS AUTO GENERATED FROM THE TEMPLATE! DO NOT CHANGE!
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_VERSION 1)
-cmake_minimum_required(VERSION 3.30)
+cmake_minimum_required(VERSION 3.31)
 
 # specify cross-compilers and tools
 set(CMAKE_C_COMPILER arm-none-eabi-gcc)
@@ -49,11 +49,11 @@ else ()
     add_compile_options(-Og -g)
 endif ()
 
-include_directories(Core/Inc MQTTPacket/Inc MQTTClient-C/Inc WiFi/Inc Drivers/STM32L4xx_HAL_Driver/Inc Drivers/STM32L4xx_HAL_Driver/Inc/Legacy Drivers/CMSIS/Device/ST/STM32L4xx/Include Drivers/CMSIS/Include RTT/RTT RTT/Config SystemView/SEGGER SystemView/Config SystemView/SYSVIEW )
+include_directories(Core/Inc Drivers/STM32L4xx_HAL_Driver/Inc Drivers/STM32L4xx_HAL_Driver/Inc/Legacy Drivers/CMSIS/Device/ST/STM32L4xx/Include Drivers/CMSIS/Include SystemView/SEGGER MQTTPacket/Inc RTT/Config RTT/RTT RTT/Syscalls SystemView/Config SystemView/SYSVIEW WiFi/Inc MQTTClient-C/Inc)
 
-add_definitions(-DDEBUG -DUSE_HAL_DRIVER -DSTM32L475xx -DSEGGER_RTT_ENABLE -DSEGGER_SYSVIEW_ENABLE)
+add_definitions(-DDEBUG -DSEGGER_RTT_ENABLE -DUSE_HAL_DRIVER -DSEGGER_SYSVIEW_ENABLE -DSTM32L475xx)
 
-file(GLOB_RECURSE SOURCES "Core/*.*" "Drivers/*.*" "SystemView/*.*" "RTT/*.*" "WiFi/*.*" "MQTTPacket/*.*" "MQTTClient-C/*.*")
+file(GLOB_RECURSE SOURCES "Core/*.*" "Drivers/*.*" "MQTTClient-C/*.*" "MQTTPacket/*.*" "RTT/*.*" "SystemView/*.*" "WiFi/*.*")
 
 set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32L475VGTX_FLASH.ld)
 

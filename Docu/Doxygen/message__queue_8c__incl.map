@@ -1,0 +1,11 @@
+<map id="Core/Src/ipc/message_queue.c" name="Core/Src/ipc/message_queue.c">
+<area shape="rect" id="node1" title="Implementation of message queue functions." alt="" coords="178,5,341,47"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,95,76,121"/>
+<area shape="rect" id="node3" href="$message__queue_8h.html" title="FIFO&#45;Message&#45;Queue&#45;Interface for RTOS Tasks." alt="" coords="101,95,263,121"/>
+<area shape="rect" id="node8" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="287,95,389,121"/>
+<area shape="rect" id="node9" title=" " alt="" coords="413,95,564,121"/>
+<area shape="rect" id="node4" title=" " alt="" coords="287,244,357,271"/>
+<area shape="rect" id="node5" title=" " alt="" coords="49,169,123,196"/>
+<area shape="rect" id="node6" href="$tcb_8h_source.html" title=" " alt="" coords="275,169,369,196"/>
+<area shape="rect" id="node7" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="147,169,251,196"/>
+</map>

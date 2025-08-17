@@ -1,0 +1,5 @@
+<map id="Mutex_t" name="Mutex_t">
+<area shape="rect" id="node1" title=" " alt="" coords="23,184,98,211"/>
+<area shape="rect" id="node2" href="$structTCB__sctTCB__t.html" title="Structure for the task control block (TCB)" alt="" coords="5,5,116,32"/>
+<area shape="rect" id="node3" href="$structMutex__WaitingTask.html" title=" " alt="" coords="109,95,257,121"/>
+</map>

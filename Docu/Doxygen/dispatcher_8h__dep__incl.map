@@ -1,0 +1,7 @@
+<map id="Core/Inc/scheduling/dispatcher.h" name="Core/Inc/scheduling/dispatcher.h">
+<area shape="rect" id="node1" title="PendSV&#45;based context switching interface for RTOS." alt="" coords="241,5,390,47"/>
+<area shape="rect" id="node2" href="$main_8c.html" title=": Main program body" alt="" coords="5,102,129,129"/>
+<area shape="rect" id="node3" href="$dispatcher_8c.html" title="Implementation of PendSV&#45;driven dispatcher routines." alt="" coords="153,95,304,136"/>
+<area shape="rect" id="node4" href="$sched_8c.html" title="implementation of the RTOS scheduler" alt="" coords="328,95,479,136"/>
+<area shape="rect" id="node5" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="503,102,679,129"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="Core/Inc/sync/semaphore.h" name="Core/Inc/sync/semaphore.h">
+<area shape="rect" id="node1" title="Binary semaphore module of the RTOS." alt="" coords="999,5,1198,32"/>
+<area shape="rect" id="node2" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="490,80,614,107"/>
+<area shape="rect" id="node4" href="$main_8c.html" title=": Main program body" alt="" coords="231,244,355,271"/>
+<area shape="rect" id="node6" href="$test__semaphore_8h.html" title="Semaphore test definitions and task prototypes." alt="" coords="928,155,1061,196"/>
+<area shape="rect" id="node10" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="1136,80,1291,107"/>
+<area shape="rect" id="node11" href="$semaphore_8c.html" title="Binary semaphore implementation for RTOS." alt="" coords="1315,80,1514,107"/>
+<area shape="rect" id="node3" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="5,155,152,196"/>
+<area shape="rect" id="node5" href="$test__scheduling_8h.html" title="Scheduling test definitions and task prototypes." alt="" coords="227,155,360,196"/>
+<area shape="rect" id="node7" href="$stm32l4xx__hal__msp_8c.html" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="384,155,533,196"/>
+<area shape="rect" id="node8" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="557,162,733,189"/>
+<area shape="rect" id="node9" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="757,155,904,196"/>
+</map>
