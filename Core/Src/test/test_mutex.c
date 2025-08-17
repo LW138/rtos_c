@@ -1,19 +1,3 @@
-/*
- * Mutex Test Scenario
- *
- * This test scenario is designed to evaluate the behavior and correctness of our mutex implementation.
- * The test initializes a shared mutex and creates several tasks with equal priorities.
- * The tasks repeatedly try to lock the mutex, increment the shared resource, and then unlock the mutex,
- * simulating concurrent access and ensuring mutual exclusion.
-
-
- * How to run:
- * 1. Call `init_mutex_test()` during system initialization.
- * 2. Observe the tasks in SystemView.
- * 3. The tasks will log their attempts to lock the mutex, increment the shared resource, and unlock it.
- * 4. Verify that the shared resource is incremented correctly and that no two tasks access it simultaneously.
- */
-
 #include "test/test_mutex.h"
 #include "tasks/task_manager.h"
 

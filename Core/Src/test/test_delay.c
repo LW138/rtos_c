@@ -1,7 +1,3 @@
-//
-// Created by luca on 16.08.25.
-//
-
 #include "test/test_delay.h"
 
 

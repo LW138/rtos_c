@@ -40,9 +40,9 @@
  */
 #define ENABLE_LOGGING_IN_ISR              0 /**< Logging inside ISRs. */
 #define ENABLE_LOGGING_IN_MQUEUE           1 /**< Logging for message queues. */
-#define ENABLE_LOGGING_IN_MUTEX            0 /**< Logging for mutex operations. */
-#define ENABLE_LOGGING_IN_SEMAPHORE        0 /**< Logging for semaphore operations. */
-#define ENABLE_LOGGING_IN_AUDIO_PROCESSING 0 /**< Logging for audio pipeline. */
+#define ENABLE_LOGGING_IN_MUTEX            1 /**< Logging for mutex operations. */
+#define ENABLE_LOGGING_IN_SEMAPHORE        1 /**< Logging for semaphore operations. */
+#define ENABLE_LOGGING_IN_AUDIO_PROCESSING 1 /**< Logging for audio pipeline. */
 #define ENABLE_LOGGING_IN_SCHEDULING       1 /**< Logging for scheduler core. */
 #define ENABLE_LOGGING_IN_DELAY            1
 

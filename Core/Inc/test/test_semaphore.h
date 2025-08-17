@@ -1,7 +1,26 @@
 /**
  * @file    test_semaphore.h
- * @brief   Semaphore test definitions and task prototypes.
+ * @brief
+ *
+ * Semaphore Test
+ *
+ * This test verifies the correct operation of the binary semaphore implementation in the RTOS.
+ * It covers the following aspects:
+ *  - Semaphore initialization and acquisition
+ *  - Task synchronization using a shared semaphore (button_sem)
+ *  - Blocking and waking tasks based on semaphore availability
+ *  - Resource protection and mutual exclusion
+ *
+ * The test creates two tasks with equal priorities and an idle task. The semaphore is initialized and immediately taken,
+ * simulating a locked state. The tasks attempt to acquire the semaphore in a blocking manner. When the semaphore is released
+ * (due to blue user button press), the tasks can aquire it and toggle their LEDs.
+ *
+ * How to run:
+ * 1. Call `init_semaphore_test()` during system initialization.
+ * 2. Press the blue user button to release the semaphore and allow tasks to run.
+ * 3. Observe the LED toggling behavior on the board and the logs in SystemView.
  */
+
 
 
 #ifndef RTOS_TEST_SEMAPHORE_H

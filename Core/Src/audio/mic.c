@@ -242,8 +242,6 @@ void change_audio_threshold(MessageData* data) {
     memcpy(payloadBuf, data->message->payload, payloadLen);
     payloadBuf[payloadLen] = '\0';
 
-    AUDIO_LOGF("Payload: %s", payloadBuf);
-
     // Convert the payload to an integer
     if (convert_to_int(payloadBuf, &new_threshold) == 0) {
         AUDIO_LOGF("New Audio Threshold: %d", new_threshold);

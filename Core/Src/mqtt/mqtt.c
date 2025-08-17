@@ -34,8 +34,8 @@ extern MessageQueue_t send_status_queue; // Message queue for sending status upd
 
 
 // === MQTT Konfiguration ===
-//#define MQTT_BROKER_IP        "192.168.178.10"
-#define MQTT_BROKER_IP        "192.168.189.3"
+#define MQTT_BROKER_IP        "192.168.179.4"
+//#define MQTT_BROKER_IP        "192.168.189.3"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
