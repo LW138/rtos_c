@@ -75,30 +75,30 @@ int16_t highpass(int16_t x) {
 
 void HAL_DFSDM_FilterRegConvHalfCpltCallback(DFSDM_Filter_HandleTypeDef *h)
 {
-    // leer lassen: Halb-DMA-Callback wird ignoriert
+    // leave empty to ignore half-DMA callback
 }
 
 void HAL_DFSDM_FilterRegConvCpltCallback(DFSDM_Filter_HandleTypeDef *h)
 {
-    // for (size_t i = 0; i < DFSDM_FRAME/2; i++) {
-    //     int16_t s = sat16_shift(dfsdm_buf[DFSDM_FRAME/2 + i]);
-    //     s = highpass(s);
-    //     pcm_buf[DFSDM_FRAME/2 + i] = s;
-    // }
-    // calc_rms_and_print(&pcm_buf[DFSDM_FRAME/2], DFSDM_FRAME/2);
+    // release the mic semaphore to signal that the DFSDM buffer is full
+    // and the mic_read task can start processing the data
     if (release_semaphore(&mic_sem) == SEMAPHORE_ACCESS_GRANTED) {
-        //AUDIO_LOGF("DFSM Buffer is full, start processing!");
+        // AUDIO_LOGF("DFSM Buffer is full, start processing!");
     } else {
         send_status_to_mqtt("DFSM Buffer is full, but semaphore release failed!");
         AUDIO_LOGF("DFSM Buffer is full, but semaphore release failed!");
     }
 }
 
+// Initializes the semaphores for microphone processing
+// The mic semaphore is taken initially to block the mic_read task until the first DFSDM
 void init_mic_semaphore(void) {
     create_semaphore(&mic_sem);
     take_semaphore(&mic_sem);
 }
 
+// Initializes the semaphore for the audio subsystem
+// The audio semaphore is taken initially to block the audio_threshold_check task until the first mic_read
 void init_audio_semaphore(void) {
     create_semaphore(&audio_sem);
     take_semaphore(&audio_sem);
@@ -108,26 +108,31 @@ void init_audio_semaphore(void) {
 void mic_read()
 {
     while (1) {
+        // Wait for the mic semaphore to be released by the DFSDM filter callback
         Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&mic_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED) {
             AUDIO_LOGF("DFSM Buffer is full, start processing!");
 
+            // Process the DFSDM buffer
             for (size_t i = 0; i < DFSDM_FRAME; i++) {
-                int16_t s = sat16_shift(dfsdm_buf[i]);   // >>8 skaliert
-                s = highpass(s);                         // DC-Offset weg
+                int16_t s = sat16_shift(dfsdm_buf[i]);   // >>8 scaled
+                s = highpass(s);
                 pcm_buf[i] = s;
             }
+            // Calculate RMS and send to audio queue
             uint32_t rms = 0;
             rms = calc_rms_and_print(&pcm_buf[0], DFSDM_FRAME);
 
             if (send_to_message_queue(&audio_queue, &rms, sizeof(rms)) == 0) {
+                // Release the audio semaphore to signal that new audio data is available
                 release_semaphore(&audio_sem);
             } else {
                 send_status_to_mqtt("Producer Queue full, could not sent\n");
                 AUDIO_LOGF("Producer Queue full, could not sent\n");
                 release_semaphore(&audio_sem);
             }
+            // Take the mic semaphore again to wait for the next DFSDM buffer
             take_semaphore(&mic_sem);
             scheduler_tick();
         }
@@ -138,13 +143,16 @@ void audio_threshold_check() {
     uint32_t value = 0;
     while (1)
     {
+        // Wait for the audio semaphore to be released by the mic_read task
         Semaphore_AccessStatus_t status = acquire_semaphore_blocking(&audio_sem, current_task);
 
         if (status == SEMAPHORE_ACCESS_GRANTED)
         {
             if (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
+                // check if the value exceeds the threshold
                 if (value > threshold)
                 {
+                    // Send the value to the send_peak_queue if it exceeds the threshold
                     if (send_to_message_queue(&send_peak_queue, &value, sizeof(value)) == 0) {
                     } else {
                         send_status_to_mqtt("Send Peak Queue full, could not sent\n");
@@ -156,6 +164,7 @@ void audio_threshold_check() {
                 //    AUDIO_LOGF("Audio Threshold not exceeded: %d\n", value);
                 }
             }
+            // take the audio semaphore again to wait for the next mic_read
             take_semaphore(&audio_sem);
             scheduler_tick();
         }
@@ -163,64 +172,68 @@ void audio_threshold_check() {
     }
 }
 
-int convertToInt(const char *input, int *outValue) {
+int convert_to_int(const char *input, int *outValue) {
     char *endptr;
     long val;
 
+    // Check for null pointers
     if (input == NULL || outValue == NULL) {
-        return -1; // Ungültige Argumente
+        return -1;
     }
 
-    // Führende Leerzeichen überspringen
+    // Skip leading whitespace
     while (*input == ' ' || *input == '\t') {
         input++;
     }
 
+    // Reject negative numbers
     if (*input == '-') {
         return -2;
     }
-    if (*input == '+') {
-        input++;
-    }
 
+    // Convert string to long integer
     val = strtol(input, &endptr, 10);
 
-    // Keine Ziffer gefunden
+    // Check if no digits were found
     if (endptr == input) {
-        return -3; // keine Zahl
+        return -3;
     }
 
-    // Reststring prüfen: nur erlaubte Whitespaces am Ende
+    // Check for invalid trailing characters
     while (*endptr != '\0') {
         if (*endptr != ' ' && *endptr != '\t' && *endptr != '\n' && *endptr != '\r') {
-            return -4; // ungültiges Zeichen nach Zahl
+            return -4;
         }
         endptr++;
     }
 
+    // Store result as int
     *outValue = (int)val;
     return 0; // OK
 }
 
+// Callback function to change the audio threshold via MQTT
 void change_audio_threshold(MessageData* data) {
     int new_threshold = 0;
 
     char payloadBuf[256];
 
-    // Payload kopieren und nullterminieren
+    // Ensure the payload is null-terminated and fits in the buffer
     int payloadLen = (data->message->payloadlen < sizeof(payloadBuf) - 1) ? data->message->payloadlen : sizeof(payloadBuf) - 1;
     memcpy(payloadBuf, data->message->payload, payloadLen);
     payloadBuf[payloadLen] = '\0';
 
     AUDIO_LOGF("Payload: %s", payloadBuf);
 
-    if (convertToInt(payloadBuf, &new_threshold) == 0) {
+    // Convert the payload to an integer
+    if (convert_to_int(payloadBuf, &new_threshold) == 0) {
         AUDIO_LOGF("New Audio Threshold: %d", new_threshold);
     } else {
         AUDIO_LOGF("Error while converting Audio Thresholds");
         return;
     }
 
+    // Change the threshold if the new value is valid
     if (new_threshold >= 0) {
         threshold = new_threshold;
         AUDIO_LOGF("Audio Threshold changed: %d\n", threshold);
@@ -230,6 +243,7 @@ void change_audio_threshold(MessageData* data) {
 }
 
 void send_threshold_to_mqtt(MessageData* data) {
+    // Send the current audio threshold to MQTT
     uint32_t value = threshold;
     if (send_to_message_queue(&send_threshold_queue, &value, sizeof(value)) == 0) {
     } else {
@@ -240,6 +254,7 @@ void send_threshold_to_mqtt(MessageData* data) {
 }
 
 void send_status_to_mqtt(const char *input) {
+    // Send the current audio status to MQTT
     if (send_to_message_queue(&send_status_queue, &input, sizeof(input)) == 0) {
     } else {
         AUDIO_LOGF("Send Status Queue full, could not sent\n");
