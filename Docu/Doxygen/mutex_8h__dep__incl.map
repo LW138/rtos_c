@@ -1,0 +1,6 @@
+<map id="Core/Inc/sync/mutex.h" name="Core/Inc/sync/mutex.h">
+<area shape="rect" id="node1" title="Mutex module of the RTOS." alt="" coords="93,5,259,32"/>
+<area shape="rect" id="node2" href="$test__mutex_8h.html" title="Mutex test definitions: shared state and test task prototypes." alt="" coords="5,80,139,121"/>
+<area shape="rect" id="node3" href="$main_8c.html" title=": Main program body" alt="" coords="62,169,186,196"/>
+<area shape="rect" id="node4" href="$mutex_8c.html" title="Mutex implementation for RTOS." alt="" coords="214,87,381,114"/>
+</map>

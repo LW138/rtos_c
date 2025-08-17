@@ -1,0 +1,13 @@
+<map id="Core/Inc/test/test_delay.h" name="Core/Inc/test/test_delay.h">
+<area shape="rect" id="node1" title="Blocking and non&#45;blocking delay test tasks and initializer." alt="" coords="343,5,476,47"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,95,136,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="161,95,311,121"/>
+<area shape="rect" id="node4" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="576,95,723,121"/>
+<area shape="rect" id="node5" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="476,169,577,196"/>
+<area shape="rect" id="node9" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="387,95,552,121"/>
+<area shape="rect" id="node10" href="$delay_8h.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="747,95,850,121"/>
+<area shape="rect" id="node8" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="601,169,705,196"/>
+<area shape="rect" id="node6" title=" " alt="" coords="659,319,730,345"/>
+<area shape="rect" id="node7" href="$tcb_8h_source.html" title=" " alt="" coords="667,244,722,271"/>
+<area shape="rect" id="node11" title=" " alt="" coords="831,169,913,196"/>
+</map>

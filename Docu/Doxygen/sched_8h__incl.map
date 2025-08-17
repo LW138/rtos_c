@@ -1,0 +1,7 @@
+<map id="Core/Inc/scheduling/sched.h" name="Core/Inc/scheduling/sched.h">
+<area shape="rect" id="node1" title="scheduler of the RTOS" alt="" coords="44,5,193,47"/>
+<area shape="rect" id="node2" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="5,95,107,121"/>
+<area shape="rect" id="node5" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="131,95,235,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="21,244,91,271"/>
+<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="62,169,117,196"/>
+</map>

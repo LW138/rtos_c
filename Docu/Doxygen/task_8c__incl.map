@@ -1,0 +1,13 @@
+<map id="Core/Src/tasks/task.c" name="Core/Src/tasks/task.c">
+<area shape="rect" id="node1" title="Task management functions for RTOS." alt="" coords="210,5,368,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="284,304,355,331"/>
+<area shape="rect" id="node3" title=" " alt="" coords="23,80,94,107"/>
+<area shape="rect" id="node4" title=" " alt="" coords="118,80,196,107"/>
+<area shape="rect" id="node5" title=" " alt="" coords="221,80,288,107"/>
+<area shape="rect" id="node6" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="334,155,436,181"/>
+<area shape="rect" id="node8" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="362,80,528,107"/>
+<area shape="rect" id="node9" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="552,80,698,107"/>
+<area shape="rect" id="node11" title=" " alt="" coords="723,80,874,107"/>
+<area shape="rect" id="node7" href="$tcb_8h_source.html" title=" " alt="" coords="358,229,412,256"/>
+<area shape="rect" id="node10" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="573,155,677,181"/>
+</map>

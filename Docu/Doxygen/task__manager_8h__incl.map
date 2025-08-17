@@ -1,0 +1,6 @@
+<map id="Core/Inc/tasks/task_manager.h" name="Core/Inc/tasks/task_manager.h">
+<area shape="rect" id="node1" title="Task manager interface for RTOS." alt="" coords="5,5,152,47"/>
+<area shape="rect" id="node2" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="28,95,129,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="43,244,114,271"/>
+<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="85,169,139,196"/>
+</map>

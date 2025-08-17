@@ -1,0 +1,4 @@
+<map id="message_queue_waiting_task" name="message_queue_waiting_task">
+<area shape="rect" id="node1" title="Structure representing a task that is waiting for a message in the queue ordered in a linked list." alt="" coords="5,95,224,121"/>
+<area shape="rect" id="node2" href="$structTCB__sctTCB__t.html" title="Structure for the task control block (TCB)" alt="" coords="59,5,170,32"/>
+</map>

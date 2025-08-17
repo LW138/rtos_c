@@ -1,0 +1,14 @@
+<map id="Core/Src/sync/mutex.c" name="Core/Src/sync/mutex.c">
+<area shape="rect" id="node1" title="Mutex implementation for RTOS." alt="" coords="378,5,545,32"/>
+<area shape="rect" id="node2" href="$mutex_8h.html" title="Mutex module of the RTOS." alt="" coords="20,80,130,107"/>
+<area shape="rect" id="node6" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="155,80,256,107"/>
+<area shape="rect" id="node7" title=" " alt="" coords="280,80,355,107"/>
+<area shape="rect" id="node8" title=" " alt="" coords="380,80,450,107"/>
+<area shape="rect" id="node9" title=" " alt="" coords="475,80,542,107"/>
+<area shape="rect" id="node10" title=" " alt="" coords="566,80,637,107"/>
+<area shape="rect" id="node11" title=" " alt="" coords="662,80,763,107"/>
+<area shape="rect" id="node12" title=" " alt="" coords="788,80,938,107"/>
+<area shape="rect" id="node3" href="$tcb_8h_source.html" title=" " alt="" coords="151,155,244,181"/>
+<area shape="rect" id="node4" title=" " alt="" coords="162,229,233,256"/>
+<area shape="rect" id="node5" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="23,155,127,181"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Core/Inc/sync/semaphore.h" name="Core/Inc/sync/semaphore.h">
+<area shape="rect" id="node1" title="Binary semaphore module of the RTOS." alt="" coords="5,5,204,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="32,229,103,256"/>
+<area shape="rect" id="node3" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="54,80,155,107"/>
+<area shape="rect" id="node5" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="179,80,283,107"/>
+<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="105,155,160,181"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="Core/Inc/ipc/message_queue.h" name="Core/Inc/ipc/message_queue.h">
+<area shape="rect" id="node1" title="FIFO&#45;Message&#45;Queue&#45;Interface for RTOS Tasks." alt="" coords="223,5,385,47"/>
+<area shape="rect" id="node2" href="$test__message__queue_8h.html" title="Producer/consumer test using a FIFO message queue." alt="" coords="5,95,152,136"/>
+<area shape="rect" id="node3" href="$main_8c.html" title=": Main program body" alt="" coords="71,184,195,211"/>
+<area shape="rect" id="node4" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="227,102,381,129"/>
+<area shape="rect" id="node5" href="$message__queue_8c.html" title="Implementation of message queue functions." alt="" coords="405,95,568,136"/>
+<area shape="rect" id="node6" href="$mqtt_8c.html" title="MQTT client implementation for RTOS." alt="" coords="592,102,749,129"/>
+</map>
