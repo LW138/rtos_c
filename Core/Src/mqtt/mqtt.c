@@ -25,19 +25,18 @@ extern MessageQueue_t send_peak_queue; // Message queue for sending data
 extern MessageQueue_t send_threshold_queue; // Message queue for sending threshold data
 extern MessageQueue_t send_status_queue; // Message queue for sending status updates
 
-// === WiFi Konfiguration ===
+// === WiFi Configuration ===
 #define WIFI_SSID         "EZSE_MQTT_PROJECTS"
 #define WIFI_PW           "esze2025"
 
 
-// === MQTT Konfiguration ===
-#define MQTT_BROKER_IP        "192.168.179.4"
-//#define MQTT_BROKER_IP        "192.168.189.3"
+// === MQTT Configuration ===
+#define MQTT_BROKER_IP        "192.168.178.10"
 #define MQTT_BROKER_PORT      1883
 #define MQTT_BROKER_USER      "ezse"
 #define MQTT_BROKER_PW        "ezse2025"
-#define MQTT_BROKER_CLIENT_ID "MP34DT01"   // Sensorname
-#define MQTT_KEEP_ALIVE       60           // Sekunden
+#define MQTT_BROKER_CLIENT_ID "MP34DT01"
+#define MQTT_KEEP_ALIVE       60
 
 static unsigned char sendbuf[256], readbuf[256];
 Network network;
