@@ -7,13 +7,10 @@
  *
 */
 
-
-#include "sync/mutex.h"
-#include "tasks/task.h"
 #include <stddef.h>
 #include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
+#include "sync/mutex.h"
+#include "tasks/task.h"
 #include "cmsis_gcc.h"
 #include "SEGGER_SYSVIEW.h"
 

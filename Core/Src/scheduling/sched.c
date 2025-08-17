@@ -41,6 +41,7 @@ void init_sched(void) {
     scheduler_tick();
 }
 
+
 void scheduler_tick(void) {
     /* check if the scheduler is already initialized because systick interrupt could also be called before init_sched
      * if so -> early return */
@@ -55,6 +56,7 @@ void scheduler_tick(void) {
     scheduler_select_next_task();
     context_switch();
 }
+
 
 void scheduler_select_next_task(void) {
     if (!is_context_switching){

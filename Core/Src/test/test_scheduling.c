@@ -48,11 +48,6 @@ void task_that_will_be_blocked(void *args) {
 }
 
 
-
-
-
-
-
 // Fibonacci workload to consume CPU cycles without recursion (safe stack usage)
 static uint32_t fib_iter(uint32_t n) {
     uint32_t a = 0, b = 1;
@@ -64,11 +59,6 @@ static uint32_t fib_iter(uint32_t n) {
     }
     return a; // F(n)
 }
-
-
-
-
-
 
 
 // Dummy worker tasks now compute Fibonacci workloads

@@ -7,9 +7,9 @@
  *
 */
 
-#include "sync/semaphore.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "sync/semaphore.h"
 #include "cmsis_gcc.h" // Für __disable_irq, __enable_irq
 #include "SEGGER_SYSVIEW.h"
 

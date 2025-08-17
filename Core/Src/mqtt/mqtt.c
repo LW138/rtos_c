@@ -7,16 +7,13 @@
  *
 */
 
-#include "../../Inc/mqtt/mqtt.h"
+#include <string.h>
+#include "mqtt/mqtt.h"
 #include "SEGGER_SYSVIEW.h"
 #include "stm32l4xx_hal.h"
 #include "es_wifi.h"
-#include "es_wifi_io.h"
 #include "wifi.h"
-#include "es_wifi_conf.h"
 #include "mqtt/network.h"
-#include <string.h>
-#include <stdlib.h>
 
 #define SUCCESS MQTTCLIENT_SUCCESS
 #include "MQTTClient.h"
