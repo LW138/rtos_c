@@ -9,8 +9,6 @@
 
 #include "mqtt/network.h"
 #include "wifi.h"
-#include "SEGGER_SYSVIEW.h"
-#include <string.h>
 
 // Converts an IPv4 address string (e.g., "192.168.1.1") to a 4-byte array.
 // Returns 0 on success, -1 if the format is invalid, -2 if any octet is out of range.

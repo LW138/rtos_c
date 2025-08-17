@@ -7,10 +7,9 @@
  *
 */
 
-#include "audio/mic.h"
 #include <stdlib.h>
 #include <string.h>
-#include "audio/audio.h"
+#include "audio/mic.h"
 #include "stm32l4xx_hal.h"
 #include "SEGGER_SYSVIEW.h"
 #include "ipc/message_queue.h"

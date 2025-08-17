@@ -8,7 +8,6 @@
 */
 
 // system includes
-#include <stdint.h>
 #include <string.h>
 #include <malloc.h>
 #include <stdio.h>

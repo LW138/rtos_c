@@ -7,9 +7,9 @@
  *
 */
 
-#include "sync/delay.h"
 #include <stdbool.h>
 #include <stdint.h>
+#include "sync/delay.h"
 #include "scheduling/sched.h"
 #include "stm32l4xx_hal.h"
 #include "tasks/task.h"
