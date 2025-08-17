@@ -15,6 +15,7 @@ DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
 DMA_HandleTypeDef hdma_dfsdm1_flt0;
 
 static int MX_DFSDM1_Init(void) {
+    // Set the variables for the DFSDM1 filter
     hdfsdm1_filter0.Instance = DFSDM1_Filter0;
     hdfsdm1_filter0.Init.RegularParam.Trigger = DFSDM_FILTER_SW_TRIGGER;
     hdfsdm1_filter0.Init.RegularParam.FastMode = DISABLE;
@@ -23,11 +24,12 @@ static int MX_DFSDM1_Init(void) {
     hdfsdm1_filter0.Init.FilterParam.Oversampling = 128;
     hdfsdm1_filter0.Init.FilterParam.IntOversampling = 1;
 
+    // Initialize the DFSDM1 filter
     if (HAL_DFSDM_FilterInit(&hdfsdm1_filter0) != HAL_OK){
         return -1;
     }
 
-
+    // Set the variables for the DFSDM1 channel
     hdfsdm1_channel2.Instance = DFSDM1_Channel2;
     hdfsdm1_channel2.Init.OutputClock.Activation = ENABLE;
     hdfsdm1_channel2.Init.OutputClock.Selection = DFSDM_CHANNEL_OUTPUT_CLOCK_SYSTEM;
@@ -42,10 +44,12 @@ static int MX_DFSDM1_Init(void) {
     hdfsdm1_channel2.Init.Offset = 0;
     hdfsdm1_channel2.Init.RightBitShift = 0x00;
 
+    // Initialize the DFSDM1 channel
     if (HAL_DFSDM_ChannelInit(&hdfsdm1_channel2) != HAL_OK){
         return -1;
     }
 
+    // Configure the DFSDM1 filter to use the channel
     if (HAL_DFSDM_FilterConfigRegChannel(&hdfsdm1_filter0, DFSDM_CHANNEL_2, DFSDM_CONTINUOUS_CONV_ON) != HAL_OK){
         return -1;
     }
