@@ -1,12 +1,23 @@
 <map id="Core/Src/sync/semaphore.c" name="Core/Src/sync/semaphore.c">
-<area shape="rect" id="node1" title="Binary semaphore implementation for RTOS." alt="" coords="203,5,401,32"/>
-<area shape="rect" id="node2" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="7,80,149,107"/>
-<area shape="rect" id="node7" title=" " alt="" coords="173,80,244,107"/>
-<area shape="rect" id="node8" title=" " alt="" coords="269,80,335,107"/>
-<area shape="rect" id="node9" title=" " alt="" coords="359,80,461,107"/>
-<area shape="rect" id="node10" title=" " alt="" coords="485,80,636,107"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5,304,76,331"/>
-<area shape="rect" id="node4" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="27,155,129,181"/>
-<area shape="rect" id="node6" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="153,155,257,181"/>
-<area shape="rect" id="node5" href="$tcb_8h_source.html" title=" " alt="" coords="79,229,133,256"/>
+<area shape="rect" id="Node000001" title="Binary semaphore implementation for RTOS." alt="" coords="185,5,370,31"/>
+<area shape="rect" id="Node000002" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="8,79,136,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,34,122,76,121,71,242,29"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="161,79,224,105"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="265,34,220,71,216,67,261,29"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="247,79,308,105"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="280,31,280,63,275,63,275,31"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="331,79,427,105"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="296,29,351,67,348,72,293,34"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="450,79,606,105"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="321,29,472,72,471,77,319,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="7,300,71,326"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="56,107,34,127,16,154,9,188,11,223,19,257,29,285,24,287,14,258,6,224,3,187,11,152,30,123,53,103"/>
+<area shape="rect" id="Node000004" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="26,153,119,178"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="75,105,75,137,70,137,70,105"/>
+<area shape="rect" id="Node000006" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="143,153,239,178"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="94,103,159,142,156,147,91,107"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="72,179,48,285,43,284,67,178"/>
+<area shape="rect" id="Node000005" href="$tcb_8h_source.html" title=" " alt="" coords="76,226,127,252"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="80,178,93,211,88,213,75,180"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="93,254,62,290,58,286,89,250"/>
 </map>

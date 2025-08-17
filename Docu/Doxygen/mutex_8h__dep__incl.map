@@ -1,6 +1,10 @@
 <map id="Core/Inc/sync/mutex.h" name="Core/Inc/sync/mutex.h">
-<area shape="rect" id="node1" title="Mutex module of the RTOS." alt="" coords="93,5,259,32"/>
-<area shape="rect" id="node2" href="$test__mutex_8h.html" title="Mutex test definitions: shared state and test task prototypes." alt="" coords="5,80,139,121"/>
-<area shape="rect" id="node3" href="$main_8c.html" title=": Main program body" alt="" coords="62,169,186,196"/>
-<area shape="rect" id="node4" href="$mutex_8c.html" title="Mutex implementation for RTOS." alt="" coords="214,87,381,114"/>
+<area shape="rect" id="Node000001" title="Mutex module of the RTOS." alt="" coords="88,5,243,31"/>
+<area shape="rect" id="Node000002" href="$test__mutex_8h.html" title="Mutex test definitions: shared state and test task prototypes." alt="" coords="5,79,129,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,43,93,81,90,77,137,39"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title=": Main program body" alt="" coords="58,168,174,193"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="163,47,143,120,124,168,119,166,138,119,157,46"/>
+<area shape="rect" id="Node000004" href="$mutex_8c.html" title="Mutex implementation for RTOS." alt="" coords="204,86,360,112"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="197,38,265,84,262,88,194,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,132,111,166,106,168,85,134"/>
 </map>

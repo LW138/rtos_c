@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['_5fsbrk_0',['_sbrk',['../sysmem_8c.html#afcc86b0f227230278459bfaa6e3a2961',1,'sysmem.c']]]
+  ['1_0',['1',['../system__stm32l4xx_8c.html#autotoc_md4',1,'AHB Prescaler | 1'],['../system__stm32l4xx_8c.html#autotoc_md5',1,'APB1 Prescaler | 1'],['../system__stm32l4xx_8c.html#autotoc_md6',1,'APB2 Prescaler | 1'],['../system__stm32l4xx_8c.html#autotoc_md7',1,'PLL_M | 1']]]
 ];

@@ -1,12 +1,28 @@
 <map id="Core/Src/sync/delay.c" name="Core/Src/sync/delay.c">
-<area shape="rect" id="node1" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="218,5,377,32"/>
-<area shape="rect" id="node2" href="$delay_8h.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="97,80,199,107"/>
-<area shape="rect" id="node3" title=" " alt="" coords="21,155,104,181"/>
-<area shape="rect" id="node4" title=" " alt="" coords="147,304,218,331"/>
-<area shape="rect" id="node7" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="224,80,371,107"/>
-<area shape="rect" id="node8" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="357,155,459,181"/>
-<area shape="rect" id="node9" title=" " alt="" coords="445,80,576,107"/>
-<area shape="rect" id="node10" title=" " alt="" coords="601,80,751,107"/>
-<area shape="rect" id="node5" href="$tcb_8h_source.html" title=" " alt="" coords="179,229,272,256"/>
-<area shape="rect" id="node6" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="229,155,333,181"/>
+<area shape="rect" id="Node000001" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="205,5,354,31"/>
+<area shape="rect" id="Node000002" href="$delay_8h.html" title="Software delay utilities using soft timers for RTOS tasks." alt="" coords="96,79,189,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,34,181,74,178,69,255,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="21,153,96,178"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="205,28,174,35,142,45,112,60,86,81,69,108,62,138,57,137,65,106,82,77,109,56,140,40,173,29,204,23"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,300,205,326"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="205,30,134,48,98,62,65,81,45,97,31,112,21,129,12,153,8,176,13,198,24,218,41,236,83,268,128,291,126,296,81,272,37,240,20,221,8,200,3,177,7,152,16,127,26,108,41,93,62,77,96,58,132,43,204,25"/>
+<area shape="rect" id="Node000007" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="213,79,346,105"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="282,31,282,63,277,63,277,31"/>
+<area shape="rect" id="Node000008" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="341,153,434,178"/>
+<area shape="poly" id="edge15_Node000001_Node000008" title=" " alt="" coords="304,29,333,50,361,77,376,107,385,137,380,138,371,109,356,81,330,54,301,34"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="422,79,538,105"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="315,29,432,71,431,76,313,34"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="562,79,718,105"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="342,29,564,73,563,78,341,34"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,107,86,144,82,140,126,103"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="146,105,150,168,161,252,168,284,163,286,156,252,145,168,140,105"/>
+<area shape="rect" id="Node000005" href="$tcb_8h_source.html" title=" " alt="" coords="170,226,256,252"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="151,104,203,211,198,213,146,106"/>
+<area shape="rect" id="Node000006" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="221,153,317,178"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="165,103,236,142,233,147,163,108"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="209,254,190,288,185,285,204,251"/>
+<area shape="poly" id="edge13_Node000007_Node000006" title=" " alt="" coords="281,105,276,138,271,137,275,104"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="300,103,358,141,355,146,297,107"/>
+<area shape="poly" id="edge11_Node000008_Node000004" title=" " alt="" coords="373,181,269,254,207,294,204,289,266,250,370,177"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="359,181,258,222,256,218,357,176"/>
 </map>

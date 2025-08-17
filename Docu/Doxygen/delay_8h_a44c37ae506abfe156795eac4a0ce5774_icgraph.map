@@ -1,0 +1,5 @@
+<map id="delay_tick" name="delay_tick">
+<area shape="rect" id="Node000001" title="Advances all active soft timers by one tick." alt="" coords="175,5,255,31"/>
+<area shape="rect" id="Node000002" href="$stm32l4xx__it_8c.html#ab5e09814056d617c521549e542639b7e" title="This function handles System tick timer." alt="" coords="5,5,127,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,21,127,21,127,16,159,16"/>
+</map>

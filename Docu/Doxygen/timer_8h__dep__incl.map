@@ -1,5 +1,7 @@
 <map id="Core/Inc/sync/timer.h" name="Core/Inc/sync/timer.h">
-<area shape="rect" id="node1" title="System Tick Timer configuration for RTOS." alt="" coords="71,5,229,32"/>
-<area shape="rect" id="node2" href="$main_8c.html" title=": Main program body" alt="" coords="5,80,129,107"/>
-<area shape="rect" id="node3" href="$timer_8c.html" title="System Tick Timer configuration for RTOS." alt="" coords="153,80,312,107"/>
+<area shape="rect" id="Node000001" title="System Tick Timer configuration for RTOS." alt="" coords="68,5,214,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title=": Main program body" alt="" coords="5,79,122,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,44,78,81,75,77,115,40"/>
+<area shape="rect" id="Node000003" href="$timer_8c.html" title="System Tick Timer configuration for RTOS." alt="" coords="145,79,294,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,40,208,77,205,81,163,43"/>
 </map>

@@ -1,0 +1,20 @@
+<map id="test_non_blocking" name="test_non_blocking">
+<area shape="rect" id="Node000001" title="Task that exercises the non&#45;blocking delay using soft timers." alt="" coords="5,81,132,107"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="38,82,32,73,36,63,48,57,69,55,90,57,102,64,99,68,88,62,68,60,50,62,40,67,38,72,43,80"/>
+<area shape="rect" id="Node000002" href="$delay_8c.html#aa1d0482496ce2b7c87934b4c574ac875" title="Non&#45;blocking delay for a task using a soft timer." alt="" coords="180,56,315,82"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,83,164,78,164,83,132,88"/>
+<area shape="rect" id="Node000008" href="$group__Scheduler.html#gab1f51f76922fffdb0cdec725038edb09" title="return pointer to the current task control block (TCB) that is selected to be executed." alt="" coords="370,107,488,132"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="132,96,354,112,354,117,132,101"/>
+<area shape="rect" id="Node000003" href="$group__Task.html#gab852d7293114a826169f4d5b61c172ed" title="Change the execution state of a task." alt="" coords="363,5,494,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="295,53,365,33,367,38,297,58"/>
+<area shape="rect" id="Node000004" href="$group__Scheduler.html#ga0e191c376c22b3d5ca4918ffe1797094" title="used to trigger the scheduler tick to select the next task." alt="" coords="542,31,648,56"/>
+<area shape="poly" id="edge8_Node000002_Node000004" title=" " alt="" coords="315,61,527,46,527,51,316,67"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="297,80,367,99,365,105,295,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="495,26,528,31,527,36,494,31"/>
+<area shape="rect" id="Node000005" href="$group__Dispatcher.html#ga017dc188a5879551ed75a9e684a86039" title="Perform a context switch to the next task." alt="" coords="733,5,842,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="648,34,717,25,718,30,649,39"/>
+<area shape="rect" id="Node000007" href="$group__Scheduler.html#gacf4c2a45e576597fa499d80a53a86278" title="selects the next task to run based on the priority of the tasks and round robin approach." alt="" coords="696,55,879,80"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="648,47,680,51,680,57,648,53"/>
+<area shape="rect" id="Node000006" href="$group__Dispatcher.html#ga990538931901e324d6e44e5f2715bf67" title="Trigger the PendSV interrupt." alt="" coords="927,5,1033,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="843,16,911,16,911,21,843,21"/>
+</map>

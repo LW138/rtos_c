@@ -1,0 +1,74 @@
+<map id="change_task_state" name="change_task_state">
+<area shape="rect" id="Node000001" title="Change the execution state of a task." alt="" coords="719,613,851,639"/>
+<area shape="rect" id="Node000002" href="$group__Semaphore.html#ga58e44d84fc04d3a63b9e4e90164d70f7" title="Attempts to acquire a semaphore, blocking until available." alt="" coords="482,252,671,278"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="772,600,733,497,704,433,669,372,628,319,590,280,594,276,632,316,674,369,709,431,738,495,777,598"/>
+<area shape="rect" id="Node000004" href="$group__TaskManager.html#ga2aae2290a141fddcea3fb6009acbb445" title="Initialize all tasks and configure their initial state." alt="" coords="48,129,126,155"/>
+<area shape="poly" id="edge29_Node000001_Node000004" title=" " alt="" coords="779,598,767,492,746,348,731,275,713,209,693,155,669,119,618,71,567,38,516,18,464,9,409,10,351,19,218,55,183,71,151,91,103,131,100,127,148,87,180,66,216,50,349,14,409,5,464,4,518,13,569,34,621,67,673,115,697,153,718,208,736,274,751,347,772,492,784,598"/>
+<area shape="rect" id="Node000007" href="$test__semaphore_8c.html#a8e1c955a47bcc3833c5a4424c77b02f2" title="Initializes the semaphore test (idle + two test tasks)." alt="" coords="18,325,156,351"/>
+<area shape="poly" id="edge28_Node000001_Node000007" title=" " alt="" coords="769,601,730,539,703,506,670,479,642,467,592,452,451,417,156,354,157,349,452,412,594,447,644,462,673,475,706,502,735,536,773,598"/>
+<area shape="rect" id="Node000009" href="$delay_8c.html#aa1d0482496ce2b7c87934b4c574ac875" title="Non&#45;blocking delay for a task using a soft timer." alt="" coords="509,537,644,563"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="736,610,670,585,618,566,619,561,672,580,737,605"/>
+<area shape="rect" id="Node000011" href="$test__scheduling_8c.html#afe02285b6f7bac1e3f9b38c5f4400c6b" title="Initializes the idle scheduling test (idle + two demo tasks)." alt="" coords="5,464,169,490"/>
+<area shape="poly" id="edge23_Node000001_Node000011" title=" " alt="" coords="761,604,721,564,697,544,670,527,607,499,541,480,472,467,404,460,275,458,169,467,169,462,274,453,404,454,473,461,542,474,609,494,673,523,700,540,725,560,765,600"/>
+<area shape="rect" id="Node000013" href="$test__delay_8c.html#af5ed2839728130624000483452d5a6a1" title="Initializes the delay test (idle + blocking/non&#45;blocking tasks)." alt="" coords="34,600,140,626"/>
+<area shape="poly" id="edge22_Node000001_Node000013" title=" " alt="" coords="704,627,140,617,140,611,704,622"/>
+<area shape="rect" id="Node000014" href="$delay_8c.html#a44c37ae506abfe156795eac4a0ce5774" title="Advances all active soft timers by one tick." alt="" coords="536,639,617,664"/>
+<area shape="poly" id="edge19_Node000001_Node000014" title=" " alt="" coords="705,639,617,649,617,644,704,633"/>
+<area shape="rect" id="Node000016" href="$group__Semaphore.html#ga54aa23a79131f2044f84dfb3fb746af7" title="Flushes the semaphore waiting queue, waking all waiting tasks." alt="" coords="516,688,637,714"/>
+<area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="745,649,672,679,637,690,636,685,670,674,743,644"/>
+<area shape="rect" id="Node000017" href="$test__message__queue_8c.html#ab611c3775aa87d1afe9ffa0e0fbceb5f" title="Initializes the message queue test (idle + producer/consumer tasks)." alt="" coords="492,737,661,763"/>
+<area shape="poly" id="edge24_Node000001_Node000017" title=" " alt="" coords="764,653,724,692,673,729,647,739,645,734,670,724,721,688,761,649"/>
+<area shape="rect" id="Node000018" href="$test__mutex_8c.html#af27f71688c5e090b059f1188105547ac" title="Initializes the mutex test: creates shared mutex and test tasks." alt="" coords="32,899,142,924"/>
+<area shape="poly" id="edge25_Node000001_Node000018" title=" " alt="" coords="774,654,758,684,736,718,707,751,673,778,610,806,553,819,500,820,449,815,398,809,344,806,284,811,218,829,184,844,153,863,105,900,102,896,150,859,182,839,216,824,283,806,343,800,398,804,450,810,500,815,552,814,608,801,670,773,704,748,732,715,754,682,770,652"/>
+<area shape="rect" id="Node000019" href="$test__scheduling_8c.html#aee9d3928e674f31d8488ed6b6512749f" title="Initializes the priority scheduling test." alt="" coords="508,985,645,1011"/>
+<area shape="poly" id="edge26_Node000001_Node000019" title=" " alt="" coords="784,655,774,715,755,793,722,876,700,916,673,952,649,973,621,987,618,982,646,968,669,948,696,913,718,874,750,791,769,714,778,655"/>
+<area shape="rect" id="Node000020" href="$group__Mutex.html#ga5eccfa3d6469050624dc0d42533f2744" title="Attempts to lock a mutex, blocking until available." alt="" coords="505,863,648,888"/>
+<area shape="poly" id="edge30_Node000001_Node000020" title=" " alt="" coords="775,655,737,734,708,780,673,821,642,846,610,865,607,860,639,842,669,818,704,777,732,732,771,652"/>
+<area shape="rect" id="Node000024" href="$group__Semaphore.html#ga079d254ce725ef1a18cb2a22aafab187" title="Releases a semaphore, potentially waking a waiting task." alt="" coords="510,129,644,155"/>
+<area shape="poly" id="edge40_Node000001_Node000024" title=" " alt="" coords="778,599,767,532,746,440,714,339,693,288,669,241,652,216,632,193,593,157,597,154,635,189,656,212,674,238,698,286,719,337,751,439,772,531,783,598"/>
+<area shape="rect" id="Node000026" href="$group__Mutex.html#ga8c0f6107cbf4a26f362b4903600a080d" title="Unlocks a mutex, potentially waking a waiting task." alt="" coords="498,912,655,938"/>
+<area shape="poly" id="edge43_Node000001_Node000026" title=" " alt="" coords="783,655,773,708,754,775,722,844,699,875,673,903,657,914,654,909,670,899,695,872,717,841,749,773,768,707,778,654"/>
+<area shape="rect" id="Node000003" href="$mic_8c.html#ae99d2f410d83b56268fb3d2489866a4e" title="Checks if the audio threshold has been exceeded." alt="" coords="248,179,402,204"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="526,249,433,218,392,208,393,202,435,213,527,244"/>
+<area shape="rect" id="Node000005" href="$mic_8c.html#a428fc5508af6c2cecb10aeb20a7e2904" title="Reads and processes microphone data (DFSDM, DMA, PCM)." alt="" coords="288,129,362,155"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="547,244,496,205,433,169,397,157,363,149,364,144,399,152,435,164,499,200,551,240"/>
+<area shape="rect" id="Node000006" href="$test__semaphore_8c.html#a0b7d520200ec67bcb0b815285b5a7768" title="Semaphore test task 1: acquires semaphore and performs work." alt="" coords="265,325,386,351"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="516,285,373,327,372,322,515,280"/>
+<area shape="rect" id="Node000008" href="$test__semaphore_8c.html#aab522b6cd69b7f3caf2e76f0e9b89623" title="Semaphore test task 2: acquires semaphore and performs work." alt="" coords="265,252,386,278"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="467,268,386,268,386,262,467,262"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="244,178,126,153,127,148,245,172"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="272,145,126,145,126,140,272,140"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="367,313,354,307,325,304,300,306,286,311,283,316,290,323,286,327,278,317,283,307,299,301,325,299,355,302,370,309"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="249,341,157,341,157,336,249,336"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="251,283,217,291,120,327,119,322,216,286,249,277"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="367,240,354,233,325,231,300,233,286,238,283,243,290,250,286,253,278,243,283,234,299,228,325,225,355,228,370,235"/>
+<area shape="rect" id="Node000010" href="$test__scheduling_8c.html#a1699a791add7460183393d9c1b669e92" title="Task that deliberately blocks to demonstrate idle scheduling." alt="" coords="238,501,412,527"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="493,541,412,529,413,524,494,536"/>
+<area shape="rect" id="Node000012" href="$test__delay_8c.html#afbf1858f1a4375312c4a5936e5268a90" title="Task that exercises the non&#45;blocking delay using soft timers." alt="" coords="262,575,388,600"/>
+<area shape="poly" id="edge16_Node000009_Node000012" title=" " alt="" coords="494,565,389,581,388,576,493,560"/>
+<area shape="poly" id="edge15_Node000010_Node000010" title=" " alt="" coords="367,489,354,483,325,480,300,482,286,487,283,492,290,499,286,503,278,493,283,483,299,477,325,475,355,478,370,485"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="224,501,169,492,169,487,225,496"/>
+<area shape="poly" id="edge18_Node000012_Node000012" title=" " alt="" coords="367,563,354,556,325,553,300,555,286,560,283,565,290,573,286,576,278,566,283,556,299,550,325,548,355,551,370,558"/>
+<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="247,598,141,610,140,605,247,593"/>
+<area shape="rect" id="Node000015" href="$stm32l4xx__it_8c.html#ab5e09814056d617c521549e542639b7e" title="This function handles System tick timer." alt="" coords="265,676,386,702"/>
+<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="521,662,387,683,386,677,521,657"/>
+<area shape="poly" id="edge27_Node000019_Node000019" title=" " alt="" coords="613,973,601,967,577,964,555,966,543,971,540,976,546,983,542,987,535,977,539,967,553,961,577,959,602,961,615,968"/>
+<area shape="rect" id="Node000021" href="$test__mutex_8c.html#a71595c58023ca104de994a866ed90cc8" title="Test task 1 exercising mutex lock/unlock and critical section." alt="" coords="279,863,372,888"/>
+<area shape="poly" id="edge31_Node000020_Node000021" title=" " alt="" coords="489,878,373,878,373,873,489,873"/>
+<area shape="rect" id="Node000022" href="$test__mutex_8c.html#a209e2615adec516e4786ca0681f3949f" title="Test task 2 exercising mutex lock/unlock and critical section." alt="" coords="279,936,372,962"/>
+<area shape="poly" id="edge34_Node000020_Node000022" title=" " alt="" coords="507,895,483,902,368,938,366,933,481,897,506,890"/>
+<area shape="rect" id="Node000023" href="$test__mutex_8c.html#aaa622a8455a723d36e87f27cce6b80c3" title="Test task 3 exercising mutex lock/unlock and critical section." alt="" coords="279,1009,372,1035"/>
+<area shape="poly" id="edge37_Node000020_Node000023" title=" " alt="" coords="492,896,484,902,467,919,460,937,452,956,436,976,405,997,372,1011,370,1006,402,992,432,972,447,954,455,935,463,916,480,897,489,892"/>
+<area shape="poly" id="edge32_Node000021_Node000018" title=" " alt="" coords="264,887,143,906,142,901,263,882"/>
+<area shape="poly" id="edge33_Node000021_Node000021" title=" " alt="" coords="367,851,354,844,325,841,300,843,286,848,283,853,290,861,286,864,278,854,283,844,299,838,325,836,355,839,370,846"/>
+<area shape="poly" id="edge35_Node000022_Node000018" title=" " alt="" coords="263,942,142,923,143,918,264,937"/>
+<area shape="poly" id="edge36_Node000022_Node000022" title=" " alt="" coords="367,924,354,917,325,915,300,917,286,922,283,927,290,934,286,937,278,927,283,918,299,912,325,909,355,912,370,919"/>
+<area shape="poly" id="edge38_Node000023_Node000018" title=" " alt="" coords="278,1005,216,977,114,927,116,923,218,972,280,1000"/>
+<area shape="poly" id="edge39_Node000023_Node000023" title=" " alt="" coords="367,997,354,991,325,988,300,990,286,995,283,1000,290,1007,286,1011,278,1001,283,991,299,985,325,983,355,986,370,993"/>
+<area shape="poly" id="edge42_Node000024_Node000005" title=" " alt="" coords="494,145,363,145,363,140,494,140"/>
+<area shape="rect" id="Node000025" href="$mic_8c.html#ae9f72be1e6aec9df9ddff6e2985652c7" title="Callback for complete DFSDM filter conversion (DMA)." alt="" coords="217,65,434,105"/>
+<area shape="poly" id="edge41_Node000024_Node000025" title=" " alt="" coords="502,128,417,108,418,103,503,123"/>
+<area shape="poly" id="edge44_Node000026_Node000021" title=" " alt="" coords="492,911,372,887,373,882,493,906"/>
+<area shape="poly" id="edge45_Node000026_Node000022" title=" " alt="" coords="482,937,373,947,372,942,482,931"/>
+<area shape="poly" id="edge46_Node000026_Node000023" title=" " alt="" coords="501,945,483,951,459,963,435,977,359,1011,357,1006,433,972,456,958,481,946,499,940"/>
+</map>

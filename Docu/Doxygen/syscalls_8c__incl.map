@@ -1,11 +1,19 @@
 <map id="Core/Src/syscalls.c" name="Core/Src/syscalls.c">
-<area shape="rect" id="node1" title="STM32CubeIDE Minimal System calls file." alt="" coords="311,5,454,32"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,80,91,107"/>
-<area shape="rect" id="node3" title=" " alt="" coords="115,80,186,107"/>
-<area shape="rect" id="node4" title=" " alt="" coords="210,80,278,107"/>
-<area shape="rect" id="node5" title=" " alt="" coords="303,80,369,107"/>
-<area shape="rect" id="node6" title=" " alt="" coords="394,80,467,107"/>
-<area shape="rect" id="node7" title=" " alt="" coords="492,80,556,107"/>
-<area shape="rect" id="node8" title=" " alt="" coords="580,80,671,107"/>
-<area shape="rect" id="node9" title=" " alt="" coords="695,80,793,107"/>
+<area shape="rect" id="Node000001" title="STM32CubeIDE Minimal System calls file." alt="" coords="289,5,425,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,85,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="304,34,101,81,100,75,303,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="109,79,173,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="321,34,188,78,187,73,320,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="197,79,258,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="336,34,264,73,262,69,334,29"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="283,79,343,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="352,33,331,67,326,64,347,30"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="368,79,434,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="367,30,388,64,383,67,362,33"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="458,79,515,105"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="380,29,452,69,450,73,378,34"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="538,79,621,105"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="396,29,528,71,527,76,394,34"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="644,79,734,105"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="414,29,629,75,628,80,413,34"/>
 </map>

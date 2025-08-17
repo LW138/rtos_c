@@ -1,0 +1,5 @@
+<map id="create_mutex" name="create_mutex">
+<area shape="rect" id="Node000001" title="Initializes a mutex." alt="" coords="164,5,264,31"/>
+<area shape="rect" id="Node000002" href="$test__mutex_8c.html#af27f71688c5e090b059f1188105547ac" title="Initializes the mutex test: creates shared mutex and test tasks." alt="" coords="5,5,116,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,21,116,21,116,16,148,16"/>
+</map>

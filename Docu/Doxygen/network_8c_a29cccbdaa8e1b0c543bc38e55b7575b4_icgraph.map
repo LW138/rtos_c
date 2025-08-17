@@ -1,0 +1,11 @@
+<map id="read" name="read">
+<area shape="rect" id="Node000001" title=" " alt="" coords="523,5,569,31"/>
+<area shape="rect" id="Node000002" href="$network_8c.html#a67563c718b57c18ecfdbffbfe64d4ff8" title=" " alt="" coords="377,5,475,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="507,21,475,21,475,16,507,16"/>
+<area shape="rect" id="Node000003" href="$mqtt_8c.html#a264709482337dac439174df7211f1dc5" title=" " alt="" coords="258,5,329,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="361,21,330,21,330,16,361,16"/>
+<area shape="rect" id="Node000004" href="$mqtt_8c.html#a161bca6629368a46242fec07a965966a" title=" " alt="" coords="131,5,210,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="242,21,210,21,210,16,242,16"/>
+<area shape="rect" id="Node000005" href="$group__TaskManager.html#ga2aae2290a141fddcea3fb6009acbb445" title="Initialize all tasks and configure their initial state." alt="" coords="5,5,83,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="115,21,83,21,83,16,115,16"/>
+</map>

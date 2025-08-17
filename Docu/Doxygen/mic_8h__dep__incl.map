@@ -1,6 +1,9 @@
 <map id="Core/Inc/audio/mic.h" name="Core/Inc/audio/mic.h">
-<area shape="rect" id="node1" title="Configuration and definitions for the microphone subsystem." alt="" coords="169,5,324,32"/>
-<area shape="rect" id="node2" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="5,87,160,114"/>
-<area shape="rect" id="node3" href="$main_8c.html" title=": Main program body" alt="" coords="185,87,309,114"/>
-<area shape="rect" id="node4" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="333,80,480,121"/>
+<area shape="rect" id="Node000001" title="Configuration and definitions for the microphone subsystem." alt="" coords="161,5,303,31"/>
+<area shape="rect" id="Node000002" href="$mic_8c.html" title="Microphone reading and audio processing functions." alt="" coords="5,86,150,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,41,102,88,100,84,194,36"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title=": Main program body" alt="" coords="174,86,290,112"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,47,235,86,230,86,230,47"/>
+<area shape="rect" id="Node000004" href="$task__manager_8c.html" title="Task manager implementation for RTOS." alt="" coords="315,79,453,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,36,348,76,345,81,267,40"/>
 </map>

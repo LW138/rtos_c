@@ -1,0 +1,6 @@
+<map id="task_that_will_be_blocked" name="task_that_will_be_blocked">
+<area shape="rect" id="Node000001" title="Task that deliberately blocks to demonstrate idle scheduling." alt="" coords="217,29,391,55"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="342,17,329,10,304,8,281,10,269,15,266,20,272,27,268,31,261,21,265,11,280,5,304,3,330,5,344,12"/>
+<area shape="rect" id="Node000002" href="$test__scheduling_8c.html#afe02285b6f7bac1e3f9b38c5f4400c6b" title="Initializes the idle scheduling test (idle + two demo tasks)." alt="" coords="5,29,169,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,45,169,45,169,40,201,40"/>
+</map>

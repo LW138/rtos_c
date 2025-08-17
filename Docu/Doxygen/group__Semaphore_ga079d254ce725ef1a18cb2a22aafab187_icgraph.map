@@ -1,0 +1,9 @@
+<map id="release_semaphore" name="release_semaphore">
+<area shape="rect" id="Node000001" title="Releases a semaphore, potentially waking a waiting task." alt="" coords="396,42,530,68"/>
+<area shape="rect" id="Node000002" href="$mic_8c.html#ae9f72be1e6aec9df9ddff6e2985652c7" title="Callback for complete DFSDM filter conversion (DMA)." alt="" coords="131,5,348,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,47,348,43,349,37,381,42"/>
+<area shape="rect" id="Node000003" href="$mic_8c.html#a428fc5508af6c2cecb10aeb20a7e2904" title="Reads and processes microphone data (DFSDM, DMA, PCM)." alt="" coords="202,70,276,96"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="381,68,277,81,276,76,380,63"/>
+<area shape="rect" id="Node000004" href="$group__TaskManager.html#ga2aae2290a141fddcea3fb6009acbb445" title="Initialize all tasks and configure their initial state." alt="" coords="5,70,83,96"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="187,86,83,86,83,80,187,80"/>
+</map>

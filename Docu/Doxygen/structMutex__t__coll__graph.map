@@ -1,5 +1,9 @@
 <map id="Mutex_t" name="Mutex_t">
-<area shape="rect" id="node1" title=" " alt="" coords="23,184,98,211"/>
-<area shape="rect" id="node2" href="$structTCB__sctTCB__t.html" title="Structure for the task control block (TCB)" alt="" coords="5,5,116,32"/>
-<area shape="rect" id="node3" href="$structMutex__WaitingTask.html" title=" " alt="" coords="109,95,257,121"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="32,361,188,468"/>
+<area shape="rect" id="Node000002" href="$structTCB__sctTCB__t.html" title="Structure for the task control block (TCB)" alt="" coords="5,5,214,153"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,153,103,220,103,290,106,344,101,345,98,290,97,220,101,153"/>
+<area shape="rect" id="Node000003" href="$structMutex__WaitingTask.html" title=" " alt="" coords="164,224,288,290"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="160,151,198,208,193,211,155,154"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,292,161,350,157,346,200,289"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="289,242,307,246,315,257,307,268,303,264,310,257,304,251,287,247"/>
 </map>

@@ -1,7 +1,12 @@
 <map id="Core/Inc/scheduling/sched.h" name="Core/Inc/scheduling/sched.h">
-<area shape="rect" id="node1" title="scheduler of the RTOS" alt="" coords="44,5,193,47"/>
-<area shape="rect" id="node2" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="5,95,107,121"/>
-<area shape="rect" id="node5" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="131,95,235,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="21,244,91,271"/>
-<area shape="rect" id="node4" href="$tcb_8h_source.html" title=" " alt="" coords="62,169,117,196"/>
+<area shape="rect" id="Node000001" title="scheduler of the RTOS" alt="" coords="42,5,179,46"/>
+<area shape="rect" id="Node000002" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="5,94,99,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,48,72,83,68,80,94,45"/>
+<area shape="rect" id="Node000005" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="122,94,219,120"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="128,45,154,80,150,83,123,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="20,241,84,267"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="53,120,49,193,52,226,46,226,44,193,48,120"/>
+<area shape="rect" id="Node000004" href="$tcb_8h_source.html" title=" " alt="" coords="59,168,109,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="60,119,75,152,70,154,55,121"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="81,195,66,228,61,226,76,192"/>
 </map>

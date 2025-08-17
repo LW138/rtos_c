@@ -1,12 +1,27 @@
 <map id="Core/Src/stm32l4xx_hal_msp.c" name="Core/Src/stm32l4xx_hal_msp.c">
-<area shape="rect" id="node1" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="288,5,437,47"/>
-<area shape="rect" id="node2" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="329,95,396,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5,169,136,196"/>
-<area shape="rect" id="node4" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="375,244,476,271"/>
-<area shape="rect" id="node7" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="160,169,325,196"/>
-<area shape="rect" id="node8" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="400,169,547,196"/>
-<area shape="rect" id="node10" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="571,169,712,196"/>
-<area shape="rect" id="node5" title=" " alt="" coords="455,393,526,420"/>
-<area shape="rect" id="node6" href="$tcb_8h_source.html" title=" " alt="" coords="398,319,453,345"/>
-<area shape="rect" id="node9" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="500,244,604,271"/>
+<area shape="rect" id="Node000001" title="This file provides code for the MSP Initialization and de&#45;Initialization codes." alt="" coords="264,5,402,46"/>
+<area shape="rect" id="Node000002" href="$main_8h.html" title=": Header for main.c file. This file contains the common defines of the application." alt="" coords="303,94,363,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="336,46,336,78,330,78,330,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,168,122,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,119,125,166,123,161,302,114"/>
+<area shape="rect" id="Node000004" href="$task_8h.html" title="Task creation and management interface for RTOS." alt="" coords="341,241,434,267"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="338,119,361,192,376,226,371,228,356,194,333,121"/>
+<area shape="rect" id="Node000007" href="$task__manager_8h.html" title="Task manager interface for RTOS." alt="" coords="146,168,296,193"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="315,122,254,161,251,157,312,118"/>
+<area shape="rect" id="Node000008" href="$sched_8h.html" title="scheduler of the RTOS" alt="" coords="370,168,504,193"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="352,118,408,156,405,161,349,122"/>
+<area shape="rect" id="Node000010" href="$semaphore_8h.html" title="Binary semaphore module of the RTOS." alt="" coords="527,168,656,193"/>
+<area shape="poly" id="edge12_Node000002_Node000010" title=" " alt="" coords="364,114,534,161,532,166,363,119"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="418,389,482,414"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="399,266,427,314,447,373,442,375,422,316,394,269"/>
+<area shape="rect" id="Node000006" href="$tcb_8h_source.html" title=" " alt="" coords="362,315,413,341"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="390,267,390,299,385,299,385,267"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="400,339,431,375,427,378,396,343"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="250,191,346,232,344,237,248,196"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="431,195,407,230,402,227,426,192"/>
+<area shape="rect" id="Node000009" href="$conf_8h.html" title="Global RTOS configuration and logging switches." alt="" coords="458,241,554,267"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="450,192,486,228,482,232,446,195"/>
+<area shape="poly" id="edge14_Node000010_Node000004" title=" " alt="" coords="558,196,437,238,435,233,556,191"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="592,194,584,228,569,268,548,301,524,331,477,379,473,376,520,328,543,298,564,266,579,227,587,193"/>
+<area shape="poly" id="edge15_Node000010_Node000009" title=" " alt="" coords="579,196,534,233,530,229,575,192"/>
 </map>
