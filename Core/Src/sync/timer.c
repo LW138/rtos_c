@@ -25,7 +25,7 @@ void init_sys_tick_timer(void){
 
     uint32_t ticks = (uint32_t)(SystemCoreClock * TICK_INTERVAL_IN_SEC + 0.5); // 1ms ticks
 
-    // Überprüfe, ob der Wert im gültigen Bereich liegt
+    // check if the ticks value is bigger than the maximum value of the systick register
     if(ticks > 0xFFFFFF) { // 24-Bit Maximum
         // value to big for the systick register
         while(1){

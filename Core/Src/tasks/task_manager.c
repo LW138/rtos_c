@@ -33,14 +33,15 @@ void init_tasks(void) {
     //create idle task
     task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
 
-    // create the first task
+    // create the first task for microphone reading
     task_create(&task_list[0], mic_read, 1, 3, "Mic Reader", NULL);
     change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING); // Set first task to ready state
 
-    // create the second task
+    // create the second task for audio threshold checking
     task_create(&task_list[1], audio_threshold_check, 2, 2, "Audio Tres Checker",NULL);
     change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING); // Set second task to ready state
 
+    // create the third task for MQTT communication
     task_create(&task_list[2], mqtt_task, 3, 4, "MQTT Sender", NULL);
     change_task_state(&task_list[2], TaskState_Ready, NO_BLOCKING);
 
