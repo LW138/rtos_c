@@ -148,7 +148,7 @@ void audio_threshold_check() {
 
         if (status == SEMAPHORE_ACCESS_GRANTED)
         {
-            if (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
+            while (receive_from_message_queue(&audio_queue, &value, sizeof(value)) == 0) {
                 // check if the value exceeds the threshold
                 if (value > threshold)
                 {
