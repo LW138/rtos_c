@@ -1,6 +1,28 @@
 /**
  * @file    test_scheduling.h
- * @brief   Scheduling test definitions and task prototypes.
+ * @brief
+ *
+ * Scheduling Test
+ *
+ * There are two types of scheduling tests:
+ * 1. Priority Scheduling Test: Tests the scheduling behavior with custom priorities for three CPU-bound tasks.
+ * 2. Idle Scheduling Test: Tests the idle task and a task that will be blocked for a longer time.
+ *
+ * The priority scheduling test can be used to verify the scheduling behavior with custom priorities.
+ * It allows you to configure the priorities of three CPU-bound tasks and observe how the scheduler handles preemption and task switching.
+ * The scheduling order can be controlled by analyzing the SystemView logs. To demonstrate that context switching works correctly, the tasks compute Fibonacci workloads in a loop.
+ *
+ *
+ * The idle scheduling test is designed to test the idle task and a task that will be blocked for a longer time.
+ * This test allows you to observe how the idle task behaves when there are no other tasks ready to run.
+ * The blocked task simulates a long blocking operation, allowing you to see how the scheduler handles task blocking and context switching.
+ *
+ * How to use
+ *
+ * 1. Call `init_scheduling_test(prio1, prio2, prio3)` with desired priorities for the three tasks or just 'init_scheduling_idle()'
+ * 2. Observe the task switching and execution order in SystemView.
+ * 3. In case of scheduling: Check for the output of the fibonacci calculations in the SystemView logs to verify that the tasks are running as expected.
+ * 4. In case of idle scheduling: Observe the idle task and the blocked task in SystemView.
  */
 
 #ifndef RTOS_SCHEDULING_H

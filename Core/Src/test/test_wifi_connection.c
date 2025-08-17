@@ -1,4 +1,3 @@
-
 #include "test/test_wifi_connection.h"
 #include "SEGGER_SYSVIEW.h"
 

@@ -1,6 +1,11 @@
 /**
  * @file test_delay.h
  * @brief Blocking and non-blocking delay test tasks and initializer.
+ *
+ * In the SystemView Logs you can see the blocking and non-blocking delays in action.
+ *
+ * Note: if non-blocking delays are used, in can happend that the delay is longer than requested, because the task
+ * has to be scheduled again after delay is over
  */
 
 #ifndef RTOS_TEST_DELAY_H

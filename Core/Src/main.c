@@ -78,7 +78,7 @@ enum {
 };
 
 
-static uint8_t task_mode_flag = NORMAL_MODE; // Set to NORMAL_MODE by default
+static uint8_t task_mode_flag = DELAY_TEST; // Set to NORMAL_MODE by default
 
 /**
   * @brief  The application entry point.

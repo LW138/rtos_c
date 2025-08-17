@@ -1,7 +1,18 @@
 /**
  * @file test_message_queue.h
- * @brief Producer/consumer test using a FIFO message queue.
+ * @brief
+ * Message Queue Test
+ *
+ * Demonstrates a simple producer/consumer setup using a FIFO message queue.
+ * Initializes an idle task plus a sender and a receiver task. The sender
+ * enqueues 32-bit integers periodically, the receiver dequeues and logs them.
+ *
+ * How to run:
+ * 1. Call `init_message_queue_test()` during system initialization.
+ * 2. Observe the sender and receiver tasks in SystemView.
+* 3. The sender will send integers starting from 0, and the receiver will log them.
  */
+
 
 #ifndef RTOS_TEST_MESSAGE_QUEUE_H
 #define RTOS_TEST_MESSAGE_QUEUE_H
