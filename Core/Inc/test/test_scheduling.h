@@ -76,4 +76,15 @@ void task_that_will_be_blocked(void *args);
  */
 void init_idle_scheduling_test(void);
 
+/**
+ * @brief Tests dynamic priority changes at runtime.
+ */
+void init_dynamic_priority_test(void);
+
+/**
+ * @brief Demo task for dynamic priority testing.
+ * @param args Unused
+ */
+void priority_change_demo_task(void *args);
+
 #endif //RTOS_SCHEDULING_H

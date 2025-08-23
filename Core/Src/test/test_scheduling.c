@@ -91,3 +91,46 @@ void task3(void *args) {
         HAL_Delay(100);
     }
 }
+
+void init_dynamic_priority_test(void) {
+    SEGGER_SYSVIEW_PrintfHost("Initializing Dynamic Priority Test");
+
+    // create idle task
+    task_create(&idle_task, idle, IDLE_TASK_ID, 15, "IDLE", NULL);
+
+    // create a task that will demonstrate dynamic priority changes
+    task_create(&task_list[0], priority_change_demo_task, 1, 5, "Priority Demo", NULL);
+    change_task_state(&task_list[0], TaskState_Ready, NO_BLOCKING);
+
+    // create two additional tasks with different priorities
+    task_create(&task_list[1], task2, 2, 3, "High Priority Task", NULL);
+    change_task_state(&task_list[1], TaskState_Ready, NO_BLOCKING);
+
+    task_create(&task_list[2], task3, 3, 7, "Low Priority Task", NULL);
+    change_task_state(&task_list[2], TaskState_Ready, NO_BLOCKING);
+}
+
+void priority_change_demo_task(void *args) {
+    (void)args;
+    int cycle_count = 0;
+    
+    while (1) {
+        cycle_count++;
+        
+        SEGGER_SYSVIEW_PrintfHost("Priority Demo Task: Cycle %d, Current Priority: %u", 
+                                 cycle_count, get_current_task()->u8TaskPrio);
+        
+        // Change priority every few cycles to demonstrate dynamic behavior
+        if (cycle_count % 3 == 0) {
+            uint8_t new_priority = (cycle_count % 6 == 0) ? 1 : 9; // Switch between high (1) and low (9) priority
+            SEGGER_SYSVIEW_PrintfHost("Priority Demo Task: Changing priority to %u", new_priority);
+            task_set_priority(get_current_task(), new_priority);
+        }
+        
+        // Do some work
+        uint32_t acc = fib_iter(30u);
+        SEGGER_SYSVIEW_PrintfHost("Priority Demo Task: Work done, acc=%lu", acc);
+        
+        HAL_Delay(200);
+    }
+}

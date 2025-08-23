@@ -64,6 +64,18 @@ void init_stack(TCB_sctTCB_t* task,
  */
 void change_task_state(TCB_sctTCB_t* task, TCB_eTastStates_t new_state, int block_reason);
 
+/**
+ * @brief   Change the priority of a task at runtime
+ *
+ * Updates the task's priority field and triggers scheduler re-evaluation.
+ * Lower values indicate higher priority.
+ *
+ * @param[in,out] task          Pointer to the TCB to update
+ * @param[in]     new_priority  New priority value (0 = highest priority)
+ * @return        0 on success, -1 on error
+ */
+int task_set_priority(TCB_sctTCB_t* task, uint8_t new_priority);
+
 #endif // RTOS_TASK_H
 
 /** @} */ /* end of Task */

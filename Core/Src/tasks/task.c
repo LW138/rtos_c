@@ -105,3 +105,26 @@ void change_task_state(TCB_sctTCB_t* task, TCB_eTastStates_t new_state, int bloc
 
 
 }
+
+int task_set_priority(TCB_sctTCB_t* task, uint8_t new_priority) {
+    if (task == NULL) {
+        SEGGER_SYSVIEW_PrintfHost("Error: Cannot set priority - task pointer is NULL\r\n");
+        return -1;
+    }
+
+    uint8_t old_priority = task->u8TaskPrio;
+    
+    // Update the task priority
+    task->u8TaskPrio = new_priority;
+    
+    // Log the priority change to SystemView
+    SEGGER_SYSVIEW_PrintfHost("Task %u priority changed from %u to %u\r\n", 
+                             task->u8TaskId, old_priority, new_priority);
+    
+    // If the task is ready or running, trigger scheduler to re-evaluate
+    if (task->eTaskState == TaskState_Ready || task->eTaskState == TaskState_Running) {
+        scheduler_tick();
+    }
+    
+    return 0;
+}
