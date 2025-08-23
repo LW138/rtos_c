@@ -6,6 +6,7 @@ This repository contains an embedded real-time operating system (RTOS) project t
 ## Requirements
 - Implementation of a preemptive, priority-based scheduler
 - Support for tasks, semaphores/mutexes (blocking/non-blocking), delay functions, and message queues.
+- **Dynamic task priority changes at runtime** - Tasks can have their priorities modified during execution
 - SystemView instrumentation for monitoring task states, scheduler events, and idle times.
 - Integration of a self-written driver for the MP34DT01 microphone.
 - Development of peak detection with adjustable threshold value (RMS calculation, filtering).
@@ -37,6 +38,25 @@ You will need Segger SystemView to visualize the test results.
 
 There are also recorded test results in the `docu/` directory, which can be used for reference.
 This show system behavior on our side.
+
+### Dynamic Priority Testing
+The RTOS now supports changing task priorities at runtime. To test this functionality:
+
+1. Call `init_dynamic_priority_test()` to set up a demonstration of dynamic priority changes
+2. Use `task_set_priority(task_ptr, new_priority)` to change a task's priority during execution
+3. Monitor the behavior in SystemView to observe how the scheduler adapts to priority changes
+
+**Example usage:**
+```c
+// Change the priority of the current task to highest priority (0)
+task_set_priority(get_current_task(), 0);
+
+// Change a specific task's priority
+TCB_sctTCB_t* my_task = &task_list[0];
+task_set_priority(my_task, 5);  // Set to medium priority
+```
+
+**Note:** Lower priority values indicate higher priority (0 = highest priority).
 
 
 ## Documentation
