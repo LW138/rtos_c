@@ -1,4 +1,36 @@
-cmake-build-debug/
-Debug/
+# IDE
 .idea/
-.settings/
+*.iml
+
+# CMake/CLion
+cmake-build-*/
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+CMakeUserPresets.json
+compile_commands.json
+CTestTestfile.cmake
+Makefile
+
+# Objects/Deps
+*.o
+*.obj
+*.d
+
+# Artifacts
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.dmp
+*.dis
+*.su
+
+# Logs/Temp/OS
+*.log
+*.swp
+.DS_Store
+Thumbs.db
