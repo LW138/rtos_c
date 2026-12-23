@@ -1,9 +1,0 @@
-<map id="NewNetwork" name="NewNetwork">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,103,80"/>
-<area shape="rect" id="Node000002" href="$network_8c.html#adbbc58b831b14a6959f8bcca9abec7d8" title=" " alt="" coords="151,5,235,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,52,139,34,141,39,93,57"/>
-<area shape="rect" id="Node000003" href="$network_8c.html#a29cccbdaa8e1b0c543bc38e55b7575b4" title=" " alt="" coords="170,55,216,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,65,154,65,154,70,103,70"/>
-<area shape="rect" id="Node000004" href="$network_8c.html#a94dc0085b9b71f7dc0c3f4acc33a44c8" title=" " alt="" coords="168,104,218,130"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="93,78,154,101,152,106,92,83"/>
-</map>

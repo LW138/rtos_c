@@ -1,6 +1,0 @@
-<map id="mutex_test3" name="mutex_test3">
-<area shape="rect" id="Node000001" title="Test task 3 exercising mutex lock/unlock and critical section." alt="" coords="164,29,257,55"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="235,16,227,10,210,8,195,10,187,15,185,20,189,28,185,30,180,21,183,11,193,5,210,3,229,5,238,12"/>
-<area shape="rect" id="Node000002" href="$test__mutex_8c.html#af27f71688c5e090b059f1188105547ac" title="Initializes the mutex test: creates shared mutex and test tasks." alt="" coords="5,29,116,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,45,116,45,116,40,148,40"/>
-</map>

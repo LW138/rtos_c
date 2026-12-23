@@ -1,7 +1,0 @@
-<map id="Core/Inc/test/test_wifi_connection.h" name="Core/Inc/test/test_wifi_connection.h">
-<area shape="rect" id="Node000001" title="this test checks if the WiFi module can connect to a network (network defined in test needs to be con..." alt="" coords="20,5,149,46"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,79,120"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,48,58,81,54,79,72,45"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="102,94,155,120"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="98,45,117,79,112,82,93,48"/>
-</map>

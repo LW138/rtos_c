@@ -1,9 +1,0 @@
-<map id="scheduler_tick" name="scheduler_tick">
-<area shape="rect" id="Node000001" title="used to trigger the scheduler tick to select the next task." alt="" coords="5,31,111,56"/>
-<area shape="rect" id="Node000002" href="$group__Dispatcher.html#ga017dc188a5879551ed75a9e684a86039" title="Perform a context switch to the next task." alt="" coords="196,5,305,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,34,180,25,181,30,112,39"/>
-<area shape="rect" id="Node000004" href="$group__Scheduler.html#gacf4c2a45e576597fa499d80a53a86278" title="selects the next task to run based on the priority of the tasks and round robin approach." alt="" coords="159,55,342,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="111,47,143,51,143,57,111,53"/>
-<area shape="rect" id="Node000003" href="$group__Dispatcher.html#ga990538931901e324d6e44e5f2715bf67" title="Trigger the PendSV interrupt." alt="" coords="390,5,496,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,16,374,16,374,21,306,21"/>
-</map>

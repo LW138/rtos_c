@@ -1,5 +1,0 @@
-<map id="convert_to_int" name="convert_to_int">
-<area shape="rect" id="Node000001" title="Converts a string to an integer." alt="" coords="215,5,318,31"/>
-<area shape="rect" id="Node000002" href="$mic_8c.html#a17214f5d3ad9a1f0789727902a5a5816" title="Callback function for changing the audio threshold via MQTT." alt="" coords="5,5,167,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,21,167,21,167,16,199,16"/>
-</map>

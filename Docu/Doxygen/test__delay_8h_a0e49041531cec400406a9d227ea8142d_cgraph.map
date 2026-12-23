@@ -1,6 +1,0 @@
-<map id="test_blocking" name="test_blocking">
-<area shape="rect" id="Node000001" title="Task that exercises the blocking busy&#45;wait delay." alt="" coords="5,29,104,55"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="29,30,24,21,27,11,37,5,55,3,73,5,83,12,80,16,71,10,54,8,39,10,31,15,29,20,33,28"/>
-<area shape="rect" id="Node000002" href="$delay_8c.html#aeb244e3eca9c470c38deaa2b60ff398b" title="Busy&#45;wait delay. Blocks the CPU for the specified time." alt="" coords="152,29,259,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,40,136,40,136,45,104,45"/>
-</map>

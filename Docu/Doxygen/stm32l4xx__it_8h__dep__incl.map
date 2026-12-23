@@ -1,5 +1,0 @@
-<map id="Core/Inc/stm32l4xx_it.h" name="Core/Inc/stm32l4xx_it.h">
-<area shape="rect" id="Node000001" title="This file contains the headers of the interrupt handlers." alt="" coords="6,5,167,31"/>
-<area shape="rect" id="Node000002" href="$stm32l4xx__it_8c.html" title="Interrupt Service Routines." alt="" coords="5,79,168,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,46,89,79,84,79,84,46"/>
-</map>

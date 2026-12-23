@@ -1,5 +1,0 @@
-<map id="mqtt_task" name="mqtt_task">
-<area shape="rect" id="Node000001" title=" " alt="" coords="131,5,210,31"/>
-<area shape="rect" id="Node000002" href="$group__TaskManager.html#ga2aae2290a141fddcea3fb6009acbb445" title="Initialize all tasks and configure their initial state." alt="" coords="5,5,83,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,21,83,21,83,16,115,16"/>
-</map>

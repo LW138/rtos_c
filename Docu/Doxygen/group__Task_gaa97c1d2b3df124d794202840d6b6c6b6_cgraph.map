@@ -1,5 +1,0 @@
-<map id="task_create" name="task_create">
-<area shape="rect" id="Node000001" title="Create and initialize a new task control block." alt="" coords="5,5,95,31"/>
-<area shape="rect" id="Node000002" href="$group__Task.html#ga8d809488a1570d0416cf156a1bc53f50" title="Initialize the stack for a new task." alt="" coords="143,5,220,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,16,127,16,127,21,95,21"/>
-</map>

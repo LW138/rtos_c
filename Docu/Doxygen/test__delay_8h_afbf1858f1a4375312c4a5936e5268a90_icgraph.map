@@ -1,6 +1,0 @@
-<map id="test_non_blocking" name="test_non_blocking">
-<area shape="rect" id="Node000001" title="Task that exercises the non&#45;blocking delay using soft timers." alt="" coords="159,29,285,55"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="249,16,240,10,222,8,205,10,196,15,194,20,198,28,194,30,189,21,192,11,203,5,222,3,242,5,252,12"/>
-<area shape="rect" id="Node000002" href="$test__delay_8c.html#af5ed2839728130624000483452d5a6a1" title="Initializes the delay test (idle + blocking/non&#45;blocking tasks)." alt="" coords="5,29,111,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,45,111,45,111,40,143,40"/>
-</map>
